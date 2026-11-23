@@ -1,0 +1,32 @@
+domain,task,option_index,option_text,option_value,n,proportion
+kuairec,watch_ratio,0,no playback (ratio 0),0,800,0.16666666666666666
+kuairec,watch_ratio,1,0 < playback/duration < 0.25,1,800,0.16666666666666666
+kuairec,watch_ratio,2,0.25 <= playback/duration < 0.5,2,800,0.16666666666666666
+kuairec,watch_ratio,3,0.5 <= playback/duration < 0.9,3,800,0.16666666666666666
+kuairec,watch_ratio,4,0.9 <= playback/duration < 1,4,800,0.16666666666666666
+kuairec,watch_ratio,5,playback/duration >= 1,5,800,0.16666666666666666
+mind,click,0,No,0,2000,0.5
+mind,click,1,Yes,1,2000,0.5
+tenrec,click,0,No,0,300,0.5
+tenrec,click,1,Yes,1,300,0.5
+tenrec,follow,0,No,0,300,0.5
+tenrec,follow,1,Yes,1,300,0.5
+tenrec,like,0,No,0,300,0.5
+tenrec,like,1,Yes,1,300,0.5
+tenrec,share,0,No,0,300,0.5
+tenrec,share,1,Yes,1,300,0.5
+amazon_movies,rating,0,1,1,702,0.2
+amazon_movies,rating,1,2,2,702,0.2
+amazon_movies,rating,2,3,3,702,0.2
+amazon_movies,rating,3,4,4,702,0.2
+amazon_movies,rating,4,5,5,702,0.2
+amazon_books,rating,0,1,1,597,0.2
+amazon_books,rating,1,2,2,597,0.2
+amazon_books,rating,2,3,3,597,0.2
+amazon_books,rating,3,4,4,597,0.2
+amazon_books,rating,4,5,5,597,0.2
+google_local_2021_new_york,rating,0,1,1,2000,0.2
+google_local_2021_new_york,rating,1,2,2,2000,0.2
+google_local_2021_new_york,rating,2,3,3,2000,0.2
+google_local_2021_new_york,rating,3,4,4,2000,0.2
+google_local_2021_new_york,rating,4,5,5,2000,0.2

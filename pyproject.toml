@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usersim-api-benchmark"
+version = "1.0.0"
+description = "Fixed-cohort six-domain user response benchmark for generative APIs"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+usersim-eval = "usersim_eval.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,57 @@
+{
+  "schema": "reference_export_audit_v1",
+  "status": "PASS",
+  "n_questions": 27695,
+  "cohort_semantics_sha256": "2fa2accb8f121b2045fcbdb39c5d52b4a071464efab19034d75cc51bd497c08f",
+  "source_aggregate_sha256": "05a293855968c7acea7e927af9dbd934a4adff039dfad79aba6fc5f299ccd120",
+  "checks": {
+    "decider_v8_zero": {
+      "prediction_source_sha256_verified": true,
+      "selected_uids": 27695,
+      "selected_domains": {
+        "amazon_movies": 3510,
+        "amazon_books": 2985,
+        "google_local_2021_new_york": 10000,
+        "kuairec": 4800,
+        "mind": 4000,
+        "tenrec": 2400
+      },
+      "no_duplicate_or_missing_uid": true,
+      "all_native_probability_vectors_valid": true,
+      "all_accuracy_macro_f1_confusion_matrices_independently_recomputed": true
+    },
+    "sft4375": {
+      "prediction_source_sha256_verified": true,
+      "selected_uids": 27695,
+      "selected_domains": {
+        "amazon_movies": 3510,
+        "amazon_books": 2985,
+        "google_local_2021_new_york": 10000,
+        "tenrec": 2400,
+        "mind": 4000,
+        "kuairec": 4800
+      },
+      "no_duplicate_or_missing_uid": true,
+      "all_native_probability_vectors_valid": true,
+      "all_accuracy_macro_f1_confusion_matrices_independently_recomputed": true
+    },
+    "joint_rl4": {
+      "prediction_source_sha256_verified": true,
+      "selected_uids": 27695,
+      "selected_domains": {
+        "amazon_movies": 3510,
+        "amazon_books": 2985,
+        "google_local_2021_new_york": 10000,
+        "tenrec": 2400,
+        "mind": 4000,
+        "kuairec": 4800
+      },
+      "no_duplicate_or_missing_uid": true,
+      "all_native_probability_vectors_valid": true,
+      "all_accuracy_macro_f1_confusion_matrices_independently_recomputed": true
+    }
+  },
+  "reference_json_sha256": "a80dfffdbae2eeb01b9872ba47173c5e7659c0a61c9758940387efddba2f93d6",
+  "no_new_model_inference": true,
+  "no_per_question_data_in_references": true
+}

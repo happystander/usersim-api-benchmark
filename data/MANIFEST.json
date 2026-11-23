@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "created_at": "2026-11-23T03:36:53.971779+00:00",
+  "n_questions": 27695,
+  "domain_counts": {
+    "amazon_books": 2985,
+    "amazon_movies": 3510,
+    "google_local_2021_new_york": 10000,
+    "kuairec": 4800,
+    "mind": 4000,
+    "tenrec": 2400
+  },
+  "files": {
+    "inputs.jsonl": {
+      "path": "data/inputs.jsonl",
+      "rows": 27695,
+      "bytes": 589030962,
+      "sha256": "e35a9b51ecd63cd5502073fdd14d967ccdc8abdb22264a2d80c837c213d9aed4"
+    },
+    "labels.jsonl": {
+      "path": "data/labels.jsonl",
+      "rows": 27695,
+      "bytes": 2418064,
+      "sha256": "051780dedcc98b33165b8c540b3b4316e62e8071df9ea1e32663fc5209eb4907"
+    }
+  },
+  "chunks": {
+    "inputs": [
+      {
+        "path": "data/chunks/inputs/part-00000.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4647583,
+        "sha256": "ee65ce6c73fcfbc937d0ca8291f2fb5fb00f60997135f100835d3d89d0ce0450"
+      },
+      {
+        "path": "data/chunks/inputs/part-00001.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4619640,
+        "sha256": "dd618becfd2ff4269b4f2cc1ea02902bf1e28211a9dd70ed0392aaa7724be18d"
+      },
+      {
+        "path": "data/chunks/inputs/part-00002.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4818111,
+        "sha256": "b5517e7b4e294eab5c0dd74da0c67ba63da7284d766980a38e71bb2873e5fc8c"
+      },
+      {
+        "path": "data/chunks/inputs/part-00003.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4862380,
+        "sha256": "b3bb242463277e1a61b28729f952b5422bb5087ad21448e9a5e8fd030f2884c5"
+      },
+      {
+        "path": "data/chunks/inputs/part-00004.jsonl.gz",
+        "rows": 1000,
+        "bytes": 5176793,
+        "sha256": "2fcbeb9571c9fcb1fb4cfe37e217644a2f0985e33ed69367166a405462f713c9"
+      },
+      {
+        "path": "data/chunks/inputs/part-00005.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6634092,
+        "sha256": "b234bbfb7dd26a5bc64edbcf92987d1e79c23c6ad69bf4267b65db1e6c20059d"
+      },
+      {
+        "path": "data/chunks/inputs/part-00006.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6529300,
+        "sha256": "f1a11ec7ee5aca03d59a9fd8b1aade700e0618ff2415221fc9708dcf77b7448a"
+      },
+      {
+        "path": "data/chunks/inputs/part-00007.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6622480,
+        "sha256": "794aa89bee2dd81c545cb121b3c90f57517c32f06d4d3c170a6dc4d45872b086"
+      },
+      {
+        "path": "data/chunks/inputs/part-00008.jsonl.gz",
+        "rows": 1000,
+        "bytes": 5651124,
+        "sha256": "0b84f62d1a90aeb299796a26f8726d8235de12e252a671a4d5bdbb5430be97bf"
+      },
+      {
+        "path": "data/chunks/inputs/part-00009.jsonl.gz",
+        "rows": 1000,
+        "bytes": 1348055,
+        "sha256": "bdce2dcb9c853f66ddd584ebc66c91639f17db8a613f6090bcfbb42b6966e46e"
+      },
+      {
+        "path": "data/chunks/inputs/part-00010.jsonl.gz",
+        "rows": 1000,
+        "bytes": 1638609,
+        "sha256": "b299fd579dc2026ca421556526c7af37faa5e377a9e28052e9a9664eecf4474b"
+      },
+      {
+        "path": "data/chunks/inputs/part-00011.jsonl.gz",
+        "rows": 1000,
+        "bytes": 3728074,
+        "sha256": "77321f2f2dabc91fcd897447e9275e82c909dc4bb2216230a26bb698ab33bffd"
+      },
+      {
+        "path": "data/chunks/inputs/part-00012.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4388276,
+        "sha256": "606d119bcc84bccfd61564678c5dca22aaa65f3a92005ca6c16bcdbd21d4aa34"
+      },
+      {
+        "path": "data/chunks/inputs/part-00013.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4370453,
+        "sha256": "530c04a06b4dce3e71390bd7007559f53f2510eae002b3df1a75f2009949f3ac"
+      },
+      {
+        "path": "data/chunks/inputs/part-00014.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4313063,
+        "sha256": "c25cb72dc0c16af180e08955763995657a2b4012c5e36291e5867440e5898c74"
+      },
+      {
+        "path": "data/chunks/inputs/part-00015.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4192814,
+        "sha256": "2f5e74f48e37c3209e91e72859c8c6d6ae4fa9ca6f9bc4c16bb06e59832669c9"
+      },
+      {
+        "path": "data/chunks/inputs/part-00016.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4240541,
+        "sha256": "4ac1c0f53639fa0cb51a841501bcb66275aa7bfd8aabee15211706a33295dc30"
+      },
+      {
+        "path": "data/chunks/inputs/part-00017.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4119552,
+        "sha256": "4d1f6635d25674443046bdd45dc301706cbb78d6db1798e4a769afb268a41cf7"
+      },
+      {
+        "path": "data/chunks/inputs/part-00018.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4033221,
+        "sha256": "0efad3e99a5e42469ac9e5b8cae4b74fe74206d9b20957d45d8701e6fd76383a"
+      },
+      {
+        "path": "data/chunks/inputs/part-00019.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4049480,
+        "sha256": "9fb7ab7c76ce58ac9ad15135f047f80ec63cd14e071b891bc7f805ea08a47ab2"
+      },
+      {
+        "path": "data/chunks/inputs/part-00020.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4041640,
+        "sha256": "1840d2d5fa0f6dcf554e7061f491e0deedf907dc25f00695dca9fa7db013b319"
+      },
+      {
+        "path": "data/chunks/inputs/part-00021.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4071943,
+        "sha256": "a5acb15fd1fee9e8d978721ed14ed755dfba82376150e4334f13376c471ac587"
+      },
+      {
+        "path": "data/chunks/inputs/part-00022.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4076763,
+        "sha256": "fbd1f23e62a414056b8cac0605952d662089cc8e604bffdec056b9a294bfca5c"
+      },
+      {
+        "path": "data/chunks/inputs/part-00023.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4037928,
+        "sha256": "315ccc12c2c9c78caf47ad558eeeb2cad036d7d208a2cf8766e2f860886c9521"
+      },
+      {
+        "path": "data/chunks/inputs/part-00024.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4018315,
+        "sha256": "cde02e3d0dafa95eb4d720f901aecf32cd8f4546702cf2a4bb6e04971f85fa49"
+      },
+      {
+        "path": "data/chunks/inputs/part-00025.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4049980,
+        "sha256": "92e8be33e1ddb5529e389c1bbffb389edeb5792291852785c52145fe33cd5481"
+      },
+      {
+        "path": "data/chunks/inputs/part-00026.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4045316,
+        "sha256": "74cea0eb14a376f295799168d6749b41bd6f183f1cb63595e85a251c2f989634"
+      },
+      {
+        "path": "data/chunks/inputs/part-00027.jsonl.gz",
+        "rows": 695,
+        "bytes": 2793188,
+        "sha256": "37ecfb2fb772ca89d6a6cf20eecfa54d92dce4b3d7c65e47d4e5468936898330"
+      }
+    ],
+    "labels": [
+      {
+        "path": "data/chunks/labels/part-00000.jsonl.gz",
+        "rows": 1000,
+        "bytes": 11672,
+        "sha256": "f7173833e72b48c92ba48831d1011d48f80adf32e0e18108d5e47e26cd086634"
+      },
+      {
+        "path": "data/chunks/labels/part-00001.jsonl.gz",
+        "rows": 1000,
+        "bytes": 11720,
+        "sha256": "8b1b264af8dead04da2938002f481c38018c42817538c4ba163de932f91dc53a"
+      },
+      {
+        "path": "data/chunks/labels/part-00002.jsonl.gz",
+        "rows": 1000,
+        "bytes": 11648,
+        "sha256": "a2cde957b097b9fd48aeb58934cfe173f606472b71332791c441e236163d1bdb"
+      },
+      {
+        "path": "data/chunks/labels/part-00003.jsonl.gz",
+        "rows": 1000,
+        "bytes": 11754,
+        "sha256": "2eda1c8edb62b97923794ffd98488e31d3ea28a2ff1cac19a14de8b13b7b1cc0"
+      },
+      {
+        "path": "data/chunks/labels/part-00004.jsonl.gz",
+        "rows": 1000,
+        "bytes": 10917,
+        "sha256": "ea71fda0e6b27e5bc669b58dc4eba02b2de9dab016f2df782028047956b53b47"
+      },
+      {
+        "path": "data/chunks/labels/part-00005.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6920,
+        "sha256": "d13d3464ec30836ade2c6b9b7411edce880ebac4f29f0f485ccc8efa9e94ba63"
+      },
+      {
+        "path": "data/chunks/labels/part-00006.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6896,
+        "sha256": "5198e29e5b8793a258f53a05cefa7ebdef8b3aabef550efb6f521025da7390f5"
+      },
+      {
+        "path": "data/chunks/labels/part-00007.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6858,
+        "sha256": "3768780096bf98fe50c4f79d792c01b7c9d8ef7f679f4de56ade5dc419edcba3"
+      },
+      {
+        "path": "data/chunks/labels/part-00008.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6577,
+        "sha256": "1044b08e505214c76eeaa28e52bf7fdf6969ab58200d7713ac83a539bfa6f217"
+      },
+      {
+        "path": "data/chunks/labels/part-00009.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4734,
+        "sha256": "ce1a5243a67ebe73958c9f84a9a2c7feeeec367ace20ef6c81268d1a9e71bcef"
+      },
+      {
+        "path": "data/chunks/labels/part-00010.jsonl.gz",
+        "rows": 1000,
+        "bytes": 4756,
+        "sha256": "ef63efe9c78eddc53a9cc53266f73f9755706e0251c4a710849b8a2addbd9417"
+      },
+      {
+        "path": "data/chunks/labels/part-00011.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6071,
+        "sha256": "d984c0e5ddb044aa1b7b4410b05fa8515c896584ce440fab917a9b566b02b5a7"
+      },
+      {
+        "path": "data/chunks/labels/part-00012.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6183,
+        "sha256": "0bf52daa28e9db5ddb85585d4660867f7c0640c45c63d20802baf0c5570a6a47"
+      },
+      {
+        "path": "data/chunks/labels/part-00013.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6208,
+        "sha256": "c4f1647a0568ed89a511a49db5d0c7fdfd99661aaae2cf4f8cfd25a10ee7ccd6"
+      },
+      {
+        "path": "data/chunks/labels/part-00014.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6419,
+        "sha256": "9ea049282e689f64d106bf75b7ea28c5f5fc37e1de4dbc1f58e7199d4e1cf932"
+      },
+      {
+        "path": "data/chunks/labels/part-00015.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6335,
+        "sha256": "fee918ae25cfd964e201b79e9d15d9c76de2e727c864f125778fcaf8a9be44d3"
+      },
+      {
+        "path": "data/chunks/labels/part-00016.jsonl.gz",
+        "rows": 1000,
+        "bytes": 6365,
+        "sha256": "73ed9389b8776466e7794f9581fa4ef788ce0e172a794d13f1bccf62c12e64e2"
+      },
+      {
+        "path": "data/chunks/labels/part-00017.jsonl.gz",
+        "rows": 1000,
+        "bytes": 10109,
+        "sha256": "493e0612788e921b6a46b13f21f5094ffbccaadd155bb2ed8d5fd3ffcc57014b"
+      },
+      {
+        "path": "data/chunks/labels/part-00018.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17466,
+        "sha256": "1bb66048b75d237260a3b90004d1d4b51603e10d0c928aad58e10b4a4167dc49"
+      },
+      {
+        "path": "data/chunks/labels/part-00019.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17494,
+        "sha256": "b37a3a01794309438359e52294b3f430f356a365b41c739163754f56cb0b66bd"
+      },
+      {
+        "path": "data/chunks/labels/part-00020.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17390,
+        "sha256": "030a0a203b19a20ec3d7d1a36447073cec27b302a6750a5cff7764b6b9371c09"
+      },
+      {
+        "path": "data/chunks/labels/part-00021.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17436,
+        "sha256": "a1b6861569fb055c6fce02d3350b9cc415bb6aa4628361eb3acc4ffd8878fed3"
+      },
+      {
+        "path": "data/chunks/labels/part-00022.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17402,
+        "sha256": "154d34096c0b95b38f4dc1d8a35f04d2afc1a46028cc85aab385a3aabfd5248f"
+      },
+      {
+        "path": "data/chunks/labels/part-00023.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17456,
+        "sha256": "7f54c3220b0224061ca176fefcec32d1512a1401b6f249ccc74756944ad6cd18"
+      },
+      {
+        "path": "data/chunks/labels/part-00024.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17470,
+        "sha256": "53a4175fb92ac10e638811af338dc9396a02e8f268994cc9a4fca697901c6169"
+      },
+      {
+        "path": "data/chunks/labels/part-00025.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17458,
+        "sha256": "5df0b0e22dc6d7cc2b313174037f9a4f389b22d3f6c60d232c09f612605ecf99"
+      },
+      {
+        "path": "data/chunks/labels/part-00026.jsonl.gz",
+        "rows": 1000,
+        "bytes": 17477,
+        "sha256": "e86ee911907fa18bdf8d9695c2c489a1b1082692525ad4bf501dffa549b6d477"
+      },
+      {
+        "path": "data/chunks/labels/part-00027.jsonl.gz",
+        "rows": 695,
+        "bytes": 12244,
+        "sha256": "50ff3c33d3e4b857e89877a446c307805f8f7f2cb33ab51ffc92ec2230130511"
+      }
+    ]
+  },
+  "source_sha256": {
+    "inputs.jsonl": "4dcacb91def4b355bf01a98a1d40712bc3646aa89877cb45f5c803ceaddb6580",
+    "labels.jsonl": "69a05b84ae655ef36c17d95bdc3e9bbf80433c4e3d543528bca4c1879199f4f5"
+  },
+  "ordered_uid_decision_identity_sha256": "00f7d41843f4dda1ea00ce30138048e55ac93ecd5b32cb552d687a557fbeadd2",
+  "context_reconstruction": "context_prefix + newline + newline.join(history_lines)",
+  "decision_hash": "SHA256 of canonical sorted compact UTF-8 JSON {context,question,options,option_values,ordered}",
+  "GT_isolation": "Only labels.jsonl contains target labels. Never put labels, audit distributions, identifiers or provenance into model messages.",
+  "native_tokenizer_distributed": false,
+  "task_specs": {
+    "kuairec__watch_ratio": {
+      "domain": "kuairec",
+      "task": "watch_ratio",
+      "question": "Predict this user's playback/duration ratio for the candidate video. Select the most likely interval.",
+      "options": [
+        "no playback (ratio 0)",
+        "0 < playback/duration < 0.25",
+        "0.25 <= playback/duration < 0.5",
+        "0.5 <= playback/duration < 0.9",
+        "0.9 <= playback/duration < 1",
+        "playback/duration >= 1"
+      ],
+      "option_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ordered": true,
+      "n": 4800
+    },
+    "mind__click": {
+      "domain": "mind",
+      "task": "click",
+      "question": "Will this user click the target news article in this impression?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "option_values": [
+        0,
+        1
+      ],
+      "ordered": false,
+      "n": 4000
+    },
+    "tenrec__click": {
+      "domain": "tenrec",
+      "task": "click",
+      "question": "Will this user click the target video when it is shown?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "option_values": [
+        0,
+        1
+      ],
+      "ordered": false,
+      "n": 600
+    },
+    "tenrec__follow": {
+      "domain": "tenrec",
+      "task": "follow",
+      "question": "Will this user follow the target video's creator during this exposure?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "option_values": [
+        0,
+        1
+      ],
+      "ordered": false,
+      "n": 600
+    },
+    "tenrec__like": {
+      "domain": "tenrec",
+      "task": "like",
+      "question": "Will this user like the target video during this exposure?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "option_values": [
+        0,
+        1
+      ],
+      "ordered": false,
+      "n": 600
+    },
+    "tenrec__share": {
+      "domain": "tenrec",
+      "task": "share",
+      "question": "Will this user share the target video during this exposure?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "option_values": [
+        0,
+        1
+      ],
+      "ordered": false,
+      "n": 600
+    },
+    "amazon_movies__rating": {
+      "domain": "amazon_movies",
+      "task": "rating",
+      "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "option_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ordered": true,
+      "n": 3510
+    },
+    "amazon_books__rating": {
+      "domain": "amazon_books",
+      "task": "rating",
+      "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "option_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ordered": true,
+      "n": 2985
+    },
+    "google_local_2021_new_york__rating": {
+      "domain": "google_local_2021_new_york",
+      "task": "rating",
+      "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "option_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ordered": true,
+      "n": 10000
+    }
+  }
+}

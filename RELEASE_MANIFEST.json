@@ -1,0 +1,258 @@
+{
+  "archive_prefix": "usersim_api_benchmark",
+  "distribution": "GITHUB_CODE_ONLY",
+  "files": {
+    ".env.example": {
+      "bytes": 161,
+      "mode": "0644",
+      "sha256": "e947dec163f7a7c6182f7bf2a4432d3ce928cdd0406fbaede70f97a24b425520"
+    },
+    ".gitignore": {
+      "bytes": 279,
+      "mode": "0644",
+      "sha256": "212e5de4fce1c87db04bc76ef7a61381772b3345384343462c68582ea71da262"
+    },
+    "COMPARABILITY.md": {
+      "bytes": 6644,
+      "mode": "0644",
+      "sha256": "6f5c4b5f6334edea811f540391c7a330b6ee77365c1b737c227161f309d96fa4"
+    },
+    "DATA_SOURCES.md": {
+      "bytes": 6168,
+      "mode": "0644",
+      "sha256": "0a49190b359eaa475a8780275b9333bd908495759d4aa5ce1dc17417056aa713"
+    },
+    "PREDICTION_SCHEMA.md": {
+      "bytes": 2674,
+      "mode": "0644",
+      "sha256": "31af7632a0b1f1c0763be613a1dd80800d1d006a09469651d8e99f52753c2725"
+    },
+    "README.md": {
+      "bytes": 9569,
+      "mode": "0644",
+      "sha256": "993c69ecb148fdbc17c664a284a46087d57fe5043e3968ed4c36ee4622e8d618"
+    },
+    "audit/DATA_COMPLETE.json": {
+      "bytes": 877,
+      "mode": "0644",
+      "sha256": "6fe9fd622917416d67c87753024d93c42e804e21947d1bb5fce0223951ac14dc"
+    },
+    "audit/FAIRNESS.md": {
+      "bytes": 4664,
+      "mode": "0644",
+      "sha256": "ffd44839b2612192d3ebec82c076e4bc57c820b4064fd655f9031d33fb130229"
+    },
+    "audit/INDEPENDENT_DATA_VERIFICATION.json": {
+      "bytes": 1226,
+      "mode": "0644",
+      "sha256": "efe960308c5120048e7e0fd66366e83e8546f34aa91c81e96f29aab942d6fe0a"
+    },
+    "audit/ORIGINAL_SPLIT_ISOLATION.json": {
+      "bytes": 1876,
+      "mode": "0644",
+      "sha256": "048493c2e22fd126ca7d25825284f7d12f477915175cd6bae436e25cd3dfe987"
+    },
+    "audit/PRIOR_API_BRIDGE.json": {
+      "bytes": 1020,
+      "mode": "0644",
+      "sha256": "9e99bb0e51c2ed4495092f5e78a1d4ea51980fae7c42a774dd2c692e078665f9"
+    },
+    "audit/TEMPORAL_VERIFICATION.json": {
+      "bytes": 1074,
+      "mode": "0644",
+      "sha256": "d69438913292d1892b32c3cedd1f86201c3dae8948b4b2b16da56ac2cffcc082"
+    },
+    "audit/class_distribution.csv": {
+      "bytes": 1422,
+      "mode": "0644",
+      "sha256": "2b14cbe90c98d06db698de886259de682fa27a33a8d324af93bda0a5eb00af8b"
+    },
+    "audit/data_audit.json": {
+      "bytes": 13410,
+      "mode": "0644",
+      "sha256": "fa9c5fbdb0e46c27de693b1387db1ee4518e3c02da9db373dac9fe0396da2dee"
+    },
+    "audit/portable_full_cohort_reproduction.json": {
+      "bytes": 8249,
+      "mode": "0644",
+      "sha256": "c41a2cfe6bfc79fb0e9912d2b3c7e6bbeab11e755e81d653a822449203460370"
+    },
+    "audit/reference_verification.json": {
+      "bytes": 1958,
+      "mode": "0644",
+      "sha256": "5471e5b64ebfe9f9e31a5000a5f5022ed895f466697ce730862f664fc287ca93"
+    },
+    "audit/scorer_sealed_reference_reproduction.json": {
+      "bytes": 1391,
+      "mode": "0644",
+      "sha256": "b29b886a1f466c404cb9d5770aab4016ba6d087c550f279f97d0581fa009da49"
+    },
+    "audit/sources_manifest.json": {
+      "bytes": 11597,
+      "mode": "0644",
+      "sha256": "1816b4d5ca021a3a0791991b2d675b9d54eb1211e3aff56d427d54b661aad81c"
+    },
+    "audit/verify_data.py": {
+      "bytes": 5940,
+      "mode": "0644",
+      "sha256": "d88e100db2a120da92411c1e8928fe41aea60dd87ee82e47653bb9e4e0c7057a"
+    },
+    "benchmark.py": {
+      "bytes": 289,
+      "mode": "0644",
+      "sha256": "c37fd83f940a01505f705b03acfc64f4ad2f04175fd7677a55090b1c3bb7ad2b"
+    },
+    "configs/chat_completions.example.json": {
+      "bytes": 324,
+      "mode": "0644",
+      "sha256": "9a570e415354510b6af4c3bc844c6ee013675d900d5873babe306a93ffe64b75"
+    },
+    "configs/mock.example.json": {
+      "bytes": 284,
+      "mode": "0644",
+      "sha256": "36c47ce5401f74bff8d0fa2c2f3b31a52e62d48aca8639b12829709af4f3392a"
+    },
+    "configs/responses.example.json": {
+      "bytes": 336,
+      "mode": "0644",
+      "sha256": "663ef3b5cf5b116cecb66f8cd704f9126eb7324b5a81c7bcb921afea2a087490"
+    },
+    "data/EXPECTED_HASHES.json": {
+      "bytes": 163,
+      "mode": "0644",
+      "sha256": "34d3653ca89e4f8fdd81f56b87e3afb17b7a08a59864ef9b0f3c8005fbc9cc21"
+    },
+    "data/MANIFEST.json": {
+      "bytes": 16582,
+      "mode": "0644",
+      "sha256": "43a336425cf822dc4915811a4682caeabea98cbc7dfe79c1aeca5e1e4c85a50a"
+    },
+    "data/task_specs.json": {
+      "bytes": 3194,
+      "mode": "0644",
+      "sha256": "fefd8e9b9cc253a410871bc81f88f822e8b3ace8c0459c2f0c2b2de429f150ba"
+    },
+    "examples/synthetic_inputs.jsonl": {
+      "bytes": 973,
+      "mode": "0644",
+      "sha256": "ea241703518176bb751d66a1d6efb298355d45d29224eb824d6929d682fcca48"
+    },
+    "examples/synthetic_labels.jsonl": {
+      "bytes": 66,
+      "mode": "0644",
+      "sha256": "9e705ae2f1d179c9d6b21ae23b72c964e8c5acb9642faea81b1fffdbceaa1554"
+    },
+    "pyproject.toml": {
+      "bytes": 386,
+      "mode": "0644",
+      "sha256": "612a10c41bf4f0e7c564c26f8d64db0ab1951e975df83f5510b4e667ad651b6a"
+    },
+    "references/README.md": {
+      "bytes": 4157,
+      "mode": "0644",
+      "sha256": "9ea8f636bb233ce4aca5728b974b8ce9c53f4344181b82de150411ed8fa7e89c"
+    },
+    "references/decider_references.json": {
+      "bytes": 85300,
+      "mode": "0644",
+      "sha256": "a80dfffdbae2eeb01b9872ba47173c5e7659c0a61c9758940387efddba2f93d6"
+    },
+    "references/domain_metrics.csv": {
+      "bytes": 3208,
+      "mode": "0644",
+      "sha256": "1e0359f8e7ad42c11c4f984011226e47a8833db371bb805e57c558a0163d05cc"
+    },
+    "references/task_metrics.csv": {
+      "bytes": 5593,
+      "mode": "0644",
+      "sha256": "f9fddb639248050331639b6b8e2281a97243269573110c447e3af2e04da236e4"
+    },
+    "src/usersim_eval/__init__.py": {
+      "bytes": 106,
+      "mode": "0644",
+      "sha256": "3e98089e9921a673e6756e0adb34af48a0afcb07fdfb7660356cf18d8449529d"
+    },
+    "src/usersim_eval/__main__.py": {
+      "bytes": 8128,
+      "mode": "0644",
+      "sha256": "23f620cacf32d018329463c90841950840b3783fd2926d3fc1d01139e35a2069"
+    },
+    "src/usersim_eval/io.py": {
+      "bytes": 1783,
+      "mode": "0644",
+      "sha256": "8b914e5c6743ddedf7bf6efe5702d0442f6b87959a043db8b6ac38e743b6c332"
+    },
+    "src/usersim_eval/parsing.py": {
+      "bytes": 2915,
+      "mode": "0644",
+      "sha256": "cfb70570a18b91be9fb39e1e165cb1c773e63907415492bfce7aadd1a24c4d0b"
+    },
+    "src/usersim_eval/prompting.py": {
+      "bytes": 2431,
+      "mode": "0644",
+      "sha256": "21f1c2ab8d10bfd6553bf112f9c1bb5fcd4ff9d99128bd38bbcf55a5904f0308"
+    },
+    "src/usersim_eval/run_api.py": {
+      "bytes": 20067,
+      "mode": "0644",
+      "sha256": "8d61950e8241d25f19da6a74eb049ab71e0a6a1143f44570f1348d2ec66d9e5d"
+    },
+    "src/usersim_eval/score.py": {
+      "bytes": 29928,
+      "mode": "0644",
+      "sha256": "3eaaa32ca1f8c4ed93101f5c816df7d5275d60cfc092237c276798520c372e4a"
+    },
+    "tests/test_api.py": {
+      "bytes": 11526,
+      "mode": "0644",
+      "sha256": "7ac6768395911a0513560b3376a482e7d956fa3af337512ccefc091ddb05d750"
+    },
+    "tests/test_api_review.py": {
+      "bytes": 3320,
+      "mode": "0644",
+      "sha256": "8af700107cac615ead2efdadebc341cdc72a73f10811c000bda5831e4a42fa7a"
+    },
+    "tests/test_release.py": {
+      "bytes": 2228,
+      "mode": "0644",
+      "sha256": "e0ee7846e06b75b6bd0682b2267dba89383fcb1d46a5ed44ee51b2ee2a281c25"
+    },
+    "tests/test_score.py": {
+      "bytes": 15423,
+      "mode": "0644",
+      "sha256": "6dfec42271b45687804f8b12ae7eb23908c92153105d138131ac24c951ec4dd9"
+    },
+    "tools/build_data.py": {
+      "bytes": 19453,
+      "mode": "0644",
+      "sha256": "869db140f89520b47b51f2ede6b39e2109e49ab4b323cb0973dc3dbef3932695"
+    },
+    "tools/make_release.py": {
+      "bytes": 19984,
+      "mode": "0644",
+      "sha256": "8d977d5c87a6b4d77dfe0065b8ba1a0a7b3f213773b466ed22a21de955d9320f"
+    }
+  },
+  "hash": "sha256",
+  "manifest_self_reference": "RELEASE_MANIFEST.json is excluded from its own members; its SHA is in archive sidecar and RELEASE_SUMMARY.json",
+  "schema": "usersim_release_manifest_v1",
+  "secret_scan": {
+    "matches": [],
+    "n_files": 46,
+    "pattern_categories": [
+      "private_key",
+      "github_token",
+      "api_key_token",
+      "aws_access_key",
+      "literal_bearer_token",
+      "literal_credential_assignment",
+      "credential_in_url",
+      "private_host_address",
+      "local_absolute_source_path"
+    ],
+    "scope": "GitHub-ready allowlisted text only; true histories are not scanned",
+    "status": "PASS"
+  },
+  "source_artifacts_not_modified": true,
+  "true_dataset_rows": false
+}

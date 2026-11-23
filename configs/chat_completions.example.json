@@ -1,0 +1,14 @@
+{
+  "provider": "chat_completions",
+  "base_url": "https://api.example.com/v1",
+  "model": "REPLACE_WITH_AVAILABLE_MODEL_ID",
+  "api_key_env": "API_KEY",
+  "generation": {
+    "max_completion_tokens": 2048,
+    "temperature": 0
+  },
+  "timeout_seconds": 180,
+  "concurrency": 4,
+  "requests_per_second": 2,
+  "retries": 3
+}

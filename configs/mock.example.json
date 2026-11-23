@@ -1,0 +1,11 @@
+{
+  "provider": "chat_completions",
+  "base_url": "http://127.0.0.1:18765/v1",
+  "model": "synthetic-mock-only",
+  "api_key_env": "MOCK_API_KEY",
+  "generation": {"max_completion_tokens": 128},
+  "timeout_seconds": 10,
+  "concurrency": 1,
+  "requests_per_second": 0,
+  "retries": 0
+}

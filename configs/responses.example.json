@@ -1,0 +1,14 @@
+{
+  "provider": "responses",
+  "base_url": "https://api.openai.com/v1",
+  "model": "REPLACE_WITH_AVAILABLE_MODEL_ID",
+  "api_key_env": "OPENAI_API_KEY",
+  "generation": {
+    "max_output_tokens": 2048,
+    "reasoning": {"effort": "medium"}
+  },
+  "timeout_seconds": 180,
+  "concurrency": 4,
+  "requests_per_second": 2,
+  "retries": 3
+}

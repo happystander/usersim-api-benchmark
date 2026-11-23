@@ -1,0 +1,163 @@
+{
+  "kuairec__watch_ratio": {
+    "domain": "kuairec",
+    "task": "watch_ratio",
+    "question": "Predict this user's playback/duration ratio for the candidate video. Select the most likely interval.",
+    "options": [
+      "no playback (ratio 0)",
+      "0 < playback/duration < 0.25",
+      "0.25 <= playback/duration < 0.5",
+      "0.5 <= playback/duration < 0.9",
+      "0.9 <= playback/duration < 1",
+      "playback/duration >= 1"
+    ],
+    "option_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ordered": true,
+    "n": 4800
+  },
+  "mind__click": {
+    "domain": "mind",
+    "task": "click",
+    "question": "Will this user click the target news article in this impression?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "option_values": [
+      0,
+      1
+    ],
+    "ordered": false,
+    "n": 4000
+  },
+  "tenrec__click": {
+    "domain": "tenrec",
+    "task": "click",
+    "question": "Will this user click the target video when it is shown?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "option_values": [
+      0,
+      1
+    ],
+    "ordered": false,
+    "n": 600
+  },
+  "tenrec__follow": {
+    "domain": "tenrec",
+    "task": "follow",
+    "question": "Will this user follow the target video's creator during this exposure?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "option_values": [
+      0,
+      1
+    ],
+    "ordered": false,
+    "n": 600
+  },
+  "tenrec__like": {
+    "domain": "tenrec",
+    "task": "like",
+    "question": "Will this user like the target video during this exposure?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "option_values": [
+      0,
+      1
+    ],
+    "ordered": false,
+    "n": 600
+  },
+  "tenrec__share": {
+    "domain": "tenrec",
+    "task": "share",
+    "question": "Will this user share the target video during this exposure?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "option_values": [
+      0,
+      1
+    ],
+    "ordered": false,
+    "n": 600
+  },
+  "amazon_movies__rating": {
+    "domain": "amazon_movies",
+    "task": "rating",
+    "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "option_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ordered": true,
+    "n": 3510
+  },
+  "amazon_books__rating": {
+    "domain": "amazon_books",
+    "task": "rating",
+    "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "option_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ordered": true,
+    "n": 2985
+  },
+  "google_local_2021_new_york__rating": {
+    "domain": "google_local_2021_new_york",
+    "task": "rating",
+    "question": "Based on this user's past ratings and the target item, which rating will the user give the target item?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "option_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ordered": true,
+    "n": 10000
+  }
+}

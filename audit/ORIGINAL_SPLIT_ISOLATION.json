@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_audit_name": "usersim_baseline_benchmark_v1 split isolation",
+  "source_audit_sha256": "ff57b2309d9357b537973ee47ecc897679592cba5d1290959f96251c983aba91",
+  "scope": "Previously frozen canonical benchmark train/validation/test split audit; this export does not independently repeat model pretraining or arbitrary external-training-data audits. Original audit covers seven test domains, a superset of the six selected here.",
+  "evidence": {
+    "status": "PASS",
+    "pairs": {
+      "train__validation": {
+        "event_key": 0,
+        "time_prefix_key": 0,
+        "user_key": 1670,
+        "visible_history_sha256": 0,
+        "row_uid": 0
+      },
+      "train__test": {
+        "event_key": 0,
+        "time_prefix_key": 0,
+        "user_key": 0,
+        "visible_history_sha256": 0,
+        "row_uid": 0
+      },
+      "validation__test": {
+        "event_key": 0,
+        "time_prefix_key": 0,
+        "user_key": 0,
+        "visible_history_sha256": 0,
+        "row_uid": 0
+      }
+    },
+    "interpretation": "Same users can legitimately recur at distinct times; user overlap alone is not label leakage. Exact question UID, target event and user-time cutoffs must not overlap across splits. Visible-history reuse is reported, not automatically rejected.",
+    "history_time_proofs": {
+      "test": {
+        "strict_timestamp_verified": 25295,
+        "official_history_precedes_impression_no_click_timestamps_released": 4000,
+        "source_order_only_no_timestamps": 2400
+      },
+      "validation": {
+        "source_metadata_past_only_contract_not_individual_timestamps_in_native_text": 4000
+      },
+      "train": {
+        "source_metadata_past_only_contract_not_individual_timestamps_in_native_text": 200000,
+        "not_temporal_task": 10000
+      }
+    }
+  },
+  "export_additional_training_or_resplitting": false
+}

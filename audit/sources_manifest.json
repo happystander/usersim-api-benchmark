@@ -1,0 +1,221 @@
+{
+  "schema": "usersim_fixed6_sources_manifest_v1",
+  "checked_date": "2026-11-23",
+  "n_questions": 27695,
+  "public_package_contains_true_dataset_rows": false,
+  "domains": {
+    "amazon_books": {
+      "source_version": "Amazon Reviews 2023",
+      "source_subset": "official_5core_rating_only_plus_static_metadata",
+      "n_questions": 2985,
+      "raw_sources": [
+        {
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Books.csv.gz",
+          "bytes": 144479502,
+          "etag": "\"89c950e-62bd9b42d31e1\"",
+          "last_modified": "Thu, 16 Jan 2025 21:44:51 GMT",
+          "filename": "Books.csv.gz",
+          "sha256": "28c5104d0c2f7a7e842da3431606e21a245d8fb317e3434cd20b5c5a7b521615"
+        },
+        {
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Books.jsonl.gz",
+          "bytes": 4942125770,
+          "etag": "\"12692daca-62bda188a2719\"",
+          "last_modified": "Thu, 16 Jan 2025 22:12:54 GMT",
+          "filename": "meta_Books.jsonl.gz",
+          "sha256": "d41f2348d3e0f3099d2a7ee45b304970282199f92a7ccdfe8ba4b1f753009a10"
+        }
+      ],
+      "upstream_page": "https://amazon-reviews-2023.github.io/",
+      "license_status": "No explicit dataset redistribution license located on checked official page/card.",
+      "release_decision": "local_complete_data_only; publish code/hash/aggregate metrics",
+      "source_manifest_sha256": "fa21d0fd88877a075810ee34c6ee779282437ce636d959db1db15a92f52240f2",
+      "citation": {
+        "title": "Bridging Language and Items for Retrieval and Recommendation",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2403.03952"
+      }
+    },
+    "amazon_movies": {
+      "source_version": "Amazon Reviews 2023",
+      "source_subset": "official_5core_rating_only_plus_static_metadata",
+      "n_questions": 3510,
+      "raw_sources": [
+        {
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Movies_and_TV.csv.gz",
+          "bytes": 111047519,
+          "etag": "\"69e735f-62bd9bdcaca13\"",
+          "last_modified": "Thu, 16 Jan 2025 21:47:32 GMT",
+          "filename": "Movies_and_TV.csv.gz",
+          "sha256": "260d72b08d5e501276b349fed80ad23715dc56bd90fb89a52598ac7194a0ade5"
+        },
+        {
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Movies_and_TV.jsonl.gz",
+          "bytes": 271381871,
+          "etag": "\"102cf56f-62bda619713b9\"",
+          "last_modified": "Thu, 16 Jan 2025 22:33:20 GMT",
+          "filename": "meta_Movies_and_TV.jsonl.gz",
+          "sha256": "0afbb248ddb00c012c3e2c1e68505b7cd28b02a2c83fb4421ff0c71ad5a48b8d"
+        }
+      ],
+      "upstream_page": "https://amazon-reviews-2023.github.io/",
+      "license_status": "No explicit dataset redistribution license located on checked official page/card.",
+      "release_decision": "local_complete_data_only; publish code/hash/aggregate metrics",
+      "source_manifest_sha256": "d23680568acf0bc3c96c56ded499bdc0867e84bbbfe2843be41dda02b3f44b12",
+      "citation": {
+        "title": "Bridging Language and Items for Retrieval and Recommendation",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2403.03952"
+      }
+    },
+    "google_local_2021_new_york": {
+      "source_version": "Google Local 2021 New York full ratings",
+      "n_questions": 10000,
+      "raw_sources": [
+        {
+          "filename": "rating-New_York.csv.gz",
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/rating-New_York.csv.gz",
+          "bytes": 638343298,
+          "sha256": "cdf9f81e8f2e3e05ab1a62ee9dde052bf3d1d9c916df6849bdf4250fa3b2eaff"
+        },
+        {
+          "filename": "meta-New_York.json.gz",
+          "url": "https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/meta-New_York.json.gz",
+          "bytes": 60954605,
+          "sha256": "b0d618a3e0d7286991f816a16079727e15ae20fdc2a6195d8d4ffae2cc28c534"
+        }
+      ],
+      "upstream_page": "https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/",
+      "license_status": "No explicit dataset redistribution license located on checked official page.",
+      "release_decision": "local_complete_data_only; publish code/hash/aggregate metrics",
+      "source_manifest_sha256": "829381c3c2eaf82c159906ea2e4b9e914db2dd9bfc4cf711d0fbfb012da26e9c",
+      "citations": [
+        {
+          "title": "UCTopic: Unsupervised Contrastive Learning for Phrase Representations and Topic Mining",
+          "year": 2022,
+          "url": "https://aclanthology.org/2022.acl-long.426/"
+        },
+        {
+          "title": "Personalized Showcases: Generating Multi-Modal Explanations for Recommendations",
+          "year": 2023,
+          "url": "https://arxiv.org/abs/2207.00422"
+        }
+      ]
+    },
+    "kuairec": {
+      "source_version": "KuaiRec official big+small matrix",
+      "n_questions": 4800,
+      "upstream_page": "https://github.com/chongminggao/KuaiRec",
+      "raw_sources": [
+        {
+          "filename": "big_matrix.csv",
+          "sha256": "4ee1a72ff9ce4e86ef50525da9dfd7aefcefa717b37c9d570010f689c42f4ef9"
+        },
+        {
+          "filename": "small_matrix.csv",
+          "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15"
+        },
+        {
+          "filename": "kuairec_caption_category.csv",
+          "sha256": "08f6ec40059c5a7ecdcebf615d080d9cf8f59f9497f6d66e8d5ccabdc7cab2d9"
+        }
+      ],
+      "archive": {
+        "official_download": "https://zenodo.org/records/18164998/files/KuaiRec.zip",
+        "bytes": 431964858,
+        "md5_official": "261550d472c48eff4990fb13c0e5bcf7",
+        "md5_verified": true,
+        "sha256": "c23f211cf109c7a060a25a4afe9e8c681b1ccbbc816cca921d87ad37dd11c70c",
+        "retrieved_date": "2026-10-09",
+        "extraction": "Only chronological logs and basic content metadata; all feedback aggregate files deliberately not extracted."
+      },
+      "license_status": "CC-BY-SA-4.0 in official repository; preserve attribution, license notices and adaptation terms for separate redistribution.",
+      "license_url": "https://github.com/chongminggao/KuaiRec/blob/main/LICENSE",
+      "release_decision": "local_complete_data_only in this six-domain package; no partial dataset published",
+      "citation": {
+        "title": "KuaiRec: A Fully-Observed Dataset and Insights for Evaluating Recommender Systems",
+        "year": 2022,
+        "doi": "10.1145/3511808.3557220",
+        "url": "https://doi.org/10.1145/3511808.3557220"
+      },
+      "source_protocol_sha256": "2830cb2a7ef027cb95892082d1338111c1f2e1cec3b30474708393b51cc66ed3"
+    },
+    "mind": {
+      "source_version": "MIND-large dev",
+      "n_questions": 4000,
+      "upstream_page": "https://msnews.github.io/",
+      "raw_sources": [
+        {
+          "filename": "news.tsv",
+          "sha256": "03ba5f02160672500bf5f1af6dd18e8f99830a845b08ca9fd9fbbc9bdd72baff"
+        },
+        {
+          "filename": "behaviors.tsv",
+          "sha256": "7031ced7b8de5183c1bf2c4a303018df8a49d858714597421d9489e571d87b45"
+        }
+      ],
+      "mirror": {
+        "download_url": "https://huggingface.co/Teemu5/news/resolve/a63a21fd8fdfd2daed6f63d2ddcd381261de5712/MINDlarge_dev.zip",
+        "mirror_repository": "Teemu5/news",
+        "mirror_revision": "a63a21fd8fdfd2daed6f63d2ddcd381261de5712",
+        "archive_bytes": 103592887,
+        "archive_sha256": "67b0437b48b6baee5655b6063a56d29edbcc92308fc0140555b0ae27263cf9e9",
+        "mirror_note": "Public third-party archive, download SHA matches mirror LFS. Official archive unavailable; byte identity with official archive is NOT asserted. TSV schema/coverage/counts checked separately."
+      },
+      "license_status": "Microsoft Research License section2(a) prohibits dataset distribution. Section1(c) permits result publication without a material portion of dataset.",
+      "license_url": "https://github.com/msnews/MIND/blob/master/MSR%20License_Data.pdf",
+      "license_pdf_sha256": "81bcedcb0b42b01759848294f30d2f8ba6fa475c426b092bb03dac22024e30f0",
+      "release_decision": "local_complete_data_only; no true rows, labels or per-question predictions in GitHub, including private repositories",
+      "source_integrity_limitation": "Public third-party raw ZIP mirror. SHA verified against that mirror's LFS object; official current download gated and legacy Azure disabled, so official byte identity not established.",
+      "citation": {
+        "title": "MIND: A Large-scale Dataset for News Recommendation",
+        "year": 2020,
+        "url": "https://aclanthology.org/2020.acl-main.331/"
+      },
+      "source_manifest_sha256": "189359ea1539770580025419485cc01dfe1417b99a6cadde5c219e5173598b75"
+    },
+    "tenrec": {
+      "source_version": "QB-video fixed partial research mirror",
+      "n_questions": 2400,
+      "upstream_page": "https://github.com/yuangh-x/2022-NIPS-Tenrec",
+      "raw_sources": [
+        {
+          "sha256": "4357e38dc40929e573bbc0217f711396d0079db9dcd18ba7954a53082a7883a2",
+          "bytes": 34267835,
+          "rows": 1048575,
+          "mirror_url": "https://raw.githubusercontent.com/TianhaoShi2001/DRFO/de98dc3a49d549d3de1046b2625147dae43a29cc/QB-video.zip",
+          "mirror_commit": "de98dc3a49d549d3de1046b2625147dae43a29cc",
+          "official_expected_rows": 2442299,
+          "official_expected_users": 34240,
+          "official_expected_items": 130637,
+          "mirror_truncated": true,
+          "not_official_hash_verified": true,
+          "truncation_note": "1,048,575 data rows equals an Excel sheet row limit minus its header; truncation mechanism and full-file prefix identity are unverified."
+        }
+      ],
+      "license_status": "Official acceptance required; research use only. Official author disallows processed dataset download links in issue19.",
+      "license_url": "https://static.qblv.qq.com/qblv/h5/algo-frontend/tenrec_dataset.html",
+      "processed_release_restriction": "https://github.com/yuangh-x/2022-NIPS-Tenrec/issues/19#issuecomment-1518043647",
+      "academic_use_clarification": "https://github.com/yuangh-x/2022-NIPS-Tenrec/issues/12",
+      "release_decision": "local_complete_data_only; publish processing code, source hashes, aggregate metrics",
+      "source_limitations": [
+        "Partial mirror; official full file byte identity not established.",
+        "No timestamps; within-user source order only.",
+        "No semantic titles."
+      ],
+      "citation": {
+        "title": "Tenrec: A Large-scale Multipurpose Benchmark Dataset for Recommender Systems",
+        "year": 2022,
+        "url": "https://papers.neurips.cc/paper_files/paper/2022/hash/4ad4fc1528374422dd7a69dea9e72948-Abstract-Datasets_and_Benchmarks.html"
+      },
+      "source_candidate_report_sha256": "ae88760a1fc444e034429429178aff533cce9e667de402bd155dd2490643b8a5",
+      "source_selected_audit_sha256": "84aef38b8b2866073ded044c96a445a01cd789c8890abd150075b9ee55050ca1"
+    }
+  },
+  "current_primary_license_page_checks": {
+    "mind_license_pdf_sha256": "81bcedcb0b42b01759848294f30d2f8ba6fa475c426b092bb03dac22024e30f0",
+    "amazon_official_card_sha256": "98564a55cfca48704ee5c9d30df11f5a0c24d00e19c53c4ec7fb34abcec5ae0f",
+    "google_official_page_sha256": "19a740d61d1e40c00a7b655ef5f3a9f633a665cab57001ebc3c59c41d28cf66c",
+    "tenrec_issue19_comments_api_sha256": "aff163ca43cb96388c312c04b8a5949d209dce1906dc12aa1e06447cf0cd6e8d"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_labels_sha256": "69a05b84ae655ef36c17d95bdc3e9bbf80433c4e3d543528bca4c1879199f4f5",
+  "strict_timestamp_checks_recomputed_from_visible_rows": {
+    "kuairec": 4800,
+    "amazon_movies": 3510,
+    "amazon_books": 2985,
+    "google_local_2021_new_york": 10000
+  },
+  "original_time_proof_coverage": {
+    "kuairec__strict_timestamp_verified": 4800,
+    "mind__official_history_precedes_impression_no_click_timestamps_released": 4000,
+    "tenrec__source_order_only_no_timestamps": 2400,
+    "amazon_movies__strict_timestamp_verified": 3510,
+    "amazon_books__strict_timestamp_verified": 2985,
+    "google_local_2021_new_york__strict_timestamp_verified": 10000
+  },
+  "mind_boundary": "Official past-click history preceding the impression; individual click timestamps are not released. No stronger timestamp proof is invented.",
+  "tenrec_boundary": "Original source-order proof, not independent timestamp proof; visible strings do not expose historical timestamps.",
+  "GT_target_values_read_into_model_prompt": false
+}

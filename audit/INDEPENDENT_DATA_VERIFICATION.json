@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "n_questions": 27695,
+  "domain_counts": {
+    "kuairec": 4800,
+    "mind": 4000,
+    "tenrec": 2400,
+    "amazon_movies": 3510,
+    "amazon_books": 2985,
+    "google_local_2021_new_york": 10000
+  },
+  "class_counts": {
+    "kuairec__watch_ratio": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "mind__click": [
+      2000,
+      2000
+    ],
+    "tenrec__click": [
+      300,
+      300
+    ],
+    "tenrec__follow": [
+      300,
+      300
+    ],
+    "tenrec__like": [
+      300,
+      300
+    ],
+    "tenrec__share": [
+      300,
+      300
+    ],
+    "amazon_movies__rating": [
+      702,
+      702,
+      702,
+      702,
+      702
+    ],
+    "amazon_books__rating": [
+      597,
+      597,
+      597,
+      597,
+      597
+    ],
+    "google_local_2021_new_york__rating": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000
+    ]
+  },
+  "gzip_chunks_restore_exact_JSONL": true,
+  "UID_GT_and_native_bridge_coverage_exact": true,
+  "native_token_roundtrip_receipts": 27695,
+  "all_model_inputs_target_feedback_free": true,
+  "context_input_row_hashes_verified": true,
+  "credentials_read": false,
+  "API_calls": false,
+  "GPU_used": false
+}

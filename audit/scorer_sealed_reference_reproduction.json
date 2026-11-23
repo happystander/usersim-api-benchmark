@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "purpose": "CPU reproduction of previously sealed hard-prediction metrics; no new model/API run",
+  "n_questions": 15200,
+  "n_domains": 4,
+  "n_tasks": 12,
+  "n_metric_checks": 64,
+  "absolute_tolerance": 1e-12,
+  "reference_name": "fixed_behavior_profile_cpu_score_v1/lettingo",
+  "reference_sha256": "8987f6e93ee9bb6f1079604e56ef698fc0710460b2ebb944f0e0fdc485d20305",
+  "canonical_scorer_sha256": "9e277f3c917addcba6cc68121bc2e61db1be74ca48d758065882c7fb11b2995d",
+  "portable_scorer_sha256": "3eaaa32ca1f8c4ed93101f5c816df7d5275d60cfc092237c276798520c372e4a",
+  "sources_sha256": {
+    "inputs": "93e4b38c5a243a9100e3642d1c0965d2aa5b0c1505e65aad81df8f69c1ee96b8",
+    "labels": "27cbc75f403b18c0f86d7d44d29cf7b50f9985b216c3586b5a90d48ed7440c1d",
+    "prediction_shards": [
+      "8d91e118bba2e886e998d1b2229d01466f2ea476c5d1d3ec36f694f016772761",
+      "46ee521080532905065cf3ea6ecc7b3a426de18bdab386e770d8224cbdc7a54c",
+      "08df0ec5be04a5aaf78142ffa5b2c3f5b25e5e9a362a75831a8361983d3f5cb5",
+      "aca63a569d35a63ce8fd583332acd14917265abc42ce76b1ae508332e4f057d9"
+    ]
+  },
+  "note": "This scorer audit includes KuaiRand because the sealed behavior-only reference includes it. KuaiRand is excluded from the released six-domain benchmark.",
+  "unit_tests": 22,
+  "cohort_semantics_sha256": "f94e2d6d6e33197af9fbb34d319cf6576ef5f468422902c5fbf8cda9a4a04d74"
+}

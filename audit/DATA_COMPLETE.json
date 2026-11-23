@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "n_questions": 27695,
+  "manifest_sha256": "43a336425cf822dc4915811a4682caeabea98cbc7dfe79c1aeca5e1e4c85a50a",
+  "data_audit_sha256": "fa9c5fbdb0e46c27de693b1387db1ee4518e3c02da9db373dac9fe0396da2dee",
+  "per_row_bridge_sha256": "8e826fd70b7239db55aa88dd1829af442750f7e578ede9c879065778f33a037f",
+  "build_script_sha256": "869db140f89520b47b51f2ede6b39e2109e49ab4b323cb0973dc3dbef3932695",
+  "native_token_roundtrip_rows": 27695,
+  "executed_build_script_sha256": "102b641812699bc85fdd794475f66c5ddec2939332f004cb4ac4f55de0203394",
+  "postbuild_metadata_refinement": "Added EXPECTED_HASHES and task specifications to portable manifest; clarified that removal of the standalone user_id field does not remove pseudonymous identifiers embedded in original UIDs. Model input/label/bridge bytes and all native token verification results remain unchanged."
+}
