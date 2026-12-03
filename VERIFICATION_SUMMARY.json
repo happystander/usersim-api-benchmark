@@ -21,10 +21,64 @@
     "CUDA_initialized": false,
     "model_backbone_loaded": false
   },
-  "original_training_source_files_pinned": 547,
+  "original_training_source_files_pinned": 549,
   "code_secret_and_forbidden_artifact_scan": "PASS",
   "raw_execution_logs_in_repository": false,
   "real_dataset_rows_in_repository": false,
   "model_weights_in_repository": false,
-  "note": "Aggregated verification summary, not an execution log. Original raw receipts remain on the project server."
+  "note": "Aggregated verification summary, not an execution log. Original raw receipts remain on the project server.",
+  "handoff_repair_20261203": {
+    "unit_tests": {
+      "passed": 87,
+      "total": 87,
+      "includes_original_API_50_and_new_recovery_37": true
+    },
+    "private_evaluation_repo": "happystander/usersim-evaluation-handoff",
+    "private_verified": true,
+    "archive_revision": "1e9c8539b1330e20753966cec99723810ce66971",
+    "new_archives": 3,
+    "new_files_downloaded_extracted_and_SHA256_verified": 77,
+    "all_six_bundles_files_verified": 561,
+    "OOD_native_loaders": {
+      "rating": {
+        "status": "PASS",
+        "questions": 16495
+      },
+      "behavior": {
+        "status": "PASS",
+        "questions": 15200
+      }
+    },
+    "API_fixed_cohort_and_canonical_audit": {
+      "status": "PASS",
+      "questions": 27695,
+      "domains": 6,
+      "tasks": 9,
+      "chunks": 56,
+      "target_feedback_free": true,
+      "native_token_roundtrip_receipts_verified": 27695
+    },
+    "external_paid_calls": 0,
+    "GPU_used": false,
+    "training_restarted": false,
+    "independent_receiver_host_verified": false,
+    "scientific_endpoint_completed_by_repair": false,
+    "legacy_paths_source_host": {
+      "status": "PASS",
+      "legacy_bundle_files_freshly_verified": 484,
+      "static_configuration_files_freshly_verified": 3,
+      "existing_paths_only": true,
+      "restoration_writes": 0,
+      "sealed_configuration_rewritten": false
+    },
+    "downloaded_no_rhfc_epoch1_checkpoint": {
+      "status": "PASS",
+      "update": 2590,
+      "original_validator_config_none": true,
+      "require_production": true,
+      "checkpoint_complete_sha256": "95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8",
+      "seal_unchanged": true
+    },
+    "validation_scope": "Downloaded HF bytes and this original host dependency graph. OOD/API and checkpoint checks were separate CPU invocations; receiver must run its own full preflight. Not a GPU resume or an evaluation endpoint."
+  }
 }

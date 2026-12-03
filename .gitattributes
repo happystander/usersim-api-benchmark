@@ -4,6 +4,8 @@ training/recovery/** -text
 training/campaign/** -text
 training/SOURCE_PINS.json -text
 training/ASSET_MANIFEST.json -text
+training/LEGACY_STATIC_FILES.json -text
+evaluation/EVALUATION_ASSET_MANIFEST.json -text
 
 # These four upstream snapshots intentionally contain an extra final blank line.
 training/project/scripts/_bootstrap.py whitespace=-blank-at-eof

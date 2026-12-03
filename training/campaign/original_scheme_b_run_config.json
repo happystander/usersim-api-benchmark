@@ -1,0 +1,184 @@
+{
+  "model": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/data/models/decider_2b_v8",
+  "model_lock": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/configs/decider_model_lock.json",
+  "init_adapter": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/runs/decider_joint_sft210k_then_rl50k_20261007/sft/checkpoints/step_00004375",
+  "data": "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_joint_rl_20261021",
+  "out": "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_joint_rl4_20261021_v2/train",
+  "world_size": 4,
+  "epochs": 4,
+  "global_batch": 48,
+  "micro_max_rows": 12,
+  "micro_max_tokens": 32768,
+  "max_length": 10000,
+  "lr": 1e-06,
+  "warmup": 50,
+  "seed": 20261018,
+  "arm": "tiltsoft",
+  "rho": 0.7,
+  "reward_scale": 0.5,
+  "tiger_temperature": 1.0,
+  "extra_kl": 0.001,
+  "natural_sample_weight": 1.0,
+  "injected_sample_weight": 0.1,
+  "save_every": 100,
+  "log_every": 10,
+  "smoke": false,
+  "schema": "sidreasoner_joint_rl_run_v1",
+  "stage": "sidreasoner_joint_tiger_prior_rl4_v1",
+  "domain": "joint_amazon_three_domains",
+  "training_scope": "joint_three_domains",
+  "training_domains": [
+    "amazon_industrial",
+    "amazon_games",
+    "amazon_office"
+  ],
+  "domain_train_counts": {
+    "amazon_industrial": 36259,
+    "amazon_games": 49133,
+    "amazon_office": 38924
+  },
+  "n_train": 124316,
+  "updates_per_epoch": 2590,
+  "total_updates": 10360,
+  "data_sha256": "05f0df3c0c123a7590f68afadc31b39aaf283e591672d22caaf619de86d45b60",
+  "data_complete_sha256": "3aaee255cb48525a2b64a0227ebe9b00d6138e224d355716bd1e503fa2bf9aca",
+  "curriculum_schedule": {
+    "1": {
+      "A": 0.8,
+      "B": 0.1,
+      "C": 0.1
+    },
+    "2": {
+      "A": 0.4,
+      "B": 0.3,
+      "C": 0.3
+    },
+    "3": {
+      "A": 0.0,
+      "B": 0.3,
+      "C": 0.7
+    },
+    "4": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 1.0
+    }
+  },
+  "objective_revision": "tiger_prior_adaptive_exact_kl_tilt_v1",
+  "objective": "tiltsoft: CE(detached_target,policy)+0.001*KL(policy||SFT4375)",
+  "init_adapter_identity": {
+    "files_sha256": {
+      "COMPLETE": "e4b94d5cdf17817fa96cbbc72f306d1ce3e2ba7710490daba93a2361fd9163eb",
+      "adapter_model.safetensors": "74e66777775fc1b3c811a7564dc46b6481170b6c3075392576d78d5e473051be",
+      "adapter_config.json": "fa4ef396ebdc03806418d12b43237170db62de96cc0132ae7203a3d155fcf5ae",
+      "run_config.json": "589d034f3f9ee6d1eac010f3f67aa51ce1642f69476a069433b227def28feac0",
+      "progress.json": "ee3569e423dbe602035377a8f4cacb9fed25433384cf364e5b33c932629b9c48"
+    },
+    "step": 4375,
+    "source_epoch": 1,
+    "n_tensors": 372,
+    "r": 16,
+    "alpha": 32,
+    "transfer": "weights_only",
+    "source_optimizer_loaded": false,
+    "source_progress_loaded": false
+  },
+  "base_files_sha256": {
+    "config.json": "6cb8daca9fb653c61485ff7452fc068bacd5c27cbee659ecd24b47186b0d1b52",
+    "decider_config.json": "f2e21a1b25ff8c5c6bdf4c6d337e9c8e41385333ae66ca67aa1a7908d8f393d3",
+    "model.safetensors": "49ca58057fd0cc34a70ffdbf5b8353659868a551fdcf1d3c395693041db1d588",
+    "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+    "tokenizer_config.json": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250"
+  },
+  "model_lock_sha256": "33b453196eed17986681c5112e20d3cf42e7494307505fcc8e21067c5ff79678",
+  "model_identity": {
+    "repo_id": "Mapika/decider-2b",
+    "tag": "v8",
+    "content_sha256": {
+      "config.json": "6cb8daca9fb653c61485ff7452fc068bacd5c27cbee659ecd24b47186b0d1b52",
+      "decider_config.json": "f2e21a1b25ff8c5c6bdf4c6d337e9c8e41385333ae66ca67aa1a7908d8f393d3",
+      "model.safetensors": "49ca58057fd0cc34a70ffdbf5b8353659868a551fdcf1d3c395693041db1d588",
+      "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "tokenizer_config.json": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250"
+    }
+  },
+  "reference_identity": {
+    "files_sha256": {
+      "COMPLETE": "e4b94d5cdf17817fa96cbbc72f306d1ce3e2ba7710490daba93a2361fd9163eb",
+      "adapter_model.safetensors": "74e66777775fc1b3c811a7564dc46b6481170b6c3075392576d78d5e473051be",
+      "adapter_config.json": "fa4ef396ebdc03806418d12b43237170db62de96cc0132ae7203a3d155fcf5ae",
+      "run_config.json": "589d034f3f9ee6d1eac010f3f67aa51ce1642f69476a069433b227def28feac0",
+      "progress.json": "ee3569e423dbe602035377a8f4cacb9fed25433384cf364e5b33c932629b9c48"
+    },
+    "frozen": true,
+    "temperature": 1.0,
+    "mode": "separate_frozen_gpu_model_per_rank"
+  },
+  "source_sha256": {
+    "scripts/train_sidreasoner_tiger_prior.py": "2b7c815b12b251d8e8fb8f58a9c5461105cc6820eb07b343b87ab41ffd91fb5d",
+    "src/decider_usersim/sidreasoner_tiger_prior_objective.py": "a7a4779e0bd53d5158032eb186d15cd0b7a7200065b1269ea8bcd4a18bdb5791",
+    "src/decider_usersim/sidreasoner_domain_rl_rank_curriculum.py": "8a8b6831e7482fd501e892660197e502273a2119a2b960432a6b891aa859c12f",
+    "src/decider_usersim/sidreasoner_domain_rl_var_k.py": "a19521c1e15455974b7dcb364ccf8ba546f8a7cbb2a2d209a31fe73f960f2a10",
+    "src/decider_usersim/sidreasoner_domain_rl_kl.py": "8ca598f6a3996ced10254259a15fce1b667fd306459d1457e33abdca569969f5",
+    "src/decider_usersim/sidreasoner_domain_rl.py": "005e57ef78065d78256a5b33ef35727070806d9fe0a8f6d52a115ceeb0afbdb1",
+    "scripts/evaluate_decider_benchmarks.py": "8bdf8f1a465618755a1d541744b3d13ba587197ef9ea0886238217b6a3fb1615",
+    "src/decider_usersim/sidreasoner_domain_rl_rank_data.py": "3e1e79b5349bff7b4405af3e89efe22d6bdf9076c18e59d26f14c1845ba86b6b",
+    "src/decider_usersim/sidreasoner_rank_curriculum_data.py": "efe8c64b9bb6291b9800212269abd25df7a0e4f23772200c687c1dae65e76d4d",
+    "src/decider_usersim/sidreasoner_domain_rl_var_k_data.py": "5ab825c0022a24dfdbda46140f7453c5d4e164428eac7ba0a5fc2730e06f887a",
+    "src/decider_usersim/sidreasoner_rank_training_rerank.py": "22e458fec4783d4df4ff53862c12b40cc91ddf60bf668db65b497fe3462a80a6",
+    "src/decider_usersim/sidreasoner_tiger_candidate_score.py": "23153955bda8035ac851e70ca58f81c1fac54b495d654cf0262b952a1a34b05c",
+    "src/decider_usersim/sidreasoner_tiger.py": "21fffe58b3ef7b929c7855755ab8646cc856a1df050c40be74389346eb7e522c",
+    "src/decider_usersim/sidreasoner_var_k_rerank.py": "7326f11297d41bb1b5fda9cad0a3989037c34294894c6cd3fe1691b5d1b0583d",
+    "src/decider_usersim/sidreasoner_rerank.py": "c52a73a1f17c17087415c59d4f8336d1da85730047a3d09f75084bf94a212571",
+    "src/decider_usersim/amazon_natural_rerank.py": "4a8a56469f302d114c3e5e767845f0ba10a01b795b1da0e2498da9bb1b730eee",
+    "src/decider_usersim/runtime.py": "5b5b5fa7569e6234401e2d0f653911336353c40e7ada3e10291c23c64a6b9b19",
+    "vendor/decider/decider/model.py": "2feae466895e84b7637ee3504522d809d88dded0b290f6c87b071e4b7f43e027",
+    "vendor/decider/decider/prompt.py": "46f8158cd00c708408f6340340517c5a0c50fb0a339d0e46cd0a30f8801624cd",
+    "scripts/train_sidreasoner_joint_rl.py": "e7d8c334e28bf58f060a40f78fe630db64d9c402d422dd84f21539e743ceaa40",
+    "src/decider_usersim/sidreasoner_joint_rl_data.py": "50b2fdba7ed90b1673cdb6ab265b83e1a344bad258b1fe02f797f600446c6c9c",
+    "scripts/build_sidreasoner_joint_rl_cache.py": "b4735d4e3fc889fe4660eec035535e974025ea033e3538329b29a17a62630be5"
+  },
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "numpy": "1.26.4",
+    "safetensors": "0.8.0"
+  },
+  "production_result_eligible": true,
+  "adaptation": "lora_only",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "trainable_tensor_count": 372,
+  "precision": "bf16",
+  "training_dropout": "disabled",
+  "gradient_checkpointing": "on",
+  "weight_decay": 0.0,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip": 1.0,
+  "temperature": 1.0,
+  "ordered": false,
+  "kl_weight": 0.001,
+  "reference_policy": "sft4375",
+  "target_gradients": false,
+  "runtime_topology": "one_shared_policy_four_rank_ddp",
+  "physical_gpus": [
+    0,
+    3,
+    6,
+    7
+  ],
+  "sample_weighting": {
+    "natural": 1.0,
+    "injected": 0.1,
+    "normalization": "sum_weights_of_entire_global_optimizer_batch"
+  },
+  "shuffle": "sealed joint global permutation per epoch; DDP disjoint strides; no padding/repeats",
+  "lr_schedule": "warmup50+cosine over first3 mixed epochs; retain Adam moments, restart warmup50+cosine for all-C epoch4",
+  "lr_restart_after_epoch": 3,
+  "gradient_reduction": "world_size * local_weighted_numerator / global_weight_sum, then DDP mean",
+  "validation_and_test": "fixed natural candidates, no GT injection, no checkpoint selection by OOD"
+}

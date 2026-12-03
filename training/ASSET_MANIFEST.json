@@ -3161,5 +3161,15 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     ]
+  },
+  "exclusions_scope": "The excluded list applies only to the original three training/model bundles. Authorized evaluation assets are separately pinned in evaluation/EVALUATION_ASSET_MANIFEST.json.",
+  "evaluation_assets": {
+    "manifest": "evaluation/EVALUATION_ASSET_MANIFEST.json",
+    "repo_id": "happystander/usersim-evaluation-handoff",
+    "repo_type": "dataset",
+    "private": true,
+    "owner_permission_confirmed": "2026-12-03",
+    "purpose": "personal research and own authorized agents",
+    "ssh_transfer_required": false
   }
 }

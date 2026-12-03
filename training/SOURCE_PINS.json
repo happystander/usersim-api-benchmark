@@ -548,10 +548,13 @@
     "training/collection/remote_event_watch.py": "de852614758f43e870ad490227eda39c35326d48a162f6fa4ec1ac1981be92e4",
     "training/campaign/experiment_config.json": "57bf39ca4f8e81d86aafe738b6ce0b9ffeb64f2e6137786b9ef99402e6ddeb5c",
     "training/campaign/PREDECLARED_PROTOCOL.json": "6ae46fc1fa3b6361683eb45777d41737c3eb528d6ed75d0891049841d3fab243",
-    "training/project/configs/decider_model_lock.json": "33b453196eed17986681c5112e20d3cf42e7494307505fcc8e21067c5ff79678"
+    "training/project/configs/decider_model_lock.json": "33b453196eed17986681c5112e20d3cf42e7494307505fcc8e21067c5ff79678",
+    "training/campaign/original_scheme_b_run_config.json": "a935afdab003badd726bd54eb11a8fb7ab3641035e51515ed577594bf746d384",
+    "training/campaign/decider_v8_config.json": "6cb8daca9fb653c61485ff7452fc068bacd5c27cbee659ecd24b47186b0d1b52"
   },
   "original_scientific_source_bytes_preserved": true,
   "runtime_logs_or_credentials_included": false,
   "candidates_are_not_live_or_production_approved": true,
-  "excluded_withdrawn_plan": "production_candidate/CANDIDATE_PLAN.json rev1; only rev2 reference is retained, and all old owned plans remain invalid after user pause"
+  "excluded_withdrawn_plan": "production_candidate/CANDIDATE_PLAN.json rev1; only rev2 reference is retained, and all old owned plans remain invalid after user pause",
+  "additional_static_configs_note": "Exact-byte original config copies for legacy path restoration; no sealed configuration was edited."
 }

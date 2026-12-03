@@ -1,0 +1,665 @@
+{
+  "schema": "usersim_private_handoff_assets_v1",
+  "created_at": "2026-12-03T10:37:41.645361+00:00",
+  "paused": true,
+  "private": true,
+  "scope": "evaluation assets repair; complements training/ASSET_MANIFEST.json",
+  "transfer_policy": "Git code and metadata; owner-authorized private HF assets; no SSH transfer",
+  "license_boundary": {
+    "owner_permission_confirmed": "2026-12-03",
+    "purpose": "personal research and own authorized agents",
+    "new_data_license_granted": false,
+    "public_redistribution_authorized": false
+  },
+  "bundles": [
+    {
+      "filename": "ood7_native_caches.tar.gz",
+      "size_bytes": 286417399,
+      "sha256": "2d65b371aabb95e3e7d9b8b172a4438a013f46fee27c89b9e50966ce28f31f2f",
+      "member_count": 13,
+      "uncompressed_file_bytes": 1538632713,
+      "id": "ood7_native_caches",
+      "scope": "Seven-domain Decider native immutable caches; 31,695 questions",
+      "files": [
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/COMPLETE",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/COMPLETE",
+          "size_bytes": 116,
+          "sha256": "304e26219c67a07d4e01c08635e3c1f699aea83932be914bdbe3625828ce327a"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/lengths.npy",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/lengths.npy",
+          "size_bytes": 66108,
+          "sha256": "70800e009053f253ea62d5076af1142aec96b5e07483b412d016a7817125c8ca"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/manifest.json",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/manifest.json",
+          "size_bytes": 44012,
+          "sha256": "80817a949031ed7c416e365190d8810fe5667fd6045fbd2b3a4a6e88ff0563e8"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/record_offsets.npy",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/record_offsets.npy",
+          "size_bytes": 132088,
+          "sha256": "1eefc732cb43f2c5a718b143d0d456322bdfb06eb5a2fbcd738cbf4644e1c7c9"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/records.jsonl",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/records.jsonl",
+          "size_bytes": 49399262,
+          "sha256": "b10268489951fd30c5cd6c124c9a764de5ee2ca5d251a07d058b925dd6e87e1c"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/token_offsets.npy",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/token_offsets.npy",
+          "size_bytes": 132096,
+          "sha256": "8a3b2103e164f926f33cb6391b870286f57720b8c43e3a1b2c88c9ab974a8525"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/tokens.bin",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1/tokens.bin",
+          "size_bytes": 421971544,
+          "sha256": "b800daa3cff2cbdae093141ee03ffa1f0be22ba6e7f5c924f135bdef0416d1c6"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/COMPLETE",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/COMPLETE",
+          "size_bytes": 116,
+          "sha256": "3074434b161cee7bd7575d103e56529a08daff6c0d659eacec8ba7100c4e0b25"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/lengths.npy",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/lengths.npy",
+          "size_bytes": 60928,
+          "sha256": "3d9776e227fdd42b467316eff5298aa8c245ec284006201b3fe0a11957698bfe"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/manifest.json",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/manifest.json",
+          "size_bytes": 33746,
+          "sha256": "1f92b3186a391e36edc56918a12a606e761136fb0140b0404037e9fe07e9a88a"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/records.jsonl",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/records.jsonl",
+          "size_bytes": 570402077,
+          "sha256": "b464a9ef097c875369b6132c49bb360e772e6f4aea2893b22cce54e32fbf67e4"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/token_offsets.npy",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/token_offsets.npy",
+          "size_bytes": 121736,
+          "sha256": "82e34fc336762e721855c7444afb418745fd976be0932f73dafe8086439fe09d"
+        },
+        {
+          "member": "legacy-layout/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/tokens.bin",
+          "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined/tokens.bin",
+          "size_bytes": 496268884,
+          "sha256": "ea9f05cae2ee16446ff8387ea0d5889539877814457382d8f99e562dc6eea889"
+        }
+      ],
+      "repo_id": "happystander/usersim-evaluation-handoff",
+      "repo_type": "dataset",
+      "revision": "1e9c8539b1330e20753966cec99723810ce66971",
+      "transfer_policy": "owner_authorized_private_HF_backup_only"
+    },
+    {
+      "filename": "api6_fixed_cohort.tar.gz",
+      "size_bytes": 139052634,
+      "sha256": "98f754475c8e7b0d9bfb11164da684dea218fe282bd6e7dda207370176283bb6",
+      "member_count": 5,
+      "uncompressed_file_bytes": 591468965,
+      "id": "api6_fixed_cohort",
+      "scope": "Six-domain API fixed cohort; 27,695 questions; KuaiRand excluded",
+      "files": [
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/EXPECTED_HASHES.json",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/EXPECTED_HASHES.json",
+          "size_bytes": 163,
+          "sha256": "34d3653ca89e4f8fdd81f56b87e3afb17b7a08a59864ef9b0f3c8005fbc9cc21"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/MANIFEST.json",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/MANIFEST.json",
+          "size_bytes": 16582,
+          "sha256": "43a336425cf822dc4915811a4682caeabea98cbc7dfe79c1aeca5e1e4c85a50a"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/inputs.jsonl",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/inputs.jsonl",
+          "size_bytes": 589030962,
+          "sha256": "e35a9b51ecd63cd5502073fdd14d967ccdc8abdb22264a2d80c837c213d9aed4"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/labels.jsonl",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/labels.jsonl",
+          "size_bytes": 2418064,
+          "sha256": "051780dedcc98b33165b8c540b3b4316e62e8071df9ea1e32663fc5209eb4907"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/task_specs.json",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/task_specs.json",
+          "size_bytes": 3194,
+          "sha256": "fefd8e9b9cc253a410871bc81f88f822e8b3ace8c0459c2f0c2b2de429f150ba"
+        }
+      ],
+      "repo_id": "happystander/usersim-evaluation-handoff",
+      "repo_type": "dataset",
+      "revision": "1e9c8539b1330e20753966cec99723810ce66971",
+      "transfer_policy": "owner_authorized_private_HF_backup_only"
+    },
+    {
+      "filename": "api6_canonical_audit.tar.gz",
+      "size_bytes": 131346456,
+      "sha256": "874c3c30c725779f54fd339e955d7cfafe2eb72e80c518c9952740d9171c9d08",
+      "member_count": 59,
+      "uncompressed_file_bytes": 152580022,
+      "id": "api6_canonical_audit",
+      "scope": "Supplement to api6_fixed_cohort: canonical independent preflight bridge, seal, audit, and 56 gzip chunks",
+      "files": [
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/audit/DATA_COMPLETE.json",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/audit/DATA_COMPLETE.json",
+          "size_bytes": 877,
+          "sha256": "6fe9fd622917416d67c87753024d93c42e804e21947d1bb5fce0223951ac14dc"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/audit/data_audit.json",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/audit/data_audit.json",
+          "size_bytes": 13410,
+          "sha256": "fa9c5fbdb0e46c27de693b1387db1ee4518e3c02da9db373dac9fe0396da2dee"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/audit/per_row_bridge.jsonl",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/audit/per_row_bridge.jsonl",
+          "size_bytes": 31135586,
+          "sha256": "8e826fd70b7239db55aa88dd1829af442750f7e578ede9c879065778f33a037f"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00000.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00000.jsonl.gz",
+          "size_bytes": 4647583,
+          "sha256": "ee65ce6c73fcfbc937d0ca8291f2fb5fb00f60997135f100835d3d89d0ce0450"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00001.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00001.jsonl.gz",
+          "size_bytes": 4619640,
+          "sha256": "dd618becfd2ff4269b4f2cc1ea02902bf1e28211a9dd70ed0392aaa7724be18d"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00002.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00002.jsonl.gz",
+          "size_bytes": 4818111,
+          "sha256": "b5517e7b4e294eab5c0dd74da0c67ba63da7284d766980a38e71bb2873e5fc8c"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00003.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00003.jsonl.gz",
+          "size_bytes": 4862380,
+          "sha256": "b3bb242463277e1a61b28729f952b5422bb5087ad21448e9a5e8fd030f2884c5"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00004.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00004.jsonl.gz",
+          "size_bytes": 5176793,
+          "sha256": "2fcbeb9571c9fcb1fb4cfe37e217644a2f0985e33ed69367166a405462f713c9"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00005.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00005.jsonl.gz",
+          "size_bytes": 6634092,
+          "sha256": "b234bbfb7dd26a5bc64edbcf92987d1e79c23c6ad69bf4267b65db1e6c20059d"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00006.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00006.jsonl.gz",
+          "size_bytes": 6529300,
+          "sha256": "f1a11ec7ee5aca03d59a9fd8b1aade700e0618ff2415221fc9708dcf77b7448a"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00007.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00007.jsonl.gz",
+          "size_bytes": 6622480,
+          "sha256": "794aa89bee2dd81c545cb121b3c90f57517c32f06d4d3c170a6dc4d45872b086"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00008.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00008.jsonl.gz",
+          "size_bytes": 5651124,
+          "sha256": "0b84f62d1a90aeb299796a26f8726d8235de12e252a671a4d5bdbb5430be97bf"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00009.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00009.jsonl.gz",
+          "size_bytes": 1348055,
+          "sha256": "bdce2dcb9c853f66ddd584ebc66c91639f17db8a613f6090bcfbb42b6966e46e"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00010.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00010.jsonl.gz",
+          "size_bytes": 1638609,
+          "sha256": "b299fd579dc2026ca421556526c7af37faa5e377a9e28052e9a9664eecf4474b"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00011.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00011.jsonl.gz",
+          "size_bytes": 3728074,
+          "sha256": "77321f2f2dabc91fcd897447e9275e82c909dc4bb2216230a26bb698ab33bffd"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00012.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00012.jsonl.gz",
+          "size_bytes": 4388276,
+          "sha256": "606d119bcc84bccfd61564678c5dca22aaa65f3a92005ca6c16bcdbd21d4aa34"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00013.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00013.jsonl.gz",
+          "size_bytes": 4370453,
+          "sha256": "530c04a06b4dce3e71390bd7007559f53f2510eae002b3df1a75f2009949f3ac"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00014.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00014.jsonl.gz",
+          "size_bytes": 4313063,
+          "sha256": "c25cb72dc0c16af180e08955763995657a2b4012c5e36291e5867440e5898c74"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00015.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00015.jsonl.gz",
+          "size_bytes": 4192814,
+          "sha256": "2f5e74f48e37c3209e91e72859c8c6d6ae4fa9ca6f9bc4c16bb06e59832669c9"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00016.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00016.jsonl.gz",
+          "size_bytes": 4240541,
+          "sha256": "4ac1c0f53639fa0cb51a841501bcb66275aa7bfd8aabee15211706a33295dc30"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00017.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00017.jsonl.gz",
+          "size_bytes": 4119552,
+          "sha256": "4d1f6635d25674443046bdd45dc301706cbb78d6db1798e4a769afb268a41cf7"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00018.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00018.jsonl.gz",
+          "size_bytes": 4033221,
+          "sha256": "0efad3e99a5e42469ac9e5b8cae4b74fe74206d9b20957d45d8701e6fd76383a"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00019.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00019.jsonl.gz",
+          "size_bytes": 4049480,
+          "sha256": "9fb7ab7c76ce58ac9ad15135f047f80ec63cd14e071b891bc7f805ea08a47ab2"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00020.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00020.jsonl.gz",
+          "size_bytes": 4041640,
+          "sha256": "1840d2d5fa0f6dcf554e7061f491e0deedf907dc25f00695dca9fa7db013b319"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00021.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00021.jsonl.gz",
+          "size_bytes": 4071943,
+          "sha256": "a5acb15fd1fee9e8d978721ed14ed755dfba82376150e4334f13376c471ac587"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00022.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00022.jsonl.gz",
+          "size_bytes": 4076763,
+          "sha256": "fbd1f23e62a414056b8cac0605952d662089cc8e604bffdec056b9a294bfca5c"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00023.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00023.jsonl.gz",
+          "size_bytes": 4037928,
+          "sha256": "315ccc12c2c9c78caf47ad558eeeb2cad036d7d208a2cf8766e2f860886c9521"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00024.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00024.jsonl.gz",
+          "size_bytes": 4018315,
+          "sha256": "cde02e3d0dafa95eb4d720f901aecf32cd8f4546702cf2a4bb6e04971f85fa49"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00025.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00025.jsonl.gz",
+          "size_bytes": 4049980,
+          "sha256": "92e8be33e1ddb5529e389c1bbffb389edeb5792291852785c52145fe33cd5481"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00026.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00026.jsonl.gz",
+          "size_bytes": 4045316,
+          "sha256": "74cea0eb14a376f295799168d6749b41bd6f183f1cb63595e85a251c2f989634"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00027.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/inputs/part-00027.jsonl.gz",
+          "size_bytes": 2793188,
+          "sha256": "37ecfb2fb772ca89d6a6cf20eecfa54d92dce4b3d7c65e47d4e5468936898330"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00000.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00000.jsonl.gz",
+          "size_bytes": 11672,
+          "sha256": "f7173833e72b48c92ba48831d1011d48f80adf32e0e18108d5e47e26cd086634"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00001.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00001.jsonl.gz",
+          "size_bytes": 11720,
+          "sha256": "8b1b264af8dead04da2938002f481c38018c42817538c4ba163de932f91dc53a"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00002.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00002.jsonl.gz",
+          "size_bytes": 11648,
+          "sha256": "a2cde957b097b9fd48aeb58934cfe173f606472b71332791c441e236163d1bdb"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00003.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00003.jsonl.gz",
+          "size_bytes": 11754,
+          "sha256": "2eda1c8edb62b97923794ffd98488e31d3ea28a2ff1cac19a14de8b13b7b1cc0"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00004.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00004.jsonl.gz",
+          "size_bytes": 10917,
+          "sha256": "ea71fda0e6b27e5bc669b58dc4eba02b2de9dab016f2df782028047956b53b47"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00005.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00005.jsonl.gz",
+          "size_bytes": 6920,
+          "sha256": "d13d3464ec30836ade2c6b9b7411edce880ebac4f29f0f485ccc8efa9e94ba63"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00006.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00006.jsonl.gz",
+          "size_bytes": 6896,
+          "sha256": "5198e29e5b8793a258f53a05cefa7ebdef8b3aabef550efb6f521025da7390f5"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00007.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00007.jsonl.gz",
+          "size_bytes": 6858,
+          "sha256": "3768780096bf98fe50c4f79d792c01b7c9d8ef7f679f4de56ade5dc419edcba3"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00008.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00008.jsonl.gz",
+          "size_bytes": 6577,
+          "sha256": "1044b08e505214c76eeaa28e52bf7fdf6969ab58200d7713ac83a539bfa6f217"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00009.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00009.jsonl.gz",
+          "size_bytes": 4734,
+          "sha256": "ce1a5243a67ebe73958c9f84a9a2c7feeeec367ace20ef6c81268d1a9e71bcef"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00010.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00010.jsonl.gz",
+          "size_bytes": 4756,
+          "sha256": "ef63efe9c78eddc53a9cc53266f73f9755706e0251c4a710849b8a2addbd9417"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00011.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00011.jsonl.gz",
+          "size_bytes": 6071,
+          "sha256": "d984c0e5ddb044aa1b7b4410b05fa8515c896584ce440fab917a9b566b02b5a7"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00012.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00012.jsonl.gz",
+          "size_bytes": 6183,
+          "sha256": "0bf52daa28e9db5ddb85585d4660867f7c0640c45c63d20802baf0c5570a6a47"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00013.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00013.jsonl.gz",
+          "size_bytes": 6208,
+          "sha256": "c4f1647a0568ed89a511a49db5d0c7fdfd99661aaae2cf4f8cfd25a10ee7ccd6"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00014.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00014.jsonl.gz",
+          "size_bytes": 6419,
+          "sha256": "9ea049282e689f64d106bf75b7ea28c5f5fc37e1de4dbc1f58e7199d4e1cf932"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00015.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00015.jsonl.gz",
+          "size_bytes": 6335,
+          "sha256": "fee918ae25cfd964e201b79e9d15d9c76de2e727c864f125778fcaf8a9be44d3"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00016.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00016.jsonl.gz",
+          "size_bytes": 6365,
+          "sha256": "73ed9389b8776466e7794f9581fa4ef788ce0e172a794d13f1bccf62c12e64e2"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00017.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00017.jsonl.gz",
+          "size_bytes": 10109,
+          "sha256": "493e0612788e921b6a46b13f21f5094ffbccaadd155bb2ed8d5fd3ffcc57014b"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00018.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00018.jsonl.gz",
+          "size_bytes": 17466,
+          "sha256": "1bb66048b75d237260a3b90004d1d4b51603e10d0c928aad58e10b4a4167dc49"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00019.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00019.jsonl.gz",
+          "size_bytes": 17494,
+          "sha256": "b37a3a01794309438359e52294b3f430f356a365b41c739163754f56cb0b66bd"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00020.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00020.jsonl.gz",
+          "size_bytes": 17390,
+          "sha256": "030a0a203b19a20ec3d7d1a36447073cec27b302a6750a5cff7764b6b9371c09"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00021.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00021.jsonl.gz",
+          "size_bytes": 17436,
+          "sha256": "a1b6861569fb055c6fce02d3350b9cc415bb6aa4628361eb3acc4ffd8878fed3"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00022.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00022.jsonl.gz",
+          "size_bytes": 17402,
+          "sha256": "154d34096c0b95b38f4dc1d8a35f04d2afc1a46028cc85aab385a3aabfd5248f"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00023.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00023.jsonl.gz",
+          "size_bytes": 17456,
+          "sha256": "7f54c3220b0224061ca176fefcec32d1512a1401b6f249ccc74756944ad6cd18"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00024.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00024.jsonl.gz",
+          "size_bytes": 17470,
+          "sha256": "53a4175fb92ac10e638811af338dc9396a02e8f268994cc9a4fca697901c6169"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00025.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00025.jsonl.gz",
+          "size_bytes": 17458,
+          "sha256": "5df0b0e22dc6d7cc2b313174037f9a4f389b22d3f6c60d232c09f612605ecf99"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00026.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00026.jsonl.gz",
+          "size_bytes": 17477,
+          "sha256": "e86ee911907fa18bdf8d9695c2c489a1b1082692525ad4bf501dffa549b6d477"
+        },
+        {
+          "member": "legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00027.jsonl.gz",
+          "source_absolute_path": "/data3/lyq/usersim_api_benchmark_20261123/data/chunks/labels/part-00027.jsonl.gz",
+          "size_bytes": 12244,
+          "sha256": "50ff3c33d3e4b857e89877a446c307805f8f7f2cb33ab51ffc92ec2230130511"
+        }
+      ],
+      "repo_id": "happystander/usersim-evaluation-handoff",
+      "repo_type": "dataset",
+      "revision": "1e9c8539b1330e20753966cec99723810ce66971",
+      "transfer_policy": "owner_authorized_private_HF_backup_only"
+    }
+  ],
+  "ood_cache_sealed_dependency_closure": [
+    {
+      "cache_original_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_rating_ood_hist50_capped10k_8k_v1",
+      "status": "PASS",
+      "question_count": 16495,
+      "manifest_sha256": "80817a949031ed7c416e365190d8810fe5667fd6045fbd2b3a4a6e88ff0563e8",
+      "complete_sha256": "304e26219c67a07d4e01c08635e3c1f699aea83932be914bdbe3625828ce327a",
+      "exact_regular_file_count": 7
+    },
+    {
+      "cache_original_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/processed/decider_usersim_ood4_20261009/native/combined",
+      "status": "PASS",
+      "question_count": 15200,
+      "manifest_sha256": "1f92b3186a391e36edc56918a12a606e761136fb0140b0404037e9fe07e9a88a",
+      "complete_sha256": "3074434b161cee7bd7575d103e56529a08daff6c0d659eacec8ba7100c4e0b25",
+      "exact_regular_file_count": 6
+    }
+  ],
+  "ood7_question_count": 31695,
+  "api6_question_count": 27695,
+  "api6_domain_counts": {
+    "amazon_books": 2985,
+    "amazon_movies": 3510,
+    "google_local_2021_new_york": 10000,
+    "kuairec": 4800,
+    "mind": 4000,
+    "tenrec": 2400
+  },
+  "api6_manifest_sha256": "43a336425cf822dc4915811a4682caeabea98cbc7dfe79c1aeca5e1e4c85a50a",
+  "source_verification": {
+    "source_pin_hashes": "PASS",
+    "ood_COMPLETE_and_manifest_closure": "PASS",
+    "jsonl_row_counts": "PASS",
+    "archive_regular_members_exact_set": "PASS",
+    "archive_member_sizes_and_SHA256": "PASS"
+  },
+  "source_canonical_api_verification": {
+    "schema_version": 1,
+    "status": "PASS",
+    "n_questions": 27695,
+    "domain_counts": {
+      "kuairec": 4800,
+      "mind": 4000,
+      "tenrec": 2400,
+      "amazon_movies": 3510,
+      "amazon_books": 2985,
+      "google_local_2021_new_york": 10000
+    },
+    "class_counts": {
+      "kuairec__watch_ratio": [
+        800,
+        800,
+        800,
+        800,
+        800,
+        800
+      ],
+      "mind__click": [
+        2000,
+        2000
+      ],
+      "tenrec__click": [
+        300,
+        300
+      ],
+      "tenrec__follow": [
+        300,
+        300
+      ],
+      "tenrec__like": [
+        300,
+        300
+      ],
+      "tenrec__share": [
+        300,
+        300
+      ],
+      "amazon_movies__rating": [
+        702,
+        702,
+        702,
+        702,
+        702
+      ],
+      "amazon_books__rating": [
+        597,
+        597,
+        597,
+        597,
+        597
+      ],
+      "google_local_2021_new_york__rating": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "gzip_chunks_restore_exact_JSONL": true,
+    "UID_GT_and_native_bridge_coverage_exact": true,
+    "native_token_roundtrip_receipts": 27695,
+    "all_model_inputs_target_feedback_free": true,
+    "context_input_row_hashes_verified": true,
+    "credentials_read": false,
+    "API_calls": false,
+    "GPU_used": false
+  },
+  "external_runtime_dependencies": {
+    "base_model_and_tokenizer": "Use the original pinned model/tokenizer from the existing handoff; not included in these data-only repair bundles",
+    "tokenizer_source_identity_checks": [
+      {
+        "filename": "decider_config.json",
+        "original_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/data/models/decider_2b_v8/decider_config.json",
+        "size_bytes": 285,
+        "sha256": "f2e21a1b25ff8c5c6bdf4c6d337e9c8e41385333ae66ca67aa1a7908d8f393d3",
+        "status": "SOURCE_IDENTITY_PASS_NOT_INCLUDED_IN_REPAIR_BUNDLES"
+      },
+      {
+        "filename": "tokenizer.json",
+        "original_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/data/models/decider_2b_v8/tokenizer.json",
+        "size_bytes": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "status": "SOURCE_IDENTITY_PASS_NOT_INCLUDED_IN_REPAIR_BUNDLES"
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "original_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/data/models/decider_2b_v8/tokenizer_config.json",
+        "size_bytes": 1127,
+        "sha256": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250",
+        "status": "SOURCE_IDENTITY_PASS_NOT_INCLUDED_IN_REPAIR_BUNDLES"
+      }
+    ],
+    "source_dataset_preparation_inputs": "Historical provenance only; not needed to consume the already sealed native caches"
+  },
+  "excluded": [
+    "raw_sources",
+    "model_weights",
+    "execution_logs",
+    "credentials"
+  ],
+  "scientific_endpoint_completed_by_this_upload": false
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "usersim_legacy_static_files_v1",
+  "purpose": "Restore exact original absolute configuration paths without changing any sealed config or checkpoint.",
+  "files": [
+    {
+      "id": "model_lock",
+      "repo_relative_path": "training/project/configs/decider_model_lock.json",
+      "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/configs/decider_model_lock.json",
+      "size_bytes": 14482,
+      "sha256": "33b453196eed17986681c5112e20d3cf42e7494307505fcc8e21067c5ff79678"
+    },
+    {
+      "id": "original_scheme_b_run_config",
+      "repo_relative_path": "training/campaign/original_scheme_b_run_config.json",
+      "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_joint_rl4_20261021_v2/train/run_config.json",
+      "size_bytes": 8592,
+      "sha256": "a935afdab003badd726bd54eb11a8fb7ab3641035e51515ed577594bf746d384"
+    },
+    {
+      "id": "base_config_only_alias",
+      "repo_relative_path": "training/campaign/decider_v8_config.json",
+      "source_absolute_path": "/data2/lyq/laya_usersim/laya_usersim/data/models/decider_2b_v8/config.json",
+      "size_bytes": 1790,
+      "sha256": "6cb8daca9fb653c61485ff7452fc068bacd5c27cbee659ecd24b47186b0d1b52"
+    }
+  ],
+  "contains_weights": false,
+  "contains_credentials": false,
+  "config_only_alias_must_not_receive_model_weights": true
+}

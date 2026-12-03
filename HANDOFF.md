@@ -11,6 +11,8 @@
 
 原服务器工作目录为`/data2/lyq/laya_usersim`。训练实际目录为`/data3/lyq/decider_component_ablations_20261201`，完整API数据包为`/data3/lyq/usersim_api_benchmark_20261123`。这些是原服务器路径，克隆Git不会自动生成这些目录。
 
+**本次修复：** 旧训练包确实排除了七域OOD内容，也未交付真实API题集；上一版仅下载成功不足以接续完整测评。现以独立[evaluation/EVALUATION_ASSET_MANIFEST.json](evaluation/EVALUATION_ASSET_MANIFEST.json)补齐三个测评包，并以[完整修复指南](docs/HANDOFF_REPAIR_20261203.md)说明下载、原路径恢复及CPU预检。旧训练manifest的excluded仍说明其自身包范围，测评资产以新独立manifest为准。数据补齐不代表已有14阶段结果已经封齐。
+
 暂停时native进度：Industrial的A/C×validation/test四项均完成推理与指标；Games四项推理完成，C/test的CPU指标未完成；Office A/validation保留部分预测，其余三项未开始。共10/14推理完成、9/14完整阶段完成；不能将它当作完整端点。
 
 ## 1. 获取代码与资产
@@ -21,6 +23,7 @@
 
 - [happystander/usersim-training-handoff](https://huggingface.co/datasets/happystander/usersim-training-handoff)
 - SFT4375 LoRA及step2590完整恢复状态：[happystander/decider-usersim-handoff](https://huggingface.co/happystander/decider-usersim-handoff)
+- 七域OOD缓存、六域API固定题集及canonical审计依赖：[happystander/usersim-evaluation-handoff](https://huggingface.co/datasets/happystander/usersim-evaluation-handoff)，仅用户本人授权的私有备份，不额外公开或向第三方再分发
 
 HF的用户名是`happystander`，显示名是`luyuqi`。其他agent需使用获准访问的HF登录或`HF_TOKEN`；凭证不在代码仓库内。
 
@@ -29,6 +32,8 @@ python -m pip install huggingface_hub
 hf auth login
 python tools/fetch_training_assets.py --manifest training/ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets --include-checkpoints
 python tools/fetch_training_assets.py --manifest training/ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets --include-checkpoints --verify-only
+python tools/fetch_training_assets.py --manifest evaluation/EVALUATION_ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets
+python tools/fetch_training_assets.py --manifest evaluation/EVALUATION_ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets --verify-only
 ```
 
 下载器固定HF commit，校验每个压缩包及每个文件的SHA-256，仅提取allowlist中的常规文件；不会执行其中的代码，也不会覆盖原服务器路径。结果放在`--output-dir/legacy-layout/<原绝对路径去掉开头斜线>`。`--download-only`只下载和检查压缩包；`--verify-only`不联网。
@@ -42,6 +47,9 @@ python tools/fetch_training_assets.py --manifest training/ASSET_MANIFEST.json --
 | `train_native.tar.gz` | 三域124,316条训练身份的四轮ABC/全C payload、联合/noRHFC视图、自然Top10 A/B/C验证测试和独立GT | 210k SFT原训练集、七域OOD真实内容 |
 | `native_sft_reference.tar.gz` | 三域A/C native评测的固定SFT参考预测及封存依赖 | 原stdout/stderr及12份空日志 |
 | `checkpoints.tar.gz` | SFT4375五文件；step2590七个密封恢复文件，含Adam、scheduler、两rank RNG和cursor | 原始2B基模权重、执行日志 |
+| `ood7_native_caches.tar.gz` | 新独立测评manifest：两组原始native缓存，覆盖七域31,695题；13个文件，保留COMPLETE及原hash | 模型权重、原始源数据下载、执行日志 |
+| `api6_fixed_cohort.tar.gz` | 新独立测评manifest：六域27,695题的完整inputs/labels及三份元数据 | KuaiRand、逐题模型预测 |
+| `api6_canonical_audit.tar.gz` | 新独立测评manifest：56个分片及DATA_COMPLETE、per-row bridge、data audit，补齐原canonical审计闭包 | API请求或响应、执行日志 |
 
 逐文件列表、原路径、字节数、SHA及HF提交见[ASSET_MANIFEST.json](training/ASSET_MANIFEST.json)。恢复文件的内部软链已按相同字节存成常规文件；原COMPLETE内容不变。
 
@@ -64,7 +72,7 @@ python tools/fetch_training_assets.py --manifest training/ASSET_MANIFEST.json --
 
 根目录的`benchmark.py`与`src/usersim_eval/`为标准库实现。固定六域包括Books、Movies、Google Local、KuaiRec、MIND、Tenrec；不含KuaiRand。消融的七域测试另含KuaiRand，不能混淆总数。
 
-完整六域数据和GT在原服务器合法持有的本地包中；Git与HF训练包不包含MIND/Tenrec文本或可逆token缓存。获取和使用边界见[DATA_SOURCES.md](DATA_SOURCES.md)。仅下载当前官方原包，不一定能重建既有镜像/抽样的精确UID；比对现有参考前必须通过固定hash和完整覆盖检查。
+完整六域数据和GT在原服务器合法持有的本地包中，并已为本人授权私有备份建立独立测评交付。Git与HF训练包不包含MIND/Tenrec文本或可逆token缓存；测评内容仅通过新的私有测评manifest交付，不额外公开再分发。获取和使用边界见[DATA_SOURCES.md](DATA_SOURCES.md)。仅下载当前官方原包，不一定能重建既有镜像/抽样的精确UID；比对现有参考前必须通过固定hash和完整覆盖检查。
 
 ```bash
 python benchmark.py run --inputs /data3/lyq/usersim_api_benchmark_20261123/data/inputs.jsonl --config configs/my_model.json --out outputs/my_model --dry-run

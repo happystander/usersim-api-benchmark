@@ -32,9 +32,18 @@ examples/                           可公开的纯合成样例，不是真实�
 tests/                              不访问收费 API 的测试
 ```
 
-**GitHub 的代码版本不含真实测试原文。** MIND 许可禁止数据再分发，Tenrec 作者也限制处理后数据的下载发布。完整 27,695 题在项目服务器的本地完整包里；获得授权的使用者可在自己的环境中使用。不要把真实 `data/`、逐题 bridge 或原始 API 响应提交到 GitHub。见 [DATA_SOURCES.md](DATA_SOURCES.md)。
+**GitHub的代码版本不含真实测试原文。** 旧交接未附真实题集，新机因此无法直接取得可比较指标。本次用户确认相应权限后，完整27,695题及canonical审计依赖已通过独立本人私有HF备份交付，不额外公开或向第三方再分发。MIND、Tenrec等上游使用边界保持不变；不要把真实`data/`、逐题bridge或原始API响应提交GitHub。见[DATA_SOURCES.md](DATA_SOURCES.md)。
 
-GitHub 代码包可通过 `tools/build_data.py --help` 从原冻结 31,695 题的 inputs/labels 对重建六域。须由使用者提供合法取得的原输入；本仓库不提供受限制数据下载链接。仅有官方原始数据不能凭空恢复我们的固定抽样 UID。原源文件 hash 已固定，无法用另一套抽样数据冒充相同基准。
+按[evaluation/EVALUATION_ASSET_MANIFEST.json](evaluation/EVALUATION_ASSET_MANIFEST.json)下载三个测评包到与训练资产相同的输出根；固定HF archive revision为`1e9c8539b1330e20753966cec99723810ce66971`：
+
+```bash
+python tools/fetch_training_assets.py --manifest evaluation/EVALUATION_ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets
+python tools/fetch_training_assets.py --manifest evaluation/EVALUATION_ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets --verify-only
+```
+
+解压出的六域完整根为`/data3/lyq/usersim_handoff_assets/legacy-layout/data3/lyq/usersim_api_benchmark_20261123`。核心包包含inputs/labels与三份元数据；canonical补充包包含56个gzip分片及seal、bridge、data audit。两者均需下载，才能运行原独立全题审计。完整恢复、审计和路径处理步骤见[HANDOFF_REPAIR_20261203](docs/HANDOFF_REPAIR_20261203.md)。
+
+若需从已有原冻结31,695题的inputs/labels重建六域，可使用`tools/build_data.py --help`。须提供有权限的相同原输入；只下载新的官方原始数据不能恢复本项目固定抽样UID，另一套抽样不能冒充相同基准。已有上述固定六域导出时无需重建。
 
 ```bash
 python tools/build_data.py --source-inputs /your/authorized/inputs.jsonl --source-labels /your/authorized/labels.jsonl --output-root rebuilt
@@ -44,7 +53,14 @@ python tools/build_data.py --source-inputs /your/authorized/inputs.jsonl --sourc
 
 ## 三步完成 API 测评
 
-运行环境：Python ≥3.10，Linux 或 macOS。推理与评分使用标准库，无需安装 PyTorch/vLLM。以下命令在本文件所在目录执行。
+运行环境：Python ≥3.10，Linux 或 macOS。推理与评分使用标准库，无需安装 PyTorch/vLLM。以下命令在本文件所在目录执行，使用已经核验的解压数据：
+
+```bash
+export USERSIM_API_ROOT=/data3/lyq/usersim_handoff_assets/legacy-layout/data3/lyq/usersim_api_benchmark_20261123
+export USERSIM_BENCH_DATA="$USERSIM_API_ROOT/data"
+```
+
+原服务器也可将`USERSIM_API_ROOT`设为现有`/data3/lyq/usersim_api_benchmark_20261123`。
 
 1. 复制一个配置模板，填入供应商实际可用的模型 ID、`base_url` 和生成参数。Responses 与兼容 Chat Completions 接口均可用；模型名不预设为任何尚未核实的 GPT 版本。
 
@@ -52,7 +68,7 @@ python tools/build_data.py --source-inputs /your/authorized/inputs.jsonl --sourc
 cp configs/responses.example.json configs/my_model.json
 # 编辑 configs/my_model.json；密钥只设置到该配置 api_key_env 指定的环境变量
 export OPENAI_API_KEY='你的密钥'
-python benchmark.py run --inputs data/inputs.jsonl --config configs/my_model.json --out outputs/my_model --dry-run
+python benchmark.py run --inputs "$USERSIM_BENCH_DATA/inputs.jsonl" --config configs/my_model.json --out outputs/my_model --dry-run
 ```
 
 `--dry-run` 校验输入和参数，显示题数，**不会调用 API**。模板的模型名是占位符，须先修改。`max_output_tokens` / `max_completion_tokens` 是显式输出预算，思考也可能消耗该预算；按目标模型支持情况配置。不要在测完后按 GT 调提示词或挑参数。模型不支持 temperature 时应删去并准确记录，不能悄悄重试成另一个推理条件。配置保存在 `run.json`，请勿在配置文件中写密钥。
@@ -60,7 +76,7 @@ python benchmark.py run --inputs data/inputs.jsonl --config configs/my_model.jso
 2. 正式调用；同一命令可断点续跑。只有执行这一条才会产生 API 费用。
 
 ```bash
-python benchmark.py run --inputs data/inputs.jsonl --config configs/my_model.json --out outputs/my_model
+python benchmark.py run --inputs "$USERSIM_BENCH_DATA/inputs.jsonl" --config configs/my_model.json --out outputs/my_model
 ```
 
 每题独立调用，不共享会话。保留全部冻结历史，不按 API tokenizer 截断；不调用检索/工具，不把 UID、GT、类别统计或非可见元信息发给模型。`concurrency` 和 `requests_per_second` 控制并发和限速。可先用 `--limit 10` 在**另一个输出目录**做接口冒烟检查，这个小样本不能作为全量参考对比结果。
@@ -70,7 +86,7 @@ python benchmark.py run --inputs data/inputs.jsonl --config configs/my_model.jso
 3. 推理完全结束后，在本地评分并与我们三个模型同表比较：
 
 ```bash
-python benchmark.py score --inputs data/inputs.jsonl --labels data/labels.jsonl --predictions outputs/my_model/predictions.jsonl --expected-hashes data/EXPECTED_HASHES.json --references references/decider_references.json --out outputs/my_model/metrics.json
+python benchmark.py score --inputs "$USERSIM_BENCH_DATA/inputs.jsonl" --labels "$USERSIM_BENCH_DATA/labels.jsonl" --predictions outputs/my_model/predictions.jsonl --expected-hashes "$USERSIM_BENCH_DATA/EXPECTED_HASHES.json" --references references/decider_references.json --out outputs/my_model/metrics.json
 ```
 
 产生 `metrics.json`、域级/任务级/逐类 CSV、简洁 Markdown 和 reference 差值 CSV。评分器要求所有 UID 恰好出现一次，拒绝漏题、重复题、混模型和错误选项索引；源文件 hash 和语义 digest 用于防止换题。小样本对接时不要传全量 references，完整六域报告必须通过完整覆盖检查。
@@ -88,7 +104,7 @@ python benchmark.py score --inputs data/inputs.jsonl --labels data/labels.jsonl 
 ## 接入其他 API 或自有调用程序
 
 ```bash
-python benchmark.py export-requests --inputs data/inputs.jsonl --config configs/my_model.json --out outputs/requests.jsonl
+python benchmark.py export-requests --inputs "$USERSIM_BENCH_DATA/inputs.jsonl" --config configs/my_model.json --out outputs/requests.jsonl
 ```
 
 每行含 `row_uid`、`input_sha256`、`prompt_sha256` 与不含 GT 的 `request`。用自己的程序发送 `request`，返回时携带三项标识，例如：
@@ -100,7 +116,7 @@ python benchmark.py export-requests --inputs data/inputs.jsonl --config configs/
 完整结果导入：
 
 ```bash
-python benchmark.py import-responses --inputs data/inputs.jsonl --responses outputs/external.jsonl --format text --model your-model-id --out outputs/imported_predictions.jsonl
+python benchmark.py import-responses --inputs "$USERSIM_BENCH_DATA/inputs.jsonl" --responses outputs/external.jsonl --format text --model your-model-id --out outputs/imported_predictions.jsonl
 ```
 
 `--format chat_completions` / `responses` 时把原始 API JSON 对象放在 `response` 字段。导入必须覆盖完整队列且携带匹配 hash；调用方仍应保存真实请求和响应证据，hash 声明本身不能证明没有读取 GT。导出文件含真实历史，也属于受限制本地数据。若服务端失败，应先完成失败题，再导入最终回答，不能用错误信封代替模型回答。
@@ -110,8 +126,8 @@ python benchmark.py import-responses --inputs data/inputs.jsonl --responses outp
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 python benchmark.py preview --inputs examples/synthetic_inputs.jsonl
-python benchmark.py validate --inputs data/inputs.jsonl
-python audit/verify_data.py --help
+python benchmark.py validate --inputs "$USERSIM_BENCH_DATA/inputs.jsonl"
+python audit/verify_data.py --root "$USERSIM_API_ROOT"
 ```
 
 所有自动测试使用合成数据和本机模拟 HTTP，不访问真实收费 API；数据审计另对全部输入、标签、gzip 分片和原生 token 对齐桥做校验。没有在本包测试阶段消费用户的 API 额度。

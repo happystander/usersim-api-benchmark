@@ -1,6 +1,6 @@
 # 数据来源、使用范围与仓库发布范围
 
-核对日期：2026-11-23。本包是项目既有、固定的六域单步用户反馈预测测试集，共 **27,695 题**，不是六个原始数据集的官方标准测试划分。完整数据在本地交付；GitHub 交付代码、固定协议、文件校验值、来源清单、合成示例和聚合参考结果，**不提交真实测试题、历史文本、逐题标签或逐题模型预测**。
+上游条件核对日期：2026-11-23；交付范围更新：2026-12-03。本包是项目既有、固定的六域单步用户反馈预测测试集，共 **27,695 题**，不是六个原始数据集的官方标准测试划分。GitHub只交付代码、固定协议、文件校验值、来源清单、合成示例和聚合参考结果，**不提交真实测试题、历史文本、逐题标签或逐题模型预测**。用户确认其具相应数据使用和备份权限后，本次仅在本人私有HF中备份既有固定题集，不额外公开或向第三方再分发。
 
 | 域 | 固定题数 | 数据版本与来源 | 已核对的发布条件 |
 |---|---:|---|---|
@@ -11,7 +11,9 @@
 | MIND | 4,000 | MIND-large dev；固定研究镜像的 `news.tsv`/`behaviors.tsv`；[官方网站](https://msnews.github.io/) | [Microsoft Research License](https://github.com/msnews/MIND/blob/master/MSR%20License_Data.pdf) §2(a) 明确禁止分发 Dataset；§1(c)允许发表实验结果但不得包含数据的实质部分 |
 | Tenrec | 2,400 | QB-video 的固定研究镜像子集；[官方项目](https://github.com/yuangh-x/2022-NIPS-Tenrec) | 官方要求下载者接受协议；作者[关于处理后数据发布的回复](https://github.com/yuangh-x/2022-NIPS-Tenrec/issues/19#issuecomment-1518043647)明确不允许提供二次处理数据的下载链接，建议开放处理代码 |
 
-MIND 的许可原文是 “distribute the Dataset”。私有 GitHub 仓库本身不构成这项限制的例外，因此本次完整数据包也不上传私库。Tenrec 的[下载与使用协议入口](https://static.qblv.qq.com/qblv/h5/algo-frontend/tenrec_dataset.html)限制研究用途；作者[使用范围答复](https://github.com/yuangh-x/2022-NIPS-Tenrec/issues/12)说明可用于学术训练、测试和论文。此处记录实际条款与发布范围，不重新许可上游数据。
+MIND 的许可原文是 “distribute the Dataset”。私有仓库本身不自动构成上游限制的例外。Tenrec 的[下载与使用协议入口](https://static.qblv.qq.com/qblv/h5/algo-frontend/tenrec_dataset.html)限制研究用途；作者[使用范围答复](https://github.com/yuangh-x/2022-NIPS-Tenrec/issues/12)说明可用于学术训练、测试和论文。旧交接因此没有上传真实测评内容，导致新机缺固定队列；这是真实的旧交付缺件，不能事后描述为原包已完整。
+
+本次修复依据用户明确确认的相应权限，仅将既有内容备份至其本人私有仓库[happystander/usersim-evaluation-handoff](https://huggingface.co/datasets/happystander/usersim-evaluation-handoff)，由[evaluation/EVALUATION_ASSET_MANIFEST.json](evaluation/EVALUATION_ASSET_MANIFEST.json)固定对象与SHA。该备份不公开、不向额外第三方再分发、不混入训练dataset，也不改变上游数据权利。使用者仍须具备自己的相应访问和使用权限，不能仅因能登录HF就取得新的许可。
 
 ## 固定来源的精确性边界
 
@@ -23,8 +25,8 @@ MIND 的许可原文是 “distribute the Dataset”。私有 GitHub 仓库本�
 
 ## 获取与重建
 
-1. 本机的完整交付目录包含全部六域的固定输入和独立标签；使用前运行包内校验工具。
-2. GitHub 克隆不包含真实数据。数据使用者应自行从上游合法获取并接受适用条款；源文件名、链接与 SHA-256 见 [sources_manifest.json](audit/sources_manifest.json)。
+1. 原服务器完整目录和本次独立私有备份包含全部六域固定输入、独立标签及canonical审计闭包；下载与逐文件核验见[修复指南](docs/HANDOFF_REPAIR_20261203.md)。私有测评manifest还包含消融七域31,695题的两个native缓存，API六域本身仍为27,695题。
+2. GitHub克隆不包含真实数据。获准使用本人备份的环境可按固定manifest下载；其他使用者应自行从上游合法获取并接受适用条款，不能将私有备份再发布。源文件名、链接与SHA-256见[sources_manifest.json](audit/sources_manifest.json)。
 3. 拿到本项目相同的固定源 `inputs.jsonl` 和 `labels.jsonl` 后，可运行 `tools/build_data.py` 重建相同导出文件。该步骤核对源 SHA、UID 和模型可见内容，不会重新随机抽样。
 4. 原始上游文件与“相同固定源文件”是两个层次。只下载新的官方大文件、替换镜像或重新抽样，不能保证重现本次既有队列；应核对导出 manifest 后再与参考结果比较。重建工具不绕过许可、下载注册或访问权限。
 

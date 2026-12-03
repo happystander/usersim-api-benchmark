@@ -4,6 +4,8 @@
 
 先读 **[HANDOFF.md](HANDOFF.md)**，再按任务进入：
 
+**交接缺件修复：** [修复与完整恢复步骤](docs/HANDOFF_REPAIR_20261203.md)补齐旧包遗漏的七域 OOD 缓存和六域 API 固定题集。测试数据仍不进 Git；用户确认具相应权限后，仅在本人私有 HF [happystander/usersim-evaluation-handoff](https://huggingface.co/datasets/happystander/usersim-evaluation-handoff)备份，不额外公开或向第三方再分发。
+
 | 任务 | 文档 | 代码 | 当前进度 |
 |---|---|---|---|
 | 四组RL组件消融及七域／三域A-C测评 | [TRAINING_HANDOFF](docs/TRAINING_HANDOFF.md) | [training/project](training/project)、[恢复候选](training/recovery/PAUSED_READ_FIRST.md) | noRHFC step2590；七域完成；native部分；其余三组未训练 |
@@ -15,11 +17,12 @@
 python -m pip install huggingface_hub
 hf auth login
 python tools/fetch_training_assets.py --manifest training/ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets --include-checkpoints
+python tools/fetch_training_assets.py --manifest evaluation/EVALUATION_ASSET_MANIFEST.json --output-dir /data3/lyq/usersim_handoff_assets
 ```
 
-固定HF commit、压缩包及逐文件SHA均由[ASSET_MANIFEST](training/ASSET_MANIFEST.json)约束。解压到output-dir内legacy-layout，不写原路径，不启动模型。原始2B权重从manifest固定的Mapika/decider-2b v8 revision另取；不会从此仓库下载另一个基模冒充。
+训练／checkpoint 的固定HF commit、压缩包及逐文件SHA由[ASSET_MANIFEST](training/ASSET_MANIFEST.json)约束；三个测评包由独立[EVALUATION_ASSET_MANIFEST](evaluation/EVALUATION_ASSET_MANIFEST.json)约束。两次下载使用同一输出根，解压到其legacy-layout，不写原路径，不启动模型。旧训练 manifest 的 excluded 记录原交付范围，不能据此忽略新的测评 manifest。原始2B权重从manifest固定的Mapika/decider-2b v8 revision另取。
 
-API测评运行和评分仅需Python≥3.10标准库。完整六域数据在原服务器`/data3/lyq/usersim_api_benchmark_20261123`；Git和HF训练包不含MIND/Tenrec真实内容。详见[数据来源与限制](DATA_SOURCES.md)、[完整API说明](API_BENCHMARK_README.md)、[公平比较协议](COMPARABILITY.md)。
+API测评运行和评分仅需Python≥3.10标准库。原服务器完整六域目录为`/data3/lyq/usersim_api_benchmark_20261123`；新机可通过上述独立私有测评 manifest 取得相同27,695题及canonical审计依赖。七域native缓存为31,695题，API六域不含KuaiRand，二者不能混称。详见[数据来源与限制](DATA_SOURCES.md)、[完整API说明](API_BENCHMARK_README.md)、[公平比较协议](COMPARABILITY.md)。
 
 ```bash
 python benchmark.py preview --inputs examples/synthetic_inputs.jsonl

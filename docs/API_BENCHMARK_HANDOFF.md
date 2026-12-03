@@ -2,6 +2,8 @@
 
 本文件供下一位 agent 直接接手。当前交接只整理代码和数据说明：训练已暂停，没有正在运行的 API 测评作业，本次没有调用任何付费 API。下列正式推理命令是后续执行指引，不表示作业已经启动。
 
+**2026-12-03缺件修复：** 原交接只给代码和manifest、真实题集仍在原服务器，确实不足以在新机测评。用户确认具相应权限后，已新增本人私有HF备份；按[完整修复指南](HANDOFF_REPAIR_20261203.md)下载`evaluation/EVALUATION_ASSET_MANIFEST.json`所列三个包。API需核心题集包和canonical审计补充包，取得后不必重新抽样或访问原服务器。
+
 代码入口为仓库根目录的 `benchmark.py`，Python ≥3.10，运行与评分只使用标准库，不需要 GPU、PyTorch、vLLM 或第三方 API SDK。完整说明见 [README](../README.md)、[公平比较协议](../COMPARABILITY.md)、[数据来源与发布边界](../DATA_SOURCES.md) 和 [预测字段规范](../PREDICTION_SCHEMA.md)。
 
 ## 1. 任务、固定题目与文件位置
@@ -58,7 +60,7 @@ data/labels.jsonl  2418064 bytes
 
 精确上游链接、版本、原文件 hash、引用与已有许可核对见 [DATA_SOURCES.md](../DATA_SOURCES.md) 和 [sources_manifest.json](../audit/sources_manifest.json)。不能把源内顺序假设写成经过独立时间戳验证，也不能用新下载或新抽样队列冒充原固定题。
 
-**完整测试数据保留本地使用。MIND、Tenrec 的真实或处理后测试数据都不上传 GitHub 或 Hugging Face，包括私有仓库；逐题历史、标签、bridge、请求和响应也不随代码发布。** 其余域同样按现有完整包的 `LICENSED_LOCAL_ONLY` 范围处理，不把可下载推定为可再发布。代码交接只包含代码、协议、合成样例、manifest/hash、聚合参考和审计。
+**真实题集、标签、bridge、请求和响应不提交Git。** 原交接按`LICENSED_LOCAL_ONLY`排除了数据；此次用户明确确认其相应权限，并仅授权备份至本人私有HF`happystander/usersim-evaluation-handoff`，不额外公开或向第三方再分发。上游许可边界仍有效，不能将本次备份解释为新的数据再分发许可。代码仓库只包含代码、协议、合成样例、manifest/hash、聚合参考和审计；详见[数据来源](../DATA_SOURCES.md)。
 
 合法取得原冻结 `inputs.jsonl` / `labels.jsonl` 的环境可用 `tools/build_data.py` 重建六域导出。工具核对固定源 hash，不会从任意官方原始文件自动恢复相同抽样 UID：
 
@@ -70,7 +72,18 @@ python tools/build_data.py \
   --output-root /your/new/rebuilt_directory
 ```
 
-HF 实际用户名为 **`happystander`**，显示名为 `luyuqi`。计划中的 **private training dataset** 是 `happystander/usersim-training-handoff`。本六域测试集及 GT **不混入该训练 dataset**；账号显示名不用于拼接仓库 ID。
+HF 实际用户名为 **`happystander`**，显示名为 `luyuqi`。训练集位于`happystander/usersim-training-handoff`；本六域题集及GT**不混入训练dataset**，由独立`happystander/usersim-evaluation-handoff`保存。三个测评压缩包固定revision为`1e9c8539b1330e20753966cec99723810ce66971`，下载器按测评manifest校验压缩包及逐文件SHA，不使用浮动main。
+
+```bash
+python tools/fetch_training_assets.py \
+  --manifest evaluation/EVALUATION_ASSET_MANIFEST.json \
+  --output-dir /data3/lyq/usersim_handoff_assets
+python tools/fetch_training_assets.py \
+  --manifest evaluation/EVALUATION_ASSET_MANIFEST.json \
+  --output-dir /data3/lyq/usersim_handoff_assets --verify-only
+```
+
+默认取得完整三个测评包：七域native缓存31,695题，以及六域API的27,695题和原canonical审计所需56分片、bridge和seal。下载本身不会调用API。新机可直接使用`/data3/lyq/usersim_handoff_assets/legacy-layout/data3/lyq/usersim_api_benchmark_20261123/data`；原路径恢复、canonical全题检查和只读预检命令见修复指南。
 
 ## 3. 执行前固定条件
 
@@ -82,7 +95,7 @@ HF 实际用户名为 **`happystander`**，显示名为 `luyuqi`。计划中的 
 
 ## 4. dry-run → 独立 smoke → full/resume → score
 
-下面命令从代码仓库根目录执行，沿用服务器现有完整本地数据。路径变量只标记数据和输出位置，不会复制测试数据到 Git。
+下面命令从代码仓库根目录执行。原服务器可沿用现有完整本地数据；新机将`USERSIM_BENCH_DATA`设为上一节解压出的`.../data`目录。路径变量只标记数据和输出位置，不会复制测试数据到 Git。
 
 ```bash
 cd /data3/lyq/usersim_handoff_20261203/repo

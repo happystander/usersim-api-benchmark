@@ -2,6 +2,8 @@
 
 更新时间：2026-12-03。本文描述**已冻结的科学方案、实际暂停位置和尚未满足的恢复条件**。当前用户指令是暂停训练并交接；本文件中的示例命令仅供以后获得明确恢复授权时使用，现在不得据此启动训练、测评或巡卡。
 
+**交付修复入口：** [HANDOFF_REPAIR_20261203](HANDOFF_REPAIR_20261203.md)。旧包的七域OOD缺件和新机原路径身份阻断均需单独处理；下载训练包成功不代表固定评测输入齐全。新增私有测评manifest补齐原封存31,695题的两个native缓存，不改变旧checkpoint或其COMPLETE。
+
 ## 1. 当前状态：已暂停，不自动恢复
 
 2026-12-03 12:04:09（Asia/Shanghai），本项目当时捕获到的本机训练／测评／调度／结果回收进程已终止，checkpoint 未删除，未对其他用户进程发送信号。暂停凭据位于原服务器：
@@ -165,6 +167,8 @@ p^*_{i,g_i}=\max(\rho,p_{0,i,g_i}).
 
 三评分域使用已冻结的长历史均衡、每域最多10k版本，完整prompt上限8192 token；四行为域使用冻结的10k-token native版本。不要临时改成旧短历史集、20%原候选集或另外抽样的数据。Acc／macro-F1以选项argmax计算；有明确数值语义的任务另计算argmax或概率加权期望值的Pearson／Spearman，必须注明口径。不能把不同动作、不同量纲的标签混合计算一个相关系数。原始 test 仅用于固定测评，不进入本轮训练或测试分数选点。
 
+这两个OOD作业依赖的缓存目录为`decider_rating_ood_hist50_capped10k_8k_v1`和`decider_usersim_ood4_20261009/native/combined`。旧`training/ASSET_MANIFEST.json`的`all_seven_OOD_dataset_contents`排除项确实意味着原交付缺件，最多只能准备12/14个阶段；本次新增[evaluation/EVALUATION_ASSET_MANIFEST.json](../evaluation/EVALUATION_ASSET_MANIFEST.json)下的`ood7_native_caches`包保留这13个原文件的字节与封存身份。只有两个OOD作业和12个自然推荐作业都真实完成、对应指标及自然EXIT血缘齐全，才能称14/14完整端点；资产验证不能替代推理结果。
+
 ## 7. 原服务器路径和必须保留的状态
 
 为避免混淆，下文约定：
@@ -239,6 +243,8 @@ allowlist必须是当次实际审核的精确graphics PID/路径/显存规则；
 
 ### 8.3 epoch2的硬阻断
 
+先区分新机的**原路径缺失**：`no_rhfc` epoch1只读评测也会按原`run_config.json`重新哈希`/data3/lyq/decider_component_ablations_20261201/rhfc_prepare/data_no_rhfc/manifest.json`。应按修复指南恢复相同字节的原路径，运行`config=None`只读checkpoint预检；不能改`run_config.json`使哈希检查绕过。路径恢复后能读取epoch1 checkpoint，不等于下述跨GPU production续训迁移已经完成。
+
 原noRHFC的2590完整配置如实保存 `physical_gpus=[6,7]`，而当前桥实际使用4/5。评测可以验证并使用原2590，但production续训的严格config比较不会接受这个差异。`safe-queue` 到noRHFC epoch2会写 `MIGRATION_REQUIRED_no_rhfc_epoch2.json` 并自然失败退出，而不是重置优化器或假装卡号没变。
 
 不能编辑旧配置来继续，也不能把CPU transport fixture或诊断的step6当production起点。解决该阻断需要下一节尚未接入的、明确有血缘的生产接续。
@@ -293,19 +299,25 @@ production.ProductionContinuation(controller, plan_path, registry_path, continui
 | 用途 | 目标仓库 | 使用原则 |
 |---|---|---|
 | 训练数据／封存输入依赖 | `happystander/usersim-training-handoff`，private dataset | 以实际生成的远端文件manifest、SHA和上传完成凭据为准 |
-| SFT LoRA／原2590 LoRA与可续训状态 | `happystander/decider-usersim-handoff`，private model | 必须是完整可续训树；不能只取adapter而丢optimizer／RNG |
+| SFT LoRA／原2590 LoRA与可续训状态 | `happystander/decider-usersim-handoff`，private model | 取得完整可续训payload；HF平铺形态不同于原软链树，不能只取adapter而丢optimizer／RNG |
+| 七域OOD／六域API固定题集与canonical审计 | `happystander/usersim-evaluation-handoff`，private dataset | 用户确认权限后的本人私有备份；独立测评manifest，不额外公开再分发 |
 | 原始2B模型 | `Mapika/decider-2b`固定v8 revision | 按原model lock逐文件核验，不用latest main |
 
-HF账号显示名 `luyuqi` 不是这里仓库ID的替代写法。本文不虚构已经上传的压缩包名或完成状态。交付入口是 `training/ASSET_MANIFEST.json` 和 `tools/fetch_training_assets.py`；先核对最终manifest的实际远端对象、revision及SHA，再运行下载校验helper：
+HF账号显示名 `luyuqi` 不是这里仓库ID的替代写法。训练与恢复状态入口是 `training/ASSET_MANIFEST.json`，本次新增测评入口是 `evaluation/EVALUATION_ASSET_MANIFEST.json`；二者都使用`tools/fetch_training_assets.py`，以各manifest实际远端对象、固定revision及SHA为准：
 
 ```bash
 python tools/fetch_training_assets.py \
   --manifest training/ASSET_MANIFEST.json \
   --output-dir /data3/lyq/usersim_handoff_assets \
   --include-checkpoints
+python tools/fetch_training_assets.py \
+  --manifest evaluation/EVALUATION_ASSET_MANIFEST.json \
+  --output-dir /data3/lyq/usersim_handoff_assets
 ```
 
 需要对上述private dataset／model有读权限，在环境中安全配置HF身份；不要把token写进Git。默认下载RL训练、native评测和support bundles；`--include-checkpoints`另外取得私有model中的SFT LoRA和2590恢复包。helper只在指定output-dir的 `legacy-layout/` 下恢复按原绝对路径展开的相对树，**不自动写回原位置、不启动任何任务**。原服务器原资产仍在，无需为接续重复下载。缺项应报告缺项，不能在新机重新随机生成后冒充同数据。
+
+两个manifest下载到同一输出根后，按[修复指南](HANDOFF_REPAIR_20261203.md)先运行路径工具默认dry-run，再在明确`--allow-prefix`范围内`--apply`。工具保留原cfg、manifest及COMPLETE；它恢复路径身份，不完成环境兼容、GPU准入或production迁移，也不会自动恢复训练。
 
 ### 原服务器与新机器的区别
 
