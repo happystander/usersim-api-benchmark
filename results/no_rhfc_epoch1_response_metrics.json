@@ -1,0 +1,135 @@
+{
+  "at": "2026-12-03T11:53:15.389558+08:00",
+  "status": "PAUSED_HANDOFF_AGGREGATE_RESULTS_ONLY",
+  "arm": "no_rhfc",
+  "epoch": 1,
+  "step": 2590,
+  "n": 31695,
+  "all_producers_natural_EXIT0": true,
+  "domain_rows": {
+    "amazon_books": {
+      "accuracy": 0.38190954773869346,
+      "n_questions": 2985,
+      "task_mean_macro_f1": 0.35276546451930546
+    },
+    "amazon_movies": {
+      "accuracy": 0.3737891737891738,
+      "n_questions": 3510,
+      "task_mean_macro_f1": 0.33406508850604977
+    },
+    "google_local_2021_new_york": {
+      "accuracy": 0.3553,
+      "n_questions": 10000,
+      "task_mean_macro_f1": 0.31177419553797947
+    },
+    "kuairand": {
+      "accuracy": 0.451,
+      "n_questions": 4000,
+      "task_mean_macro_f1": 0.3006818032447753
+    },
+    "kuairec": {
+      "accuracy": 0.2808333333333333,
+      "n_questions": 4800,
+      "task_mean_macro_f1": 0.2554898583717618
+    },
+    "mind": {
+      "accuracy": 0.58875,
+      "n_questions": 4000,
+      "task_mean_macro_f1": 0.5854104553056404
+    },
+    "tenrec": {
+      "accuracy": 0.5345833333333333,
+      "n_questions": 2400,
+      "task_mean_macro_f1": 0.44314365736749645
+    }
+  },
+  "usersim_tasks": {
+    "kuairand__click_or_valid_play": {
+      "n_questions": 800,
+      "accuracy": 0.4875,
+      "macro_f1": 0.34611336161525946,
+      "expected_pearson": -0.032192745345562775,
+      "expected_spearman": -0.021429124520238704
+    },
+    "kuairand__complete_view": {
+      "n_questions": 800,
+      "accuracy": 0.50125,
+      "macro_f1": 0.3361051083716896,
+      "expected_pearson": 0.4120661007257674,
+      "expected_spearman": 0.4114887522398947
+    },
+    "kuairand__like": {
+      "n_questions": 200,
+      "accuracy": 0.495,
+      "macro_f1": 0.3311036789297659,
+      "expected_pearson": 0.14441706490752879,
+      "expected_spearman": 0.24213220759608972
+    },
+    "kuairand__long_view": {
+      "n_questions": 800,
+      "accuracy": 0.50125,
+      "macro_f1": 0.3361051083716896,
+      "expected_pearson": 0.14968224023601215,
+      "expected_spearman": 0.16554790548167997
+    },
+    "kuairand__short_view": {
+      "n_questions": 800,
+      "accuracy": 0.51375,
+      "macro_f1": 0.3945230799163384,
+      "expected_pearson": 0.16008894009688834,
+      "expected_spearman": 0.1678101507240806
+    },
+    "kuairand__watch_ratio": {
+      "n_questions": 600,
+      "accuracy": 0.17,
+      "macro_f1": 0.06014048226390875,
+      "expected_pearson": 0.1685185185979116,
+      "expected_spearman": 0.13496292849537067
+    },
+    "kuairec__watch_ratio": {
+      "n_questions": 4800,
+      "accuracy": 0.2808333333333333,
+      "macro_f1": 0.2554898583717618,
+      "expected_pearson": 0.30197895527759616,
+      "expected_spearman": 0.27572031342625036
+    },
+    "mind__click": {
+      "n_questions": 4000,
+      "accuracy": 0.58875,
+      "macro_f1": 0.5854104553056404,
+      "expected_pearson": 0.20349595821760624,
+      "expected_spearman": 0.2025309500646718
+    },
+    "tenrec__click": {
+      "n_questions": 600,
+      "accuracy": 0.5383333333333333,
+      "macro_f1": 0.5365710158909854,
+      "expected_pearson": 0.11010421975390987,
+      "expected_spearman": 0.10900358306706238
+    },
+    "tenrec__follow": {
+      "n_questions": 600,
+      "accuracy": 0.565,
+      "macro_f1": 0.4727254973922471,
+      "expected_pearson": 0.318608635445307,
+      "expected_spearman": 0.29822406008013624
+    },
+    "tenrec__like": {
+      "n_questions": 600,
+      "accuracy": 0.5233333333333333,
+      "macro_f1": 0.4045305646549331,
+      "expected_pearson": 0.12963277472740675,
+      "expected_spearman": 0.08547386832843828
+    },
+    "tenrec__share": {
+      "n_questions": 600,
+      "accuracy": 0.5116666666666667,
+      "macro_f1": 0.3587475515318201,
+      "expected_pearson": 0.283750405347601,
+      "expected_spearman": 0.2828563352478798
+    }
+  },
+  "usersim_complete_sha256": "23fde8aaa8edf81cce601f34b64dbec08fe5f3d599fcce73ab846a0acb0e8742",
+  "full14_stage_endpoint_complete": false,
+  "not_a_complete_16_endpoint_campaign": true
+}

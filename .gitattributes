@@ -1,0 +1,12 @@
+# Preserve the bytes used by frozen scientific-source/configuration hashes.
+training/project/** -text
+training/recovery/** -text
+training/campaign/** -text
+training/SOURCE_PINS.json -text
+training/ASSET_MANIFEST.json -text
+
+# These four upstream snapshots intentionally contain an extra final blank line.
+training/project/scripts/_bootstrap.py whitespace=-blank-at-eof
+training/project/scripts/audit_decider_amazon_candidate_usersim_ood.py whitespace=-blank-at-eof
+training/project/scripts/report_sidreasoner_domain_rl_rank.py whitespace=-blank-at-eof
+training/project/scripts/report_sidreasoner_domain_rl_rank_curriculum.py whitespace=-blank-at-eof

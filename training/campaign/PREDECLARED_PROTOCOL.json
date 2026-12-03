@@ -1,0 +1,107 @@
+{
+  "schema": "decider_component_ablations_predeclared_v1",
+  "created_at": "2026-12-01",
+  "status": "PREPARING",
+  "user_authorized": "2026-12-01 train/evaluate requested three ablation categories; user confirmed lambda=0 preserves frozen SFT reference",
+  "base": "Mapika/decider-2b v8",
+  "init_adapter_sha256": "74e66777775fc1b3c811a7564dc46b6481170b6c3075392576d78d5e473051be",
+  "baseline_joint_rl4_adapter_sha256": "94cad9a662e6dd5225d3cde8d85d32f3e25a0bb4e28e464be6538681a9d59014",
+  "baseline_run_config": "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_joint_rl4_20261021_v2/train/run_config.json",
+  "baseline_run_config_sha256": "a935afdab003badd726bd54eb11a8fb7ab3641035e51515ed577594bf746d384",
+  "epochs": 4,
+  "global_batch": 48,
+  "seed": 20261018,
+  "learning_rate": 1e-06,
+  "n_train_per_epoch": 124316,
+  "updates_per_epoch": 2590,
+  "fixed_epoch_endpoints": [
+    2590,
+    5180,
+    7770,
+    10360
+  ],
+  "candidate_K": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "keep_candidates_and_option_positions_fixed": true,
+  "no_test_or_OOD_selection": true,
+  "topology": {
+    "world_size": 2,
+    "reason": "one-time authorized audits found only L40 GPUs6/7 idle",
+    "baseline_world_size": 4,
+    "physical_gpus": [
+      6,
+      7
+    ],
+    "global_batch_preserved_via_microbatch_accumulation": true
+  },
+  "arms": [
+    {
+      "name": "no_rhfc",
+      "single_change": "all four epochs use C; original first3+fourth LR schedule retained",
+      "reward_scale": 0.5,
+      "extra_kl": 0.001,
+      "injected_sample_weight": 0.1
+    },
+    {
+      "name": "no_tiger_soft_prior",
+      "single_change": "reward_scale lambda=0; p0 remains in adaptive tilt target; TIGER pool unchanged",
+      "reward_scale": 0.0,
+      "extra_kl": 0.001,
+      "injected_sample_weight": 0.1
+    },
+    {
+      "name": "no_extra_kl",
+      "single_change": "only external kappa=0; p0 remains in soft-target construction",
+      "reward_scale": 0.5,
+      "extra_kl": 0.0,
+      "injected_sample_weight": 0.1
+    },
+    {
+      "name": "injected_weight_1",
+      "single_change": "injected-GT sample weight .1 to1; natural weight remains1",
+      "reward_scale": 0.5,
+      "extra_kl": 0.001,
+      "injected_sample_weight": 1.0
+    }
+  ],
+  "evaluation": {
+    "each_epoch": true,
+    "OOD_fixed_7_domains": 31695,
+    "reranking_variants": [
+      "A",
+      "C"
+    ],
+    "reranking_validation_queries": 15540,
+    "reranking_test_queries": 15541,
+    "GT_injection_at_test": false,
+    "metrics": [
+      "accuracy",
+      "task_equal_macro_f1",
+      "NLL",
+      "Brier",
+      "per_task_H_and_E_Pearson",
+      "per_task_H_and_E_Spearman",
+      "Recall@1/5/10",
+      "NDCG@5/10",
+      "MRR@10"
+    ],
+    "candidate_positions_are_not_rating_correlations": true
+  },
+  "automation": {
+    "finite_predeclared_queue_only": true,
+    "periodic_GPU_discovery": false,
+    "kill_foreign_tasks": false,
+    "automatic_failed_GPU_retry": false,
+    "failure_policy": "preserve receipts/checkpoints; stop dependent stages and report"
+  },
+  "results": {
+    "not_yet_available": true
+  }
+}

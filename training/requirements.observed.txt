@@ -1,0 +1,15 @@
+# Observed original working environment, not a tested fresh pip resolver lock.
+# Use matching CUDA wheels and see ENVIRONMENT.json / docs/TRAINING_HANDOFF.md.
+torch==2.8.0
+transformers==5.17.0
+peft==0.21.0
+numpy==1.26.4
+safetensors==0.8.0
+triton==3.7.1
+flash-linear-attention==0.5.2
+fla-core==0.5.2
+tokenizers==0.23.2
+scipy==1.17.1
+huggingface-hub==1.32.0
+accelerate==1.15.0
+einops==0.8.2

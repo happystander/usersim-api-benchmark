@@ -1,0 +1,273 @@
+{
+  "comparison_allowlist": [
+    "out",
+    "physical_gpus",
+    "transport_execution"
+  ],
+  "origin": {
+    "adapter_sha256": "ed6011222997220c06ed69b4d8eba845bcce86aab7d6ebaab8671d60c1009896",
+    "checkpoint": "/data3/lyq/decider_component_ablations_20261201/runs/no_rhfc/train/checkpoints/step_00002590",
+    "checkpoint_complete_sha256": "95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8",
+    "checkpoint_tree_manifest": {
+      "COMPLETE": {
+        "bytes": 927,
+        "sha256": "95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8"
+      },
+      "README.md": {
+        "bytes": 5346,
+        "sha256": "d7aea357db3a52bd0ea30f688b1d0a47a90fbdba44a8f7faf09a00d1bd1666e4"
+      },
+      "adapter_config.json": {
+        "bytes": 1304,
+        "sha256": "9e9f009ad6be1cab3b0ae77a142de6a4058ed49e7f5e087bc4d87dea07e3aa28"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 67327104,
+        "sha256": "ed6011222997220c06ed69b4d8eba845bcce86aab7d6ebaab8671d60c1009896"
+      },
+      "chat_template.jinja": {
+        "bytes": 7755,
+        "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+      },
+      "decider_config.json": {
+        "bytes": 1188,
+        "sha256": "c412e5f6dc3280b233c03cf4e47d78263ba4a8939e0ec34c61b94e9b67345d03"
+      },
+      "progress.json": {
+        "symlink": "training_state/progress.json"
+      },
+      "run_config.json": {
+        "bytes": 20478,
+        "sha256": "ba845b06f1041821b43a5d518cebd8fa32e661c96b00ea1bd7072a22159da616"
+      },
+      "tokenizer.json": {
+        "bytes": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1126,
+        "sha256": "353c083805d863719e54973335a38e252a92e1ac64d32b83bb0b333cc1644ef2"
+      },
+      "trainer_state.pt": {
+        "symlink": "training_state/trainer_state.pt"
+      },
+      "training_state": {
+        "symlink": "training_state_versions/state_1796151004642111577_1190410"
+      },
+      "training_state_versions": {
+        "directory": true
+      },
+      "training_state_versions/state_1796151004642111577_1190410": {
+        "directory": true
+      },
+      "training_state_versions/state_1796151004642111577_1190410/progress.json": {
+        "bytes": 157,
+        "sha256": "2c02409a7c9dacfe5a5579fa50927bc291c6690701d7099e5ce7bd4f746da184"
+      },
+      "training_state_versions/state_1796151004642111577_1190410/trainer_state.pt": {
+        "bytes": 134919259,
+        "sha256": "916a9b3fc0baea64b0d4e27f260f1d836cf5570181aaab34c063b398720c38ec"
+      }
+    },
+    "config_content_sha256": "597d41e101d2ca5cb2f537334e2cb1048485249c8b94b85dc0555a3b67f533e3",
+    "config_sha256": "ba845b06f1041821b43a5d518cebd8fa32e661c96b00ea1bd7072a22159da616",
+    "progress": {
+      "epoch": 1,
+      "epoch_endpoint": true,
+      "lr_phase": "abc",
+      "next_batch": 0,
+      "questions_seen": 124316,
+      "tokens_seen": 119979534,
+      "update": 2590
+    },
+    "trainer_state_sha256": "916a9b3fc0baea64b0d4e27f260f1d836cf5570181aaab34c063b398720c38ec"
+  },
+  "production_origin_only": true,
+  "schema": "decider_component_production_continuation_candidate_v1",
+  "scientific_projection_sha256": "4aafa595af69c65dc0e059c8a0a05b1f0e9273483274bc2b837fc5aa843eef24",
+  "source_pins": {
+    "driver": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/transport_v3_production_candidate/production.py",
+      "sha256": "4fba8a50a1ff46d01247ee855839f8d3fbddcafcc875702fcad85e998bda8929"
+    },
+    "gates": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/transport_v3_production_candidate/gates.py",
+      "sha256": "834f428ba7de3fec4b6a39378ae83fc6d61985c8e89f70b87cdca0efd05bfaaf"
+    },
+    "owned_diagnostic": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/transport_v3_owned_handover_candidate/diagnostic.py",
+      "sha256": "d728b3514a63de8fe6d2f2ea31a8a3d3b7abb62360d5170cf7f9255e51e58262"
+    },
+    "prototype": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/transport_v3_prepare/transport_resume_driver.py",
+      "sha256": "97173df4c0545d705e84f740a7af02da5c4e21c3042ede601c703aabbe91f3df"
+    },
+    "trainer": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/project/scripts/train_decider_component_ablation.py",
+      "sha256": "43e2d40b910ac763c7d0032b9c6a4b4102274318b684885c45a77a4803575cf3"
+    },
+    "transport_executor": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/transport_executor.py",
+      "sha256": "b031e8cda78c2f2aa9ce63ca6b9fd6b6085fc4ce63809d50298dad5d8a06f9ee"
+    },
+    "uuid_guard": {
+      "path": "/data3/lyq/decider_component_ablations_20261201/recovery_20261202/probe_cuda_uuid.py",
+      "sha256": "e321080a55820e9ca1b6e3ac7ccd50ab218160d414a3421eb699f7da0f27ce6d"
+    }
+  },
+  "static_identity": {
+    "boot_id": "a943f8d4-9e5a-4e2f-9919-f5c40763add5",
+    "global_batch": 48,
+    "hostname": "ubuntu-SYS-420GP-TNR",
+    "original_source_sha256": {
+      "scripts/build_sidreasoner_joint_rl_cache.py": "b4735d4e3fc889fe4660eec035535e974025ea033e3538329b29a17a62630be5",
+      "scripts/evaluate_decider_benchmarks.py": "8bdf8f1a465618755a1d541744b3d13ba587197ef9ea0886238217b6a3fb1615",
+      "scripts/train_decider_component_ablation.py": "43e2d40b910ac763c7d0032b9c6a4b4102274318b684885c45a77a4803575cf3",
+      "scripts/train_sidreasoner_joint_rl.py": "e7d8c334e28bf58f060a40f78fe630db64d9c402d422dd84f21539e743ceaa40",
+      "scripts/train_sidreasoner_tiger_prior.py": "2b7c815b12b251d8e8fb8f58a9c5461105cc6820eb07b343b87ab41ffd91fb5d",
+      "src/decider_usersim/__init__.py": "eef8762279a11553f7ccceb50014457c6eab359039af46b9b7cde25bf8bb9f59",
+      "src/decider_usersim/amazon_candidate_data.py": "5e2867e6552e4d7b849fe79e9735fadcb61bc4ac3ee6a70617320979773eb47d",
+      "src/decider_usersim/amazon_natural_rerank.py": "4a8a56469f302d114c3e5e767845f0ba10a01b795b1da0e2498da9bb1b730eee",
+      "src/decider_usersim/amazon_sasrec.py": "dd045f24d9b35d37437034e26a44d3cb9870403b3e2549a617e81bb6cea279f3",
+      "src/decider_usersim/amazon_sasrec_v2.py": "ff45dcbcc602f05c880d4195fc884faf709cd16ed2a00df1d009ae8e8272e6fd",
+      "src/decider_usersim/amazon_tiger.py": "f10076d4a26fe336c6879fe66f16b218dea7390e5ee96a75fa69b93417045c8c",
+      "src/decider_usersim/amazon_tiger_semantics.py": "f84d1418cfb229e46e46f0cb0c010afd0e41cb477d6fb5b4ba4ac55ab836b8c7",
+      "src/decider_usersim/data.py": "3c738164c6e78b3c70e7942db528a04fe6a2cfc7d920d11657c5a1d2d506eb93",
+      "src/decider_usersim/joint_rl_objective.py": "95f4cbbbb3157f3a928e8fe5cf2705e65a6a8ac2423f729942c3a0d9554cc940",
+      "src/decider_usersim/joint_sft_data.py": "1712e797f1c19da7b172443ef19eee705577f9e0acd63f931c1b3b1ccb52ea85",
+      "src/decider_usersim/mixed_distill.py": "3778688ef591ced093d0d82964651a2f4c316b7eb93757032bbfd14d92e40187",
+      "src/decider_usersim/movielens_stage2.py": "7d03d218d253a2b2c99255fe2e5a4d36be09fb41f05839c19384caed103ed232",
+      "src/decider_usersim/no_rhfc_data.py": "2e475addee21cfed0470bcd04e6b0e4792669b8bef2f20998c464956d08d5c89",
+      "src/decider_usersim/response_baselines.py": "410193720ed86d6805f515cdd15bfcbd26ce55f5977bedb94fd70bbe3b0553a7",
+      "src/decider_usersim/response_mtl_baselines.py": "14495dbbf7af247e06591ab769c835b5c3c166b2e0f7359f8713555fd5da3519",
+      "src/decider_usersim/runtime.py": "5b5b5fa7569e6234401e2d0f653911336353c40e7ada3e10291c23c64a6b9b19",
+      "src/decider_usersim/sidreasoner_classic_models.py": "9bd7c906b0f452c48a1119df9b416a0a52682c39bec01958d5d4d99f16923e40",
+      "src/decider_usersim/sidreasoner_domain_rl.py": "005e57ef78065d78256a5b33ef35727070806d9fe0a8f6d52a115ceeb0afbdb1",
+      "src/decider_usersim/sidreasoner_domain_rl_data.py": "4e60de4ba0f4bf8d791d39b7a59b220d31457aa36f15a9602f3eaf92edf210bb",
+      "src/decider_usersim/sidreasoner_domain_rl_kl.py": "8ca598f6a3996ced10254259a15fce1b667fd306459d1457e33abdca569969f5",
+      "src/decider_usersim/sidreasoner_domain_rl_rank.py": "04adf7708267dec9ab925bff919c59453779fbc5d65186781e1f3378cd259e95",
+      "src/decider_usersim/sidreasoner_domain_rl_rank_curriculum.py": "8a8b6831e7482fd501e892660197e502273a2119a2b960432a6b891aa859c12f",
+      "src/decider_usersim/sidreasoner_domain_rl_rank_data.py": "3e1e79b5349bff7b4405af3e89efe22d6bdf9076c18e59d26f14c1845ba86b6b",
+      "src/decider_usersim/sidreasoner_domain_rl_var_k.py": "a19521c1e15455974b7dcb364ccf8ba546f8a7cbb2a2d209a31fe73f960f2a10",
+      "src/decider_usersim/sidreasoner_domain_rl_var_k_data.py": "5ab825c0022a24dfdbda46140f7453c5d4e164428eac7ba0a5fc2730e06f887a",
+      "src/decider_usersim/sidreasoner_hstu_model.py": "3c285ea35d8d8f44b4250377eb350ad3390bb04c2bd76264d35f25a53e08e4cd",
+      "src/decider_usersim/sidreasoner_joint_ce_control_objective.py": "0428f286fca6fb2f9c557eee9630a7c9b10470d2a4170112617ddb7359cc700b",
+      "src/decider_usersim/sidreasoner_joint_rl_data.py": "50b2fdba7ed90b1673cdb6ab265b83e1a344bad258b1fe02f797f600446c6c9c",
+      "src/decider_usersim/sidreasoner_letter.py": "f098e53a749b56223c3287b972468023a56f4f098b93413aa6e7688e2650752d",
+      "src/decider_usersim/sidreasoner_letter_collision_v2.py": "4b3b2d98888623f5c9537495c8ce20c74b4e5a33375b11a84154b6119181d74a",
+      "src/decider_usersim/sidreasoner_multi_retriever.py": "7569a550c40b6027cfc81178142e35d01a4ff575a91bfd2366ca6ae59dafdd42",
+      "src/decider_usersim/sidreasoner_multi_retriever_rerank.py": "a5d172b20921075c2ed3cca012fa39c7e5e411d333f9e4065503ee1cb26fc1d2",
+      "src/decider_usersim/sidreasoner_rank_curriculum_data.py": "efe8c64b9bb6291b9800212269abd25df7a0e4f23772200c687c1dae65e76d4d",
+      "src/decider_usersim/sidreasoner_rank_hint.py": "3f2538fa9427922257b06051ba8d8183eb67cfc22097f4566a4f261bba15f1ae",
+      "src/decider_usersim/sidreasoner_rank_training_rerank.py": "22e458fec4783d4df4ff53862c12b40cc91ddf60bf668db65b497fe3462a80a6",
+      "src/decider_usersim/sidreasoner_rerank.py": "c52a73a1f17c17087415c59d4f8336d1da85730047a3d09f75084bf94a212571",
+      "src/decider_usersim/sidreasoner_rl.py": "05ff985931e05f31108febb4741087ac8eab8f5b70fa18bf5da6c2fe823802f0",
+      "src/decider_usersim/sidreasoner_sasrec.py": "fa5c41c30e94bd664c7545bfbfdc01744323b1c564aa3cafdf52448bfe91a7a3",
+      "src/decider_usersim/sidreasoner_sasrec_transfer_rerank.py": "97266e341c2fcab93fa3722acc4456610bdbaa06d532a1c66248df8e220178ee",
+      "src/decider_usersim/sidreasoner_tiger.py": "21fffe58b3ef7b929c7855755ab8646cc856a1df050c40be74389346eb7e522c",
+      "src/decider_usersim/sidreasoner_tiger_candidate_score.py": "23153955bda8035ac851e70ca58f81c1fac54b495d654cf0262b952a1a34b05c",
+      "src/decider_usersim/sidreasoner_tiger_prior_c_extension_data.py": "8722540d1e1bbebb9e75869b8eb4918fb3830c7c0e83521240fdb4f1f4c522d6",
+      "src/decider_usersim/sidreasoner_tiger_prior_objective.py": "a7a4779e0bd53d5158032eb186d15cd0b7a7200065b1269ea8bcd4a18bdb5791",
+      "src/decider_usersim/sidreasoner_var_k_rerank.py": "7326f11297d41bb1b5fda9cad0a3989037c34294894c6cd3fe1691b5d1b0583d",
+      "src/decider_usersim/stage3_data.py": "d8c77ee7209bb3aa190a45bb01221ba190a8316fb2e0de59e903fbcd856cb0c1",
+      "src/decider_usersim/stage3_new50k_data.py": "5f991cc9caf1b6d3ffeb9c2665a253e25358f7aca45320601deb0be49f12d890",
+      "src/decider_usersim/stage3_objective.py": "9b0e6fd79bd23accc35200b52f186a78b285a0e2e29fecde61e7697347eec0d7",
+      "vendor/decider/decider/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/decider/decider/batching.py": "c0c6f001850c3bc73d0707bf9309790cc00860a56dd22811be9bcae946861a99",
+      "vendor/decider/decider/bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/decider/decider/bench/eager_reference.py": "d263321827f607d7b87eda80abee4be4532d962f4798441027c1821673d5d635",
+      "vendor/decider/decider/bench/engine.py": "a4bcb0de57c0f6321bb49e7272dc3cb1f354c45a4e3907b11a747f5abcc798d7",
+      "vendor/decider/decider/bench/latency.py": "55cb7c2070ff0a6d3ad94fecf0c554431207788cbdc1781c9f6674f723a07517",
+      "vendor/decider/decider/bench/loadtest.py": "d71570967bd1716a6471e219d85707ae6401d9aee68c303dba6cae7082ed957d",
+      "vendor/decider/decider/bench/mps.py": "36922ae705abe2d7c3bee6b64d1a98c7934d6edfb5d4050bc689886bed069408",
+      "vendor/decider/decider/bench/probe_cache_split.py": "ef77bdddfce15b788d8ee2c3dc1d5f04d157b9ba51fffdc63a309afe2c30a0ff",
+      "vendor/decider/decider/bench/public_suite.py": "c427ea278cc6b812e605e54b58f6ab7bc114314def811c74ca524973e6672406",
+      "vendor/decider/decider/bench/replay_systemone.py": "85d5d22bf6bcb433e7a621d472c35f0396da427eecc8102179e0267626d3f2b8",
+      "vendor/decider/decider/bench/run_serving_matrix.py": "e100d3b99d2ee9a1a1931b981b11ce651cadac1e420e7b425a751643cf5c23a7",
+      "vendor/decider/decider/bench/schema.py": "1db1e96c4f16a1de0aad0dc38a8e9a5c29193e8de111ca2d30d0f8a51ca9d37a",
+      "vendor/decider/decider/bench/verify_engine_v2.py": "ab58dc59da02a4411f897913adb53a173e486a4fa09dde0e3ede93078d714dc4",
+      "vendor/decider/decider/card_table.py": "7511b06bf08e8b27e81acdf976b51f76fceb687f8753f21d11de5d0ebc91b71a",
+      "vendor/decider/decider/data/__init__.py": "7c0f257b92d1f24998351ec073b0d05a57f8b709a5ad51e86879c06546368289",
+      "vendor/decider/decider/data/augment.py": "29c2b05e22b18521626111b3ba470b08eba449decc0419bc87e8a651b2a04624",
+      "vendor/decider/decider/data/core.py": "62e3079027d74f0414959c0064e787912679c856d1874a899cc9c80ea760d567",
+      "vendor/decider/decider/data/mixture.py": "2025ae9c7a8b75efe0b3e2183dec51ce938cdacf83fa516c7bce12d848e0711a",
+      "vendor/decider/decider/data/rules.py": "45e2f00298d175391962b77b8b2d373fa3b301791ac457798c744fbd68d4aaf8",
+      "vendor/decider/decider/data/tasks_agents.py": "37e94a9d888040e3ae94c3fa97c3f136d865850eb9ad5ffac4e1e5fb7b6bb0b5",
+      "vendor/decider/decider/data/tasks_extended.py": "d9c83e7778f87935efb759be348d7194d85af9f004390ec32692ec488ceec990",
+      "vendor/decider/decider/data/tasks_heldout.py": "0e59f675420066d40bf263e46c0fdf8a0b93ad89915c12f2c6c7ee3b5a3a398a",
+      "vendor/decider/decider/data/teacher_contrastive.py": "7c2a3fe9d8280003679ae848f1c97935cb2fb5650bae29baa1cfb854ae20fd74",
+      "vendor/decider/decider/data/teacher_labels.py": "bf1cf619268d09c911d891de819f534eb77f03e84b560ca7dd180dbc32832084",
+      "vendor/decider/decider/data/teacher_questions.py": "7f4e90c5b959eec13ba7a79379c98d472eeb61049d4dc2b93decaecc05e5e2a3",
+      "vendor/decider/decider/data/teacher_situations.py": "a8b9065aec05d7b2ea02d7cefe2d78810be478042acba629e7cf6feaf3b3d22c",
+      "vendor/decider/decider/engine.py": "cd03685fdc524096de2820374d10db6d68384b3d4a7a17fc59520f8248e1ca66",
+      "vendor/decider/decider/engine_v2.py": "ca6b457cb30ac2eecca1f78a50db8e4a6978c8fc800102ce60e431e9895ae35f",
+      "vendor/decider/decider/evaluate.py": "f9649dd1d7843dec7005d20db27b7aeac1a7f587cb00a7f48abb02591041440f",
+      "vendor/decider/decider/fp8.py": "b0450e71249a85cf3a2c758214074a2deebd53e2b66e32589a1aece056311b4c",
+      "vendor/decider/decider/games/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/decider/decider/games/envs.py": "c0f1deeede1fe115b0676ff59428a9eb3b602916f22e8f9ac53767a02c69f787",
+      "vendor/decider/decider/games/frames_dagger.py": "a63515b0f599d0edd786b0f30e7a136c37c2cde2eefcd011f308c46307516e59",
+      "vendor/decider/decider/games/frames_data.py": "3e2a56e15c125db33233b29972ad6558b1b868724a7961e72395bfd0eceafb10",
+      "vendor/decider/decider/games/mario.py": "dd42b84ad617c4bc1b7f00161c65a62293f4028c196ff340a1403cf5c76229b7",
+      "vendor/decider/decider/games/mario_data.py": "1dd01cdf3c96cc7c3bd5adc9d2c55a3fcc0096eb8552ea0e253cdf6ad298a021",
+      "vendor/decider/decider/games/mario_rl.py": "5a8f848319c9957d73fd63728d205f40dfd072e1567f08a70ae3fabbfca18e8d",
+      "vendor/decider/decider/games/montage.py": "73711498280752745c435102eff9165affc11a43409c2eba2249a994dc692aa9",
+      "vendor/decider/decider/games/pixels.py": "35b4e0aa246a6ff39f58c0871d19744ebc6072aaed9664f9f827e72ea73fdc42",
+      "vendor/decider/decider/games/play.py": "442534af9e43fe14406bb63740e9a42bb1e2ca3b7c3940a4f3b423cbecb5a518",
+      "vendor/decider/decider/games/rl.py": "1dd0906bdea15ac9cace9d928872767aaae98f2b3d706920fd3760bdb8628880",
+      "vendor/decider/decider/games/table.py": "eb1df1f9d7e74cfae4dfa6cdb1ef10ab875aaea8554924eb0ab603a64cf181bf",
+      "vendor/decider/decider/infer.py": "72c465659054988357cc01b5206f780e37051d0961bb3401c8b935d8bd3a9adf",
+      "vendor/decider/decider/metrics.py": "da9fc1758e74f348145dbdd72509a8b644b238e728e7a9ea9342c78269eee0ed",
+      "vendor/decider/decider/model.py": "2feae466895e84b7637ee3504522d809d88dded0b290f6c87b071e4b7f43e027",
+      "vendor/decider/decider/mps_moe.py": "9bbc924787c23e2ca848c4671d9fce3937ae909dd17a7ee3eb9e86b17553f93e",
+      "vendor/decider/decider/mps_ops.py": "58a2fc17e692e8402568ac53a63d96632524abef79280dd6e0b53e1fec54f66f",
+      "vendor/decider/decider/probes/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/decider/decider/probes/applications.py": "75a0ddcf21f90f4ed25571108664cf90e3d020c5f530db564ab640ef6b020f87",
+      "vendor/decider/decider/probes/batteries.py": "cc61e055fdbd85ea07383faaa10f30e092821f663fee6a9a24969c9edbc47b65",
+      "vendor/decider/decider/probes/cua_s1_forms.py": "d7f2a464c00976ddcf2bbd9ff9900b9a53f063131106b262397cea3e23906b8e",
+      "vendor/decider/decider/probes/independence.py": "40c2db80548b12318cb2cdc436c3018f623ca3a05c23bdc9672cc57a64523400",
+      "vendor/decider/decider/probes/isolated.py": "cdaa8de13983472339ab3c040cc9cef624a260bbc6654285d3921ca00728580b",
+      "vendor/decider/decider/prompt.py": "46f8158cd00c708408f6340340517c5a0c50fb0a339d0e46cd0a30f8801624cd",
+      "vendor/decider/decider/prompt_fast.py": "fbfcc3a381a89785174cb9d29083ed14d404c7273d123ba8fe2b69584649ef25",
+      "vendor/decider/decider/report.py": "35881e2a734996b3c6fdb4dc035a1e75f60a60941f34c7f9a58e3874fc6050b7",
+      "vendor/decider/decider/schema_engine.py": "355d29edd66a9794118e07b192ec16fb3526336ae8596e030a743c2b91ee2bf5",
+      "vendor/decider/decider/serve.py": "3b4259851ab6f47412650de5a260f47005ddf7cf9e21207e279f8140ff5e9c2f",
+      "vendor/decider/decider/serve_v1.py": "1f281bd8e8e034b8162cf0b4ec2686a671dfaac79aab0e4b1ab7ace4c91103a5",
+      "vendor/decider/decider/shared_prefix.py": "5b0bb9433fdf6144c77b789f52ace565bebd478db609dce4971b27d8482a552b",
+      "vendor/decider/decider/systemone.py": "627fc365583c92328b7b21d481b307eb4d2bfd27411d38cd6710ab3adf629a9a",
+      "vendor/decider/decider/train.py": "8989d6b47e8169d7838979fb76b6b3ad34da377df62c8ac212719bb476a13e1a",
+      "vendor/decider/decider/vision/__init__.py": "31509dabc9a438a0947decc79d70b7c12cc559b1a16788495a34e219a454a077",
+      "vendor/decider/decider/vision/data.py": "aff883e2b9d51275e38cb86f320bad6f81842ac65de35b2a3a7301ace16e0a2c",
+      "vendor/decider/decider/vision/mixture.py": "f0dbc586704969b0f7f65c1f159e9315f1b097b0de631a890964d6bc3f757692",
+      "vendor/decider/decider/vision/model.py": "56fc0629c110a0e61f3d44f2913b404383038249b1287f1ea70af54e9b0196ba",
+      "vendor/decider/decider/vision/train.py": "2084de67b5c758ceec092c3a170bd41d78beb891578b2528249fb34079099585",
+      "vendor/decider/decider/vision/transplant.py": "f0fd899c8a93224e6d7df0f39ca27541f566f271e53afed00e90c6dd2b81087c"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "peft": "0.21.0",
+      "safetensors": "0.8.0",
+      "torch": "2.8.0",
+      "transformers": "5.17.0"
+    },
+    "world_size": 2
+  },
+  "target": {
+    "allocation_id": "2d45bfdfe342e8434ccd4993",
+    "origin_611_claim_sha256": "96f50a141c166036c478a19b379cabca29cc34882355e171b49deac95acd4ade",
+    "out": "/data3/lyq/decider_component_ablations_20261201/continuations/no_rhfc_owned45/train",
+    "physical_gpus": [
+      4,
+      5
+    ],
+    "rank_to_UUID": [
+      {
+        "index": 4,
+        "uuid": "GPU-8d60af44-36ce-89f9-57bb-28e79e8d6773"
+      },
+      {
+        "index": 5,
+        "uuid": "GPU-6ebb6041-cc30-5643-e61a-5ef7844858c7"
+      }
+    ]
+  }
+}

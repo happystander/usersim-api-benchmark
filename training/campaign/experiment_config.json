@@ -1,0 +1,2033 @@
+{
+  "SFT4375": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/runs/decider_joint_sft210k_then_rl50k_20261007/sft/checkpoints/step_00004375",
+  "arms": [
+    "no_rhfc",
+    "no_tiger_soft_prior",
+    "no_extra_kl",
+    "injected_weight_1"
+  ],
+  "busy_gpu_action": "Fail once; no reservation or automatic retry",
+  "canonical_root": "/data2/lyq/laya_usersim/laya_usersim",
+  "control_world_size": 4,
+  "epochs": 4,
+  "eval_gpu_workers": 2,
+  "global_batch": 48,
+  "inference_stages": [
+    {
+      "arm": "no_rhfc",
+      "epoch": 1,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 1,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 1,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 1,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 1,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 1,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 1,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 1,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 1,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 2,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 2,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 2,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 2,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 2,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 2,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 2,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 2,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 2,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 3,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 3,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 3,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 3,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 3,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 3,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 3,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 3,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 3,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 4,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "epoch": 4,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_rhfc",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 4,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "epoch": 4,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_tiger_soft_prior",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 4,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "epoch": 4,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "no_extra_kl",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 4,
+      "kind": "rating",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "epoch": 4,
+      "kind": "usersim",
+      "protocol": "ood"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_industrial",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_games",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "A"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "validation",
+      "variant": "C"
+    },
+    {
+      "arm": "injected_weight_1",
+      "domain": "amazon_office",
+      "epoch": 4,
+      "protocol": "tiger_sid",
+      "split": "test",
+      "variant": "C"
+    }
+  ],
+  "inputs": {
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/test/amazon_games": {
+      "COMPLETE": "d8d577e9eb52524852e72c7b793822d69487a3e965ae21d91e7e38d7d8c07c1f",
+      "manifest.json": "03b82b94936f0641a88d594098c01689ae5dd2ed1bda54ce450b7257f61c9516"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/test/amazon_industrial": {
+      "COMPLETE": "2ceb301e997b0f2513050966be940d358be7f144ff70cea1952186cb5e494e1e",
+      "manifest.json": "169b59129f64874dbd3d2e40258574fc39b210e5b9156c07571b38c3b38cd1f0"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/test/amazon_office": {
+      "COMPLETE": "02d938dfacd6bce7ee29d1e447514f4afed04137834cf70c852fba3518fc05a5",
+      "manifest.json": "7a7352d8542fc7ef2f4b8d815f536d44f9acc9943d4cbbc6abf827a9e9bcd029"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/validation/amazon_games": {
+      "COMPLETE": "aa52b0b37f79499500f142bb7fa5110c21c797188a7b34dd50c172027eb14f0b",
+      "manifest.json": "ffb445415811327c8677801dc3ff9f5aea91dd6c13ac86396f3f5a7e67809008"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/validation/amazon_industrial": {
+      "COMPLETE": "83c8315824ed5996a231798a7e82fa88e2480aa8c8a01446477fdad7fe5cce8d",
+      "manifest.json": "d23c27cd31d2956e2df7246b16ef047fcb3e777bd3c600a38fa21fa1edb25b2b"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/A/validation/amazon_office": {
+      "COMPLETE": "cdc96c213fa44131e570f43600cddc0de5574483c8d2f98be0da009ab9068491",
+      "manifest.json": "0ea1169bfe957bd306c23b02ae93db4805965afa3d96e8484af87af2b177d595"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/test/amazon_games": {
+      "COMPLETE": "6e7f2accea7e2d740430caa421a6a0759acd2d75201f4656f28bfeda97dd591d",
+      "manifest.json": "80e949712723f5644110c2c25bba2297bffb8e9501f126e4714fd9f7bb95578d"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/test/amazon_industrial": {
+      "COMPLETE": "c90603a2784d3a745dd091709ff32b6037abc13a54f78f4cf543df9d5027f327",
+      "manifest.json": "969a3e3c882d92322e8b086649494e48d7219eb54ef438658e1d4c8e748271dc"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/test/amazon_office": {
+      "COMPLETE": "1d89e9d1b60568be3768ecb43ff1177d630a916c3814335e383e11d2c0cca803",
+      "manifest.json": "aec3888f9ca7c8426f2d2f3b342a7622d916d22b4455de2843933029e24643b9"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/validation/amazon_games": {
+      "COMPLETE": "a92d38728851979d460be6ba6544d7d6b974ba802d8e2b2d828010c0ea42e26b",
+      "manifest.json": "06b1b3c4c96dae188af635d0cd5ca3266e31b826a2ae5313df4cdad3c9ba765e"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/validation/amazon_industrial": {
+      "COMPLETE": "43ffcddc93ce2f3435b3faea09a8a839af04c54378d2c1d3ce2597da1f4ebe59",
+      "manifest.json": "15dc77d89ac6d53db8f17db257cdf92c23e5fc725394a1786dbc0a0ae3ea8011"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_rank_curriculum_20261018/eval/C/validation/amazon_office": {
+      "COMPLETE": "6b0980ea89cf993548879be1a7d03858dcc35fac4130215b101fc3ddc1720dba",
+      "manifest.json": "449ad2564d0bc430b571b7648375442e0e2435c1aef102e464b921c6dc6b97a2"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_var_k_20261016/labels/validation/amazon_games": {
+      "COMPLETE": "cab91560f362d4d9175ec1365c7dc6fd1d0d30349834bc074ad73ed527653604",
+      "manifest.json": "ad6362b891fa99e8de077fc5e28dc74d335112492fe6580170ad31ede282bc33"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_var_k_20261016/labels/validation/amazon_industrial": {
+      "COMPLETE": "8af86aa57188130de87416c9df5457399659851126831e348fce64765c6fbcd6",
+      "manifest.json": "3ee61c02d050d3968d00c0f47a24bd23e934672fc04d3bcf4e4f07147388acfa"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_domain_rl_var_k_20261016/labels/validation/amazon_office": {
+      "COMPLETE": "e2e7a9b52400f9375aa5861265d80cef1ff329e965313a6c1e5711d3de647beb",
+      "manifest.json": "bc64415ca2c441fdf2608faad04869c2aa9af5ed99e8efa54199c3c346d6e250"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/data/processed/sidreasoner_joint_rl_20261021": {
+      "COMPLETE": "3aaee255cb48525a2b64a0227ebe9b00d6138e224d355716bd1e503fa2bf9aca",
+      "manifest.json": "05f0df3c0c123a7590f68afadc31b39aaf283e591672d22caaf619de86d45b60"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_decider_20261015/labels/test/amazon_games": {
+      "COMPLETE": "4a28d93626802c6cc8ecd2ee9d0436b8953b7ede038f1d9512ad99172b3650ca",
+      "manifest.json": "54766a67c8823987bdd5cb366d674e59e5285a88e7997e46d70648c270046549"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_decider_20261015/labels/test/amazon_industrial": {
+      "COMPLETE": "c91dc35d02d60dac65644fa9aee46776269a4e7568da13e8aaf3dbe3a469e5e6",
+      "manifest.json": "04a0122b09a6ed67b532d3d6c6f3563445840be4db59835a2c0d67a801b8b2aa"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_decider_20261015/labels/test/amazon_office": {
+      "COMPLETE": "452e12430c7c4024b0f2d707f8b321a3c78a941ab3079bb0c58362b7160fa341",
+      "manifest.json": "efa3c7176bc58530e7f29166813a9a79c0b125ddbbc7ae64d3f59697757af878"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_games/sft/A/epoch0/test": {
+      "COMPLETE": "40a2df4290ebcdf627c9b2ba22862fc0cb059861a99fbe01c8851bfc2f152be9"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_games/sft/A/epoch0/validation": {
+      "COMPLETE": "f8c27f2eb1a8b5d1291407b724e90dc636776074601f3004b83ecaf1c620d2a6"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_games/sft/C/epoch0/test": {
+      "COMPLETE": "91a20e9224be4d3c22acadffcb2d153d046899b0f064755b6c4afc6f67208423"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_games/sft/C/epoch0/validation": {
+      "COMPLETE": "8aa39fff45a54902ef4a9a4802cc85c0f8ad34984a2d2e3037969d3579092c93"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_industrial/sft/A/epoch0/test": {
+      "COMPLETE": "f4095c4160811e649d816869dec253e4f4f8cbb50bc35b1319ff9fc79d78f317"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_industrial/sft/A/epoch0/validation": {
+      "COMPLETE": "114abc3155d64f780dbda76d4316eb92fd458b3cc2ef53db246c25a641c69c86"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_industrial/sft/C/epoch0/test": {
+      "COMPLETE": "ed66994b3425c17fe6d08afdef7881688d82a341d48eced7f9e6b23e1907a375"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_industrial/sft/C/epoch0/validation": {
+      "COMPLETE": "702c473ee1adfa9a2967ef9c3b0af3d65db22af381b540f634e99cc20826e020"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_office/sft/A/epoch0/test": {
+      "COMPLETE": "b4052310ace972adf5d92809395a682d036cbd38c1a861d4556a135a7bb73e1b"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_office/sft/A/epoch0/validation": {
+      "COMPLETE": "c0d93b8bc4be3463ce834c97cc7cf11e0f89794defafd1f7e70882cfa2a2b6c5"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_office/sft/C/epoch0/test": {
+      "COMPLETE": "12737c7a6cfe8467748c508c98e06c8af6c999bc7d787ddb399bc8770ee440ed"
+    },
+    "/data2/lyq/laya_usersim/laya_usersim/runs/sidreasoner_tiger_prior_soft_20261018/eval/amazon_office/sft/C/epoch0/validation": {
+      "COMPLETE": "4654d8f0f39226ec6c54b5ae8647bb3210f1c4fcb9b08813b81e2099fd9f3e8b"
+    },
+    "/data3/lyq/decider_component_ablations_20261201/project/data/processed/decider_rating_ood_hist50_capped10k_8k_v1": {
+      "COMPLETE": "304e26219c67a07d4e01c08635e3c1f699aea83932be914bdbe3625828ce327a",
+      "manifest.json": "80817a949031ed7c416e365190d8810fe5667fd6045fbd2b3a4a6e88ff0563e8"
+    },
+    "/data3/lyq/decider_component_ablations_20261201/project/data/processed/decider_usersim_ood4_20261009/native/combined": {
+      "COMPLETE": "3074434b161cee7bd7575d103e56529a08daff6c0d659eacec8ba7100c4e0b25",
+      "manifest.json": "1f92b3186a391e36edc56918a12a606e761136fb0140b0404037e9fe07e9a88a"
+    },
+    "/data3/lyq/decider_component_ablations_20261201/rhfc_prepare/data_no_rhfc": {
+      "COMPLETE": "b7d616be42f555616ba42efba8084aac72c6e62cf6dbbc26fdc76c4f222d00bf",
+      "manifest.json": "7fe55572cebf923e7151116dd6977e14516ce646242bae349c477b7af86d53f6"
+    }
+  },
+  "metric_cpu_workers": 2,
+  "model": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/data/models/decider_2b_v8",
+  "model_lock": "/data2/lyq/laya_usersim/laya_usersim/archives/l20_return_20261015/root/configs/decider_model_lock.json",
+  "n_inference_stages": 224,
+  "n_native_metric_stages": 192,
+  "no_periodic_GPU_scan": true,
+  "out": "/data3/lyq/decider_component_ablations_20261201",
+  "physical_gpus": {
+    "6": "GPU-35a013a8-1dbe-bb11-7666-4d2cf7a26344",
+    "7": "GPU-ca7cfc49-9441-fcbb-f8b8-538045062dfa"
+  },
+  "python": "/data2/lyq/laya_usersim/laya_usersim/.venv-decider/bin/python",
+  "round_robin": "epoch_then_declared_arm",
+  "rows_per_epoch": 124316,
+  "schema": "decider_component_ablation_campaign_v1",
+  "selection": "All four fixed epoch endpoints; no outcome-based arm/data/checkpoint selection",
+  "smoke": "On each arm first epoch1 visit:2 updates + exact resume to4, then production; never reuse smoke optimizer/weights",
+  "sources_sha256": {
+    "scripts/build_sidreasoner_joint_rl_cache.py": "b4735d4e3fc889fe4660eec035535e974025ea033e3538329b29a17a62630be5",
+    "scripts/build_sidreasoner_letter_collision_v2_native.py": "4f77013ab178415f56505d90fc1bde76c4b6145bf765f8be4362a7c6653f1a0d",
+    "scripts/build_sidreasoner_multi_retriever_native.py": "466794c3f997852bf97ad111478fbfc409bbe842d5ed8c7d6c1edd9cf763bf92",
+    "scripts/build_sidreasoner_sasrec_transfer_native.py": "11d5f62ab0688c855fcd886d38512d41208ed169d345a846397fe353599b93bd",
+    "scripts/evaluate_decider_amazon_natural_rerank.py": "41b7e6eb8fc4990cb3751f6269b277a3beaad741e851d6bf2a1a26a3291e147f",
+    "scripts/evaluate_decider_benchmarks.py": "8bdf8f1a465618755a1d541744b3d13ba587197ef9ea0886238217b6a3fb1615",
+    "scripts/evaluate_decider_component_ablation.py": "dfce72abeb927bb8a94b99e6487a83f00bfee73c0a5101a470cc186157353dae",
+    "scripts/evaluate_decider_rating_ood.py": "a91ee4d57246d52b51512f3fade951fc45e89958cdbd34075b27837e591c15c6",
+    "scripts/evaluate_sidreasoner_domain_rl_rank_curriculum.py": "c72be6f11fff1f726850f4a7b6bbc73e9ba378ab2c3200adea0e5960c2d4aaec",
+    "scripts/evaluate_sidreasoner_joint_rl.py": "1b2d43356400e7adb08c9c68103a704dc93896cd8d36365a6c901c5f2a39aa36",
+    "scripts/evaluate_sidreasoner_letter_collision_v2.py": "31e86fe5ac50553b02d6c17d662d59fdf0e3ed8e3b9efd36259b3fd9c68bbe74",
+    "scripts/evaluate_sidreasoner_multi_retriever.py": "38650c7b0bfde4cb02992eb8b9f79a90ab0a4735e8b3e32edf8501cf6e4529a9",
+    "scripts/evaluate_sidreasoner_sasrec_transfer.py": "c3c769f77f02eb8f7ac73a569dd619d41ce2566b5c9a557792b24d1cde122af9",
+    "scripts/evaluate_sidreasoner_tiger_prior.py": "ca0875ec844b5175327242b7fa8cc2ed3a8e4595f293b88550c1cfdd14340deb",
+    "scripts/evaluate_sidreasoner_tiger_prior_c_extension.py": "7f7688f3a7b8b92374199d8716e30ea8a0256811e4abc6ca17b8b3e3f9c3b69d",
+    "scripts/evaluate_sidreasoner_tiger_prior_c_extension_ood.py": "e888669a8bd72d920f3367305877816ddb666e4c72a06b0cf90585e634a449f7",
+    "scripts/evaluate_sidreasoner_tiger_prior_ood.py": "ade15267230401c4dac3338c7fea48bb76fd5eadf29d574e79c673378541a8a5",
+    "scripts/run_decider_component_ablations.py": "edc67031ad3674f814f0644cdf34af382fe39da5e33a728b1531b54d16a5087d",
+    "scripts/train_decider_component_ablation.py": "43e2d40b910ac763c7d0032b9c6a4b4102274318b684885c45a77a4803575cf3",
+    "scripts/train_sidreasoner_domain_rl_rank_curriculum.py": "f06db2aac0058499c2a74a2fd9d1bc2e20db509c4f1575c96ed8d08f4873098f",
+    "scripts/train_sidreasoner_joint_rl.py": "e7d8c334e28bf58f060a40f78fe630db64d9c402d422dd84f21539e743ceaa40",
+    "scripts/train_sidreasoner_sasrec_transfer.py": "34a3fbce45b7b40db763d212b85d8cb00324865e5aa19cec632aafec72854d03",
+    "scripts/train_sidreasoner_tiger_prior.py": "2b7c815b12b251d8e8fb8f58a9c5461105cc6820eb07b343b87ab41ffd91fb5d",
+    "scripts/train_sidreasoner_tiger_prior_c_extension.py": "607db0c94d138e7795e832c32f9820bdba30a3c4a713e707936337019232e4ea",
+    "scripts/usersim_ood4_common.py": "d7240ccaf9937c503201a66c247e34eda0330416650fbaa4722f8223f073a47b",
+    "src/decider_usersim/__init__.py": "eef8762279a11553f7ccceb50014457c6eab359039af46b9b7cde25bf8bb9f59",
+    "src/decider_usersim/amazon_candidate_data.py": "5e2867e6552e4d7b849fe79e9735fadcb61bc4ac3ee6a70617320979773eb47d",
+    "src/decider_usersim/amazon_natural_rerank.py": "4a8a56469f302d114c3e5e767845f0ba10a01b795b1da0e2498da9bb1b730eee",
+    "src/decider_usersim/amazon_sasrec.py": "dd045f24d9b35d37437034e26a44d3cb9870403b3e2549a617e81bb6cea279f3",
+    "src/decider_usersim/amazon_sasrec_v2.py": "ff45dcbcc602f05c880d4195fc884faf709cd16ed2a00df1d009ae8e8272e6fd",
+    "src/decider_usersim/amazon_tiger.py": "f10076d4a26fe336c6879fe66f16b218dea7390e5ee96a75fa69b93417045c8c",
+    "src/decider_usersim/amazon_tiger_semantics.py": "f84d1418cfb229e46e46f0cb0c010afd0e41cb477d6fb5b4ba4ac55ab836b8c7",
+    "src/decider_usersim/data.py": "3c738164c6e78b3c70e7942db528a04fe6a2cfc7d920d11657c5a1d2d506eb93",
+    "src/decider_usersim/joint_rl_objective.py": "95f4cbbbb3157f3a928e8fe5cf2705e65a6a8ac2423f729942c3a0d9554cc940",
+    "src/decider_usersim/joint_sft_data.py": "1712e797f1c19da7b172443ef19eee705577f9e0acd63f931c1b3b1ccb52ea85",
+    "src/decider_usersim/mixed_distill.py": "3778688ef591ced093d0d82964651a2f4c316b7eb93757032bbfd14d92e40187",
+    "src/decider_usersim/movielens_stage2.py": "7d03d218d253a2b2c99255fe2e5a4d36be09fb41f05839c19384caed103ed232",
+    "src/decider_usersim/no_rhfc_data.py": "2e475addee21cfed0470bcd04e6b0e4792669b8bef2f20998c464956d08d5c89",
+    "src/decider_usersim/response_baselines.py": "410193720ed86d6805f515cdd15bfcbd26ce55f5977bedb94fd70bbe3b0553a7",
+    "src/decider_usersim/response_mtl_baselines.py": "14495dbbf7af247e06591ab769c835b5c3c166b2e0f7359f8713555fd5da3519",
+    "src/decider_usersim/runtime.py": "5b5b5fa7569e6234401e2d0f653911336353c40e7ada3e10291c23c64a6b9b19",
+    "src/decider_usersim/sidreasoner_classic_models.py": "9bd7c906b0f452c48a1119df9b416a0a52682c39bec01958d5d4d99f16923e40",
+    "src/decider_usersim/sidreasoner_domain_rl.py": "005e57ef78065d78256a5b33ef35727070806d9fe0a8f6d52a115ceeb0afbdb1",
+    "src/decider_usersim/sidreasoner_domain_rl_data.py": "4e60de4ba0f4bf8d791d39b7a59b220d31457aa36f15a9602f3eaf92edf210bb",
+    "src/decider_usersim/sidreasoner_domain_rl_kl.py": "8ca598f6a3996ced10254259a15fce1b667fd306459d1457e33abdca569969f5",
+    "src/decider_usersim/sidreasoner_domain_rl_rank.py": "04adf7708267dec9ab925bff919c59453779fbc5d65186781e1f3378cd259e95",
+    "src/decider_usersim/sidreasoner_domain_rl_rank_curriculum.py": "8a8b6831e7482fd501e892660197e502273a2119a2b960432a6b891aa859c12f",
+    "src/decider_usersim/sidreasoner_domain_rl_rank_data.py": "3e1e79b5349bff7b4405af3e89efe22d6bdf9076c18e59d26f14c1845ba86b6b",
+    "src/decider_usersim/sidreasoner_domain_rl_var_k.py": "a19521c1e15455974b7dcb364ccf8ba546f8a7cbb2a2d209a31fe73f960f2a10",
+    "src/decider_usersim/sidreasoner_domain_rl_var_k_data.py": "5ab825c0022a24dfdbda46140f7453c5d4e164428eac7ba0a5fc2730e06f887a",
+    "src/decider_usersim/sidreasoner_hstu_model.py": "3c285ea35d8d8f44b4250377eb350ad3390bb04c2bd76264d35f25a53e08e4cd",
+    "src/decider_usersim/sidreasoner_joint_ce_control_objective.py": "0428f286fca6fb2f9c557eee9630a7c9b10470d2a4170112617ddb7359cc700b",
+    "src/decider_usersim/sidreasoner_joint_rl_data.py": "50b2fdba7ed90b1673cdb6ab265b83e1a344bad258b1fe02f797f600446c6c9c",
+    "src/decider_usersim/sidreasoner_letter.py": "f098e53a749b56223c3287b972468023a56f4f098b93413aa6e7688e2650752d",
+    "src/decider_usersim/sidreasoner_letter_collision_v2.py": "4b3b2d98888623f5c9537495c8ce20c74b4e5a33375b11a84154b6119181d74a",
+    "src/decider_usersim/sidreasoner_multi_retriever.py": "7569a550c40b6027cfc81178142e35d01a4ff575a91bfd2366ca6ae59dafdd42",
+    "src/decider_usersim/sidreasoner_multi_retriever_rerank.py": "a5d172b20921075c2ed3cca012fa39c7e5e411d333f9e4065503ee1cb26fc1d2",
+    "src/decider_usersim/sidreasoner_rank_curriculum_data.py": "efe8c64b9bb6291b9800212269abd25df7a0e4f23772200c687c1dae65e76d4d",
+    "src/decider_usersim/sidreasoner_rank_hint.py": "3f2538fa9427922257b06051ba8d8183eb67cfc22097f4566a4f261bba15f1ae",
+    "src/decider_usersim/sidreasoner_rank_training_rerank.py": "22e458fec4783d4df4ff53862c12b40cc91ddf60bf668db65b497fe3462a80a6",
+    "src/decider_usersim/sidreasoner_rerank.py": "c52a73a1f17c17087415c59d4f8336d1da85730047a3d09f75084bf94a212571",
+    "src/decider_usersim/sidreasoner_rl.py": "05ff985931e05f31108febb4741087ac8eab8f5b70fa18bf5da6c2fe823802f0",
+    "src/decider_usersim/sidreasoner_sasrec.py": "fa5c41c30e94bd664c7545bfbfdc01744323b1c564aa3cafdf52448bfe91a7a3",
+    "src/decider_usersim/sidreasoner_sasrec_transfer_rerank.py": "97266e341c2fcab93fa3722acc4456610bdbaa06d532a1c66248df8e220178ee",
+    "src/decider_usersim/sidreasoner_tiger.py": "21fffe58b3ef7b929c7855755ab8646cc856a1df050c40be74389346eb7e522c",
+    "src/decider_usersim/sidreasoner_tiger_candidate_score.py": "23153955bda8035ac851e70ca58f81c1fac54b495d654cf0262b952a1a34b05c",
+    "src/decider_usersim/sidreasoner_tiger_prior_c_extension_data.py": "8722540d1e1bbebb9e75869b8eb4918fb3830c7c0e83521240fdb4f1f4c522d6",
+    "src/decider_usersim/sidreasoner_tiger_prior_objective.py": "a7a4779e0bd53d5158032eb186d15cd0b7a7200065b1269ea8bcd4a18bdb5791",
+    "src/decider_usersim/sidreasoner_var_k_rerank.py": "7326f11297d41bb1b5fda9cad0a3989037c34294894c6cd3fe1691b5d1b0583d",
+    "src/decider_usersim/stage3_data.py": "d8c77ee7209bb3aa190a45bb01221ba190a8316fb2e0de59e903fbcd856cb0c1",
+    "src/decider_usersim/stage3_new50k_data.py": "5f991cc9caf1b6d3ffeb9c2665a253e25358f7aca45320601deb0be49f12d890",
+    "src/decider_usersim/stage3_objective.py": "9b0e6fd79bd23accc35200b52f186a78b285a0e2e29fecde61e7697347eec0d7",
+    "vendor/decider/decider/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/decider/decider/batching.py": "c0c6f001850c3bc73d0707bf9309790cc00860a56dd22811be9bcae946861a99",
+    "vendor/decider/decider/bench/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/decider/decider/bench/eager_reference.py": "d263321827f607d7b87eda80abee4be4532d962f4798441027c1821673d5d635",
+    "vendor/decider/decider/bench/engine.py": "a4bcb0de57c0f6321bb49e7272dc3cb1f354c45a4e3907b11a747f5abcc798d7",
+    "vendor/decider/decider/bench/latency.py": "55cb7c2070ff0a6d3ad94fecf0c554431207788cbdc1781c9f6674f723a07517",
+    "vendor/decider/decider/bench/loadtest.py": "d71570967bd1716a6471e219d85707ae6401d9aee68c303dba6cae7082ed957d",
+    "vendor/decider/decider/bench/mps.py": "36922ae705abe2d7c3bee6b64d1a98c7934d6edfb5d4050bc689886bed069408",
+    "vendor/decider/decider/bench/probe_cache_split.py": "ef77bdddfce15b788d8ee2c3dc1d5f04d157b9ba51fffdc63a309afe2c30a0ff",
+    "vendor/decider/decider/bench/public_suite.py": "c427ea278cc6b812e605e54b58f6ab7bc114314def811c74ca524973e6672406",
+    "vendor/decider/decider/bench/replay_systemone.py": "85d5d22bf6bcb433e7a621d472c35f0396da427eecc8102179e0267626d3f2b8",
+    "vendor/decider/decider/bench/run_serving_matrix.py": "e100d3b99d2ee9a1a1931b981b11ce651cadac1e420e7b425a751643cf5c23a7",
+    "vendor/decider/decider/bench/schema.py": "1db1e96c4f16a1de0aad0dc38a8e9a5c29193e8de111ca2d30d0f8a51ca9d37a",
+    "vendor/decider/decider/bench/verify_engine_v2.py": "ab58dc59da02a4411f897913adb53a173e486a4fa09dde0e3ede93078d714dc4",
+    "vendor/decider/decider/card_table.py": "7511b06bf08e8b27e81acdf976b51f76fceb687f8753f21d11de5d0ebc91b71a",
+    "vendor/decider/decider/data/__init__.py": "7c0f257b92d1f24998351ec073b0d05a57f8b709a5ad51e86879c06546368289",
+    "vendor/decider/decider/data/augment.py": "29c2b05e22b18521626111b3ba470b08eba449decc0419bc87e8a651b2a04624",
+    "vendor/decider/decider/data/core.py": "62e3079027d74f0414959c0064e787912679c856d1874a899cc9c80ea760d567",
+    "vendor/decider/decider/data/mixture.py": "2025ae9c7a8b75efe0b3e2183dec51ce938cdacf83fa516c7bce12d848e0711a",
+    "vendor/decider/decider/data/rules.py": "45e2f00298d175391962b77b8b2d373fa3b301791ac457798c744fbd68d4aaf8",
+    "vendor/decider/decider/data/tasks_agents.py": "37e94a9d888040e3ae94c3fa97c3f136d865850eb9ad5ffac4e1e5fb7b6bb0b5",
+    "vendor/decider/decider/data/tasks_extended.py": "d9c83e7778f87935efb759be348d7194d85af9f004390ec32692ec488ceec990",
+    "vendor/decider/decider/data/tasks_heldout.py": "0e59f675420066d40bf263e46c0fdf8a0b93ad89915c12f2c6c7ee3b5a3a398a",
+    "vendor/decider/decider/data/teacher_contrastive.py": "7c2a3fe9d8280003679ae848f1c97935cb2fb5650bae29baa1cfb854ae20fd74",
+    "vendor/decider/decider/data/teacher_labels.py": "bf1cf619268d09c911d891de819f534eb77f03e84b560ca7dd180dbc32832084",
+    "vendor/decider/decider/data/teacher_questions.py": "7f4e90c5b959eec13ba7a79379c98d472eeb61049d4dc2b93decaecc05e5e2a3",
+    "vendor/decider/decider/data/teacher_situations.py": "a8b9065aec05d7b2ea02d7cefe2d78810be478042acba629e7cf6feaf3b3d22c",
+    "vendor/decider/decider/engine.py": "cd03685fdc524096de2820374d10db6d68384b3d4a7a17fc59520f8248e1ca66",
+    "vendor/decider/decider/engine_v2.py": "ca6b457cb30ac2eecca1f78a50db8e4a6978c8fc800102ce60e431e9895ae35f",
+    "vendor/decider/decider/evaluate.py": "f9649dd1d7843dec7005d20db27b7aeac1a7f587cb00a7f48abb02591041440f",
+    "vendor/decider/decider/fp8.py": "b0450e71249a85cf3a2c758214074a2deebd53e2b66e32589a1aece056311b4c",
+    "vendor/decider/decider/games/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/decider/decider/games/envs.py": "c0f1deeede1fe115b0676ff59428a9eb3b602916f22e8f9ac53767a02c69f787",
+    "vendor/decider/decider/games/frames_dagger.py": "a63515b0f599d0edd786b0f30e7a136c37c2cde2eefcd011f308c46307516e59",
+    "vendor/decider/decider/games/frames_data.py": "3e2a56e15c125db33233b29972ad6558b1b868724a7961e72395bfd0eceafb10",
+    "vendor/decider/decider/games/mario.py": "dd42b84ad617c4bc1b7f00161c65a62293f4028c196ff340a1403cf5c76229b7",
+    "vendor/decider/decider/games/mario_data.py": "1dd01cdf3c96cc7c3bd5adc9d2c55a3fcc0096eb8552ea0e253cdf6ad298a021",
+    "vendor/decider/decider/games/mario_rl.py": "5a8f848319c9957d73fd63728d205f40dfd072e1567f08a70ae3fabbfca18e8d",
+    "vendor/decider/decider/games/montage.py": "73711498280752745c435102eff9165affc11a43409c2eba2249a994dc692aa9",
+    "vendor/decider/decider/games/pixels.py": "35b4e0aa246a6ff39f58c0871d19744ebc6072aaed9664f9f827e72ea73fdc42",
+    "vendor/decider/decider/games/play.py": "442534af9e43fe14406bb63740e9a42bb1e2ca3b7c3940a4f3b423cbecb5a518",
+    "vendor/decider/decider/games/rl.py": "1dd0906bdea15ac9cace9d928872767aaae98f2b3d706920fd3760bdb8628880",
+    "vendor/decider/decider/games/table.py": "eb1df1f9d7e74cfae4dfa6cdb1ef10ab875aaea8554924eb0ab603a64cf181bf",
+    "vendor/decider/decider/infer.py": "72c465659054988357cc01b5206f780e37051d0961bb3401c8b935d8bd3a9adf",
+    "vendor/decider/decider/metrics.py": "da9fc1758e74f348145dbdd72509a8b644b238e728e7a9ea9342c78269eee0ed",
+    "vendor/decider/decider/model.py": "2feae466895e84b7637ee3504522d809d88dded0b290f6c87b071e4b7f43e027",
+    "vendor/decider/decider/mps_moe.py": "9bbc924787c23e2ca848c4671d9fce3937ae909dd17a7ee3eb9e86b17553f93e",
+    "vendor/decider/decider/mps_ops.py": "58a2fc17e692e8402568ac53a63d96632524abef79280dd6e0b53e1fec54f66f",
+    "vendor/decider/decider/probes/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/decider/decider/probes/applications.py": "75a0ddcf21f90f4ed25571108664cf90e3d020c5f530db564ab640ef6b020f87",
+    "vendor/decider/decider/probes/batteries.py": "cc61e055fdbd85ea07383faaa10f30e092821f663fee6a9a24969c9edbc47b65",
+    "vendor/decider/decider/probes/cua_s1_forms.py": "d7f2a464c00976ddcf2bbd9ff9900b9a53f063131106b262397cea3e23906b8e",
+    "vendor/decider/decider/probes/independence.py": "40c2db80548b12318cb2cdc436c3018f623ca3a05c23bdc9672cc57a64523400",
+    "vendor/decider/decider/probes/isolated.py": "cdaa8de13983472339ab3c040cc9cef624a260bbc6654285d3921ca00728580b",
+    "vendor/decider/decider/prompt.py": "46f8158cd00c708408f6340340517c5a0c50fb0a339d0e46cd0a30f8801624cd",
+    "vendor/decider/decider/prompt_fast.py": "fbfcc3a381a89785174cb9d29083ed14d404c7273d123ba8fe2b69584649ef25",
+    "vendor/decider/decider/report.py": "35881e2a734996b3c6fdb4dc035a1e75f60a60941f34c7f9a58e3874fc6050b7",
+    "vendor/decider/decider/schema_engine.py": "355d29edd66a9794118e07b192ec16fb3526336ae8596e030a743c2b91ee2bf5",
+    "vendor/decider/decider/serve.py": "3b4259851ab6f47412650de5a260f47005ddf7cf9e21207e279f8140ff5e9c2f",
+    "vendor/decider/decider/serve_v1.py": "1f281bd8e8e034b8162cf0b4ec2686a671dfaac79aab0e4b1ab7ace4c91103a5",
+    "vendor/decider/decider/shared_prefix.py": "5b0bb9433fdf6144c77b789f52ace565bebd478db609dce4971b27d8482a552b",
+    "vendor/decider/decider/systemone.py": "627fc365583c92328b7b21d481b307eb4d2bfd27411d38cd6710ab3adf629a9a",
+    "vendor/decider/decider/train.py": "8989d6b47e8169d7838979fb76b6b3ad34da377df62c8ac212719bb476a13e1a",
+    "vendor/decider/decider/vision/__init__.py": "31509dabc9a438a0947decc79d70b7c12cc559b1a16788495a34e219a454a077",
+    "vendor/decider/decider/vision/data.py": "aff883e2b9d51275e38cb86f320bad6f81842ac65de35b2a3a7301ace16e0a2c",
+    "vendor/decider/decider/vision/mixture.py": "f0dbc586704969b0f7f65c1f159e9315f1b097b0de631a890964d6bc3f757692",
+    "vendor/decider/decider/vision/model.py": "56fc0629c110a0e61f3d44f2913b404383038249b1287f1ea70af54e9b0196ba",
+    "vendor/decider/decider/vision/train.py": "2084de67b5c758ceec092c3a170bd41d78beb891578b2528249fb34079099585",
+    "vendor/decider/decider/vision/transplant.py": "f0fd899c8a93224e6d7df0f39ca27541f566f271e53afed00e90c6dd2b81087c"
+  },
+  "updates_per_epoch": 2590,
+  "world_size": 2
+}

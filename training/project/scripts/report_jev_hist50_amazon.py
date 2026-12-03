@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Offline audit and same-cohort comparison of Jev API rating probabilities.
+
+Never reads credentials, calls a provider, loads weights, or modifies prior runs.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from datetime import datetime
+import hashlib
+import io
+import itertools
+import json
+import math
+from pathlib import Path
+
+from report_decider_hist50_ood import (
+    ROOT, NAMES, METRICS, require, read, rows, canonical, digest, atomic,
+    close, pearson, spearman, table, verify_cache, audit_saved_model,
+)
+from export_hist50_amazon_api_inputs import inspect_context, native_question_suffix
+
+DOMAINS = ('amazon_movies', 'amazon_books')
+COUNTS = {'amazon_movies': 3510, 'amazon_books': 2985}
+RATINGS = [1, 2, 3, 4, 5]
+REFERENCES = ('base_zero_shot', 'step2000', 'step3000')
+MODELS = (*REFERENCES, 'jev')
+LABELS = {'base_zero_shot': 'Decider v8 zero-shot', 'step2000': 'Decider stage2 step 2000',
+          'step3000': 'Decider stage2 step 3000', 'jev': 'Jev API'}
+NLL_EPSILON = 1e-15
+IDENTITY = ('index', 'id', 'domain', 'user_id')
+
+
+def hash_json(value):
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def validate_api_response(value):
+    """Independent validation; confidence is NOT assumed to equal p(choice)."""
+    require(isinstance(value, dict) and isinstance(value.get('model'), str) and value['model'], 'Missing returned model')
+    require(isinstance(value.get('answers'), dict) and set(value['answers']) == {'rating'}, 'Unexpected answer names')
+    answer = value['answers']['rating']
+    require(isinstance(answer, dict) and answer.get('type') == 'choice', 'Not a choice answer')
+    probabilities = answer.get('probabilities')
+    require(isinstance(probabilities, dict) and set(probabilities) == set(map(str, RATINGS)), 'Expected five probability keys')
+    probs = [probabilities[str(r)] for r in RATINGS]
+    require(all(type(p) in (int, float) and math.isfinite(p) and 0 <= p <= 1 for p in probs), 'Invalid probability')
+    require(abs(math.fsum(probs) - 1) <= 1e-5, 'Probability sum is outside tolerance')
+    choice = answer.get('choice')
+    require(isinstance(choice, str) and choice in probabilities
+            and abs(probabilities[choice] - max(probs)) <= 1e-12, 'API choice is not a probability maximum')
+    confidence = answer.get('confidence')
+    require(type(confidence) in (int, float) and math.isfinite(confidence) and 0 <= confidence <= 1, 'Invalid API confidence')
+    usage = value.get('usage')
+    require(isinstance(usage, dict) and all(type(usage.get(k)) is int and usage[k] >= 0
+                                         for k in ('input_tokens', 'output_tokens')), 'Invalid token usage')
+    guess = max(range(5), key=probs.__getitem__)
+    return {'probabilities': probs, 'predicted_rating': RATINGS[guess],
+            'expected_rating': math.fsum(r * p for r, p in zip(RATINGS, probs)),
+            'api_choice': int(choice), 'api_confidence': confidence, 'returned_model': value['model'],
+            'usage': {k: usage[k] for k in ('input_tokens', 'output_tokens')}}
+
+
+def compute_api_metrics(records):
+    """records: (gold index, validated response); no fabricated logits."""
+    require(records, 'Empty domain')
+    matrix = [[0] * 5 for _ in RATINGS]
+    golds, hard, expected, losses, raw_losses = [], [], [], [], []
+    clipped = zero = api_choice_differences = 0
+    for gold, response in records:
+        require(type(gold) is int and 0 <= gold < 5, 'Invalid gold option')
+        guess = response['predicted_rating'] - 1
+        matrix[gold][guess] += 1
+        probability = response['probabilities'][gold]
+        losses.append(-math.log(max(probability, NLL_EPSILON)))
+        if probability > 0:
+            raw_losses.append(-math.log(probability))
+        clipped += probability < NLL_EPSILON
+        zero += probability == 0
+        api_choice_differences += response['api_choice'] != response['predicted_rating']
+        golds.append(RATINGS[gold]); hard.append(RATINGS[guess]); expected.append(response['expected_rating'])
+    classes = []
+    for c, rating in enumerate(RATINGS):
+        tp = matrix[c][c]; support = sum(matrix[c]); predicted = sum(row[c] for row in matrix)
+        classes.append({'rating': rating, 'support': support, 'predicted_count': predicted, 'tp': tp,
+                        'precision': tp / predicted if predicted else 0,
+                        'recall': tp / support if support else 0,
+                        'f1': 2 * tp / (support + predicted) if support + predicted else 0})
+    n = len(records)
+    return {'n_questions': n, 'rating_values': RATINGS, 'confusion_matrix': matrix, 'per_class': classes,
+            'accuracy': sum(matrix[c][c] for c in range(5)) / n,
+            'macro_f1': math.fsum(c['f1'] for c in classes) / 5,
+            'mae': math.fsum(abs(g - h) for g, h in zip(golds, hard)) / n,
+            'nll': math.fsum(losses) / n, 'nll_epsilon': NLL_EPSILON, 'nll_clipped_count': clipped,
+            'zero_gold_probability_count': zero,
+            'raw_probability_nll': math.fsum(raw_losses) / n if not zero else None,
+            'api_choice_differs_from_metric_argmax_count': api_choice_differences,
+            'hard_pearson': pearson(golds, hard), 'expected_pearson': pearson(golds, expected),
+            'hard_spearman': spearman(golds, hard), 'expected_spearman': spearman(golds, expected)}
+
+
+def verify_inputs(config):
+    directory = Path(config['inputs']).resolve()
+    manifest, marker = read(directory / 'manifest.json'), read(directory / 'COMPLETE')
+    require(manifest['status'] == marker['status'] == 'PASS', 'Input export is not PASS')
+    require(digest(directory / 'manifest.json') == marker['manifest_sha256'] == config['input_manifest_sha256'], 'Changed export manifest')
+    total = sum(COUNTS.values())
+    require(config['n_questions'] == marker['n_questions'] == manifest['n_questions'] == total, 'Expected complete 6495-example cohort')
+    require(set(manifest['files']) == {'requests.jsonl', 'labels.jsonl'}
+            and set(config['input_files_sha256']) == {'requests.jsonl', 'labels.jsonl', 'COMPLETE'}, 'Incomplete input seals')
+    for name, sha in config['input_files_sha256'].items():
+        require(digest(directory / name) == sha, 'Changed input export: ' + name)
+    for name, spec in manifest['files'].items():
+        require(spec['sha256'] == config['input_files_sha256'][name] and spec['n_rows'] == total
+                and (directory / name).stat().st_size == spec['bytes'], 'Input bytes/rows/SHA mismatch')
+    for path, sha in manifest['source_files_sha256'].items():
+        require(digest(path) == sha, 'Changed frozen export implementation: ' + path)
+    require(manifest['audit']['rows_token_identity_checked'] == total
+            and manifest['audit']['rows_context_roundtrip_checked'] == total, 'Missing source token/text parity proof')
+    cache_dir = Path(manifest['source_cache']).resolve()
+    cache, cache_audit = verify_cache(cache_dir, config['source_cache_manifest_sha256'])
+    require(manifest['cache_manifest_sha256'] == cache_audit['manifest_sha256']
+            and manifest['cache_complete_sha256'] == cache_audit['complete_sha256'], 'Export source cache differs')
+    requests, labels, identities, users, ids = {}, {}, [], set(), set()
+    counts = {d: Counter() for d in DOMAINS}
+    source = iter(rows(cache_dir / 'records.jsonl'))
+    for index, (request, label) in enumerate(itertools.zip_longest(rows(directory / 'requests.jsonl'), rows(directory / 'labels.jsonl'))):
+        require(request is not None and label is not None and index < total, 'Input/label coverage differs')
+        original = next(source)
+        require(request['index'] == index and all(request[k] == label[k] == original[k] for k in IDENTITY), 'Input/label/source identity differs')
+        domain = request['domain']; require(domain in COUNTS, 'Unexpected API domain')
+        require(not ({'gold_rating', 'answer_index', 'label', 'labels'} & set(request)), 'Gold leaked into request object')
+        require(request['rating_values'] == label['rating_values'] == RATINGS
+                and list(request['criteria'].items()) == [(str(r), str(r)) for r in RATINGS], 'Rating choices/order changed')
+        require(type(label['answer_index']) is int and 0 <= label['answer_index'] < 5
+                and label['gold_rating'] == RATINGS[label['answer_index']]
+                and label['answer_index'] == original['answer_index']
+                and label['gold_rating'] == original['gold_rating'], 'Gold mapping differs')
+        require((domain, request['user_id']) not in users and request['id'] not in ids, 'Duplicate API user/question')
+        users.add((domain, request['user_id'])); ids.add(request['id'])
+        require(request['source_input_ids_sha256'] == original['metadata']['input_ids_sha256']
+                and request['native_n_tokens'] == original['metadata']['n_tokens'], 'Different native source input')
+        require(type(request['context_n_tokens']) is int and 0 < request['context_n_tokens'] < request['native_n_tokens'],
+                'Invalid source context token count')
+        require(hashlib.sha256(request['state'].encode()).hexdigest() == request['state_sha256']
+                and hash_json({k: request[k] for k in ('state', 'instructions', 'criteria')}) == request['input_sha256'], 'State/input hash mismatch')
+        require(inspect_context(request['state'], original['metadata']) == request['history_evidence']
+                and request['history_kept_count'] == original['metadata']['history_kept_count'] >= 50, 'History/target audit differs')
+        require(request['native_question_options_text'] == native_question_suffix(request['instructions']).removesuffix('\nAnswer: ('), 'Question/options text differs')
+        counts[domain][str(label['gold_rating'])] += 1
+        identities.append([request[k] for k in IDENTITY]); requests[index], labels[index] = request, label
+    require(len(requests) == total and hash_json(identities) == manifest['ordered_identity_sha256'], 'Export coverage/identity hash differs')
+    for domain, n in COUNTS.items():
+        require(counts[domain] == {str(r): n // 5 for r in RATINGS}
+                and dict(counts[domain]) == manifest['domains'][domain]['class_counts']
+                and manifest['domains'][domain]['n_questions'] == n, 'Domain balance/count changed')
+    return requests, labels, cache, cache_audit, {'status': 'PASS', 'directory': str(directory),
+        'n_questions': total, 'manifest_sha256': digest(directory / 'manifest.json'),
+        'files_sha256': config['input_files_sha256'], 'independently_checked_state_hashes': total,
+        'independently_checked_visible_history_and_target_structure': total,
+        'sealed_export_token_text_parity_rows': total, 'actual_API_token_ids_available': False}
+
+
+def audit_api(campaign, config, requests, labels):
+    require((campaign / 'COMPLETE').is_file(), 'Full API COMPLETE required; pilot/partial results cannot be reported as final')
+    marker = read(campaign / 'COMPLETE'); total = len(requests)
+    require(marker['n_questions'] == marker['selected_count'] == config['n_questions'] == total, 'Incomplete API coverage')
+    require(marker['config_sha256'] == digest(campaign / 'run_config.json')
+            and marker['predictions_sha256'] == digest(campaign / 'predictions.jsonl'), 'API completion seal differs')
+    seen, returned = set(), Counter()
+    accum = {d: [] for d in DOMAINS}; decisions = {}
+    usage = {k: 0 for k in ('input_tokens', 'output_tokens')}
+    domain_usage = {d: dict(usage) for d in DOMAINS}
+    attempts, extra_attempts, latencies, sums = Counter(), 0, [], []
+    for pred in rows(campaign / 'predictions.jsonl'):
+        index = pred['index']
+        require(type(index) is int and index in requests and index not in seen, 'Duplicate/out-of-range API prediction')
+        seen.add(index); request = requests[index]; label = labels[index]
+        require(all(pred[k] == request[k] for k in IDENTITY) and pred['requested_model'] == config['requested_model'], 'API prediction identity/model differs')
+        payload = {'model': config['requested_model'], 'state': request['state'], 'questions': {'rating': {
+            'type': 'choice', 'instructions': request['instructions'], 'criteria': request['criteria']}}}
+        require(pred['api_payload_sha256'] == hash_json(payload) and pred['api_input_sha256'] == request['input_sha256']
+                and pred['source_input_ids_sha256'] == request['source_input_ids_sha256'], 'API payload/source hashes differ')
+        response = validate_api_response(pred['response'])
+        require(all(pred[k] == value for k, value in response.items()), 'Saved API fields differ from original response')
+        require(type(pred['attempts']) is int and pred['attempts'] >= 1
+                and type(pred['latency_s']) in (int, float) and math.isfinite(pred['latency_s']) and pred['latency_s'] >= 0, 'Invalid attempt/latency metadata')
+        domain = request['domain']; accum[domain].append((label['answer_index'], response))
+        decisions[index] = (label['answer_index'], response['predicted_rating'] - 1)
+        returned[response['returned_model']] += 1; attempts[pred['attempts']] += 1
+        extra_attempts += pred['attempts'] - 1; latencies.append(pred['latency_s'])
+        sums.append(abs(math.fsum(response['probabilities']) - 1))
+        for key, value in response['usage'].items():
+            usage[key] += value; domain_usage[domain][key] += value
+    require(seen == set(requests) and len(returned) == 1, 'Missing predictions or mixed provider versions')
+    require(marker['returned_models'] == sorted(returned) and marker['usage'] == usage, 'API completion model/usage differs')
+    metrics = {domain: compute_api_metrics(accum[domain]) for domain in DOMAINS}
+    for domain, n in COUNTS.items():
+        require(metrics[domain]['n_questions'] == n and [e['support'] for e in metrics[domain]['per_class']] == [n // 5] * 5, 'API cohort imbalance')
+    audit = {'status': 'PASS', 'n_questions': total, 'run_config_sha256': digest(campaign / 'run_config.json'),
+             'complete_sha256': digest(campaign / 'COMPLETE'), 'predictions_sha256': digest(campaign / 'predictions.jsonl'),
+             'response_probability_checks': total, 'confidence_compared_to_max_probability': False,
+             'probabilities_renormalized': False, 'maximum_probability_sum_error': max(sums),
+             'logits_available': False, 'nll_epsilon': NLL_EPSILON}
+    usage_info = {'tokens': usage, 'by_domain': domain_usage, 'returned_models': dict(returned),
+                  'successful_prediction_attempts_distribution': dict(sorted(attempts.items())),
+                  'extra_attempts_before_saved_success': extra_attempts,
+                  'mean_request_latency_s': math.fsum(latencies) / total,
+                  'usage_scope': marker['usage_scope'], 'money_cost_computed': False,
+                  'note': 'Saved successful-response token usage; failed/timeout requests may incur extra billing. Latencies include retries and concurrency means their sum is not wall time.'}
+    return {'domains': metrics, 'requested_model': config['requested_model'], 'returned_models': dict(returned),
+            'nll_method': 'negative log returned gold probability, floor 1e-15; no invented logits'}, audit, decisions, usage_info
+
+
+def audit_references(config, cache, cache_audit):
+    directory = Path(config['reference_campaign']).resolve()
+    for name, key in [('comparison.json', 'reference_comparison_sha256'), ('paired_audit.json', 'reference_audit_sha256'),
+                      ('COMPLETE', 'reference_complete_sha256')]:
+        require(digest(directory / name) == config[key], 'Changed frozen Decider reference: ' + name)
+    report, old_audit, complete = (read(directory / name) for name in ('comparison.json', 'paired_audit.json', 'COMPLETE'))
+    require(report['audit'] == old_audit and old_audit['status'] == 'PASS' and complete['evaluation_complete']
+            and old_audit['all_available_models_complete'] and old_audit['all_paired_identities_equal']
+            and old_audit['stage2_evaluation_complete'] and report['candidate_step'] == 3000
+            and not report.get('self_check_only', False) and old_audit['cache'] == cache_audit, 'Reference audit is not the same complete cache')
+    require(digest(directory / 'campaign.json') == old_audit['campaign_sha256'], 'Changed Decider campaign')
+    source_config, evaluation = read(directory / 'campaign.json'), read(directory / 'EVALUATION_COMPLETE')
+    require(evaluation['paired_audit_sha256'] == config['reference_audit_sha256']
+            and evaluation['n_questions_per_model'] == cache['n_questions']
+            and evaluation['models'] == source_config['queue']
+            and evaluation['reference_models'] == source_config['reference_models'], 'Decider final evaluation chain differs')
+    specs = {s['role']: s for s in source_config['reference_models']}
+    require(set(specs) == {'base_zero_shot', 'step2000'} and len(source_config['queue']) == 1, 'Unexpected reference model queue')
+    candidate = source_config['queue'][0]
+    require(candidate['role'] == 'candidate' and candidate['step'] == 3000, 'Wrong stage2 checkpoint')
+    directories = {role: Path(spec['directory']).resolve() for role, spec in specs.items()}
+    directories['step3000'] = directory / candidate['label']
+    models, audits, decisions = {}, {}, {}
+    for role in REFERENCES:
+        old_role = 'candidate' if role == 'step3000' else role
+        proof = old_audit['models'][old_role]; path = directories[role]
+        require(path.resolve() == Path(proof['directory']).resolve()
+                and digest(path / 'run_config.json') == proof['run_config_sha256']
+                and digest(path / 'COMPLETE') == proof['complete_sha256'], 'Reference config/complete provenance differs')
+        for name, sha in proof['result_files_sha256'].items():
+            require(digest(path / name) == sha, 'Changed reference prediction/metrics')
+        model, audit, decision = audit_saved_model(path, Path(cache_audit['path']), cache, cache_audit['manifest_sha256'])
+        require(model == report['models'][old_role] and audit == proof, 'Recomputed reference differs from sealed report')
+        if role == 'base_zero_shot':
+            require(model['adapter'] is None, 'Zero-shot reference has an adapter')
+        else:
+            require(model['adapter']['progress']['update'] == {'step2000': 2000, 'step3000': 3000}[role], 'Wrong reference checkpoint step')
+        models[role] = {**model, 'domains': {d: model['domains'][d] for d in DOMAINS}}
+        audits[role] = {**audit, 'n_questions_in_API_comparison': sum(COUNTS.values()), 'historical_inference_reused': True}
+        decisions[role] = decision
+    require(all(models[role]['base'] == models['base_zero_shot']['base'] for role in REFERENCES), 'Decider base provenance differs')
+    return models, audits, decisions, {'directory': str(directory),
+        'comparison_sha256': config['reference_comparison_sha256'], 'paired_audit_sha256': config['reference_audit_sha256'],
+        'complete_sha256': config['reference_complete_sha256'], 'old_weights_read_or_loaded': False,
+        'all_old_predictions_independently_recomputed': True}
+
+
+def audit_campaign(campaign):
+    require((campaign / 'COMPLETE').is_file(), 'Full API COMPLETE required; not a pilot report')
+    config = read(campaign / 'run_config.json')
+    require(config['schema_version'] == 1 and config['endpoint'] == 'https://api.typesafe.ai/v1/systemone'
+            and config['requested_model'] == 'jev-latest' and config['domains'] == list(DOMAINS), 'Unexpected API configuration')
+    protocol = config['protocol']
+    require(protocol['primitive'] == 'choice' and protocol['question_name'] == 'rating' and protocol['rating_values'] == RATINGS
+            and protocol['decision'] == 'first_argmax_in_ascending_rating_order'
+            and protocol['expected_rating'] == 'sum(rating * returned_probability)'
+            and protocol['probability_sum_tolerance'] == 1e-5 and protocol['probabilities_renormalized'] is False
+            and protocol['api_confidence_is_not_assumed_equal_to_max_probability'] is True
+            and protocol['history_truncated_for_API'] is False and protocol['ground_truth_sent_to_API'] is False,
+            'API scoring/input protocol changed')
+    require(digest(ROOT / 'scripts/evaluate_jev_hist50_amazon.py') == config['runner_sha256']
+            and digest(ROOT / 'results/jev_api_research_20260929/openapi.json') == config['openapi_sha256'], 'Runner/OpenAPI changed')
+    requests, labels, cache, cache_audit, input_audit = verify_inputs(config)
+    api_model, api_audit, api_decisions, usage = audit_api(campaign, config, requests, labels)
+    models, audits, decisions, reference_audit = audit_references(config, cache, cache_audit)
+    models['jev'], audits['jev'] = api_model, api_audit
+    comparisons = {}
+    for reference in REFERENCES:
+        comparisons[reference] = {}
+        for domain in DOMAINS:
+            indices = [i for i, row in requests.items() if row['domain'] == domain]
+            left, right = decisions[reference], api_decisions
+            require(all(left[i][0] == right[i][0] == labels[i]['answer_index'] for i in indices), 'Paired API/reference gold differs')
+            comparisons[reference][domain] = {'n_questions': len(indices),
+                'changed_predictions': sum(left[i][1] != right[i][1] for i in indices),
+                'reference_wrong_jev_correct': sum(left[i][0] != left[i][1] and right[i][0] == right[i][1] for i in indices),
+                'reference_correct_jev_wrong': sum(left[i][0] == left[i][1] and right[i][0] != right[i][1] for i in indices),
+                'delta': {k: (models['jev']['domains'][domain][k] - models[reference]['domains'][domain][k]
+                             if models['jev']['domains'][domain][k] is not None and models[reference]['domains'][domain][k] is not None else None)
+                          for k in METRICS}}
+    created = datetime.now().astimezone().isoformat(); total = sum(COUNTS.values())
+    audit = {'status': 'PASS', 'created_at': created, 'n_questions': total, 'all_available_models_complete': True,
+             'all_paired_identities_equal': True, 'same_source_native_input_hashes': True,
+             'same_actual_provider_tokenization_claimed': False, 'inputs': input_audit, 'cache': cache_audit,
+             'models': audits, 'reference_provenance': reference_audit,
+             'source_implementation_sha256': {str(Path(__file__)): digest(Path(__file__)),
+                 str(ROOT / 'scripts/report_decider_hist50_ood.py'): digest(ROOT / 'scripts/report_decider_hist50_ood.py'),
+                 str(ROOT / 'scripts/export_hist50_amazon_api_inputs.py'): digest(ROOT / 'scripts/export_hist50_amazon_api_inputs.py')},
+             'new_inference_models': ['jev'], 'network_called_by_report': False, 'credentials_accessed_by_report': False}
+    labels = {**LABELS, 'jev': ', '.join(usage['returned_models']) + ' (requested jev-latest)'}
+    return {'created_at': created, 'campaign': str(campaign), 'n_questions': total, 'domains': COUNTS,
+            'models': models, 'model_labels': labels, 'comparisons': comparisons, 'usage': usage,
+            'protocol': protocol, 'audit': audit, 'self_check_only': False}
+
+
+def render_report(payload):
+    models = payload['models']; labels = payload['model_labels']; fmt = lambda value: 'NA' if value is None else f'{value:.4f}'
+    lines = ['# Jev 与 Decider：相同长历史 Amazon 用户评测', '',
+        'Movies 3,510 条、Books 2,985 条，共 6,495 条；每域 1～5 分等量，每用户一个最后交互 GT，实际输入历史至少 50 条。Jev 新请求使用冻结 Decider 上下文原文、原问题和评分选项；三个 Decider 对照复用已完成预测并独立复算。', '',
+        'API 使用结构化 choice 字段，内部 tokenizer、包装、温度和模型训练数据不可见，因此这里只保证相同用户、GT、上下文内容和评分语义，不声称输入 token 或运行条件完全相同。目标评分留在本地 labels 文件，不发送 API。', '']
+    table(lines, ['域', '模型', 'N', 'Accuracy', 'Macro-F1', 'MAE ↓', 'NLL ↓'],
+        [[NAMES[d], labels[m], models[m]['domains'][d]['n_questions'], f"{models[m]['domains'][d]['accuracy']:.2%}",
+          f"{models[m]['domains'][d]['macro_f1']:.2%}", fmt(models[m]['domains'][d]['mae']), fmt(models[m]['domains'][d]['nll'])]
+         for d in DOMAINS for m in MODELS])
+    lines += ['## 相关系数', '', '硬评分采用按 1～5 顺序的第一个最大概率；期望评分为 Σ(评分×返回概率)，不重新归一化。API choice 平票时可以选择另一个最大项；confidence 仅验证范围，不假定等于最大概率。Spearman 并列值使用平均秩。每用户一个 GT，相关系数描述跨用户评分关联，并非用户内列表排序。', '']
+    table(lines, ['域', '模型', '硬 Pearson', '期望 Pearson', '硬 Spearman', '期望 Spearman'],
+        [[NAMES[d], labels[m], *[fmt(models[m]['domains'][d][k]) for k in
+             ('hard_pearson', 'expected_pearson', 'hard_spearman', 'expected_spearman')]] for d in DOMAINS for m in MODELS])
+    lines += ['## Jev 相对对照的变化', '']
+    table(lines, ['域', '对照', 'Accuracy/百分点', 'F1/百分点', 'MAE Δ', '期望 Pearson Δ', '期望 Spearman Δ'],
+        [[NAMES[d], labels[m], *[f"{100*payload['comparisons'][m][d]['delta'][k]:+.2f}" for k in ('accuracy', 'macro_f1')],
+          *[fmt(payload['comparisons'][m][d]['delta'][k]) for k in ('mae', 'expected_pearson', 'expected_spearman')]]
+         for d in DOMAINS for m in REFERENCES])
+    for domain in DOMAINS:
+        lines += ['## ' + NAMES[domain] + ' 各评分档', '']
+        table(lines, ['评分', '模型', 'GT 数', '预测数', 'Precision', 'Recall', 'F1'],
+            [[entry['rating'], labels[m], entry['support'], entry['predicted_count'], f"{entry['precision']:.2%}",
+              f"{entry['recall']:.2%}", f"{entry['f1']:.2%}"] for c in range(5) for m in MODELS
+             for entry in [models[m]['domains'][domain]['per_class'][c]]])
+    usage = payload['usage']
+    lines += ['## API 用量与核验', '',
+        f"请求别名 `{models['jev']['requested_model']}`；实际返回模型：`{', '.join(usage['returned_models'])}`。保存的成功响应合计 input tokens {usage['tokens']['input_tokens']:,}、output tokens {usage['tokens']['output_tokens']:,}；成功前额外重试 {usage['extra_attempts_before_saved_success']:,} 次。超时/失败请求可能另计用量，此处不估算账单金额。", '',
+        f'Jev NLL 为 −log(max(p(GT), {NLL_EPSILON:g}))，未伪造 logits；Books/Movies 裁剪题数分别为 {models["jev"]["domains"]["amazon_books"]["nll_clipped_count"]}/{models["jev"]["domains"]["amazon_movies"]["nll_clipped_count"]}。JSON 另存未裁剪概率 NLL；出现零概率时其值为 null（数学结果为正无穷）。Decider NLL 使用原生 logits 复算，其概率参数化与 API 不同。', '',
+        '审核 PASS：完整 API COMPLETE 和 config/prediction 哈希、原响应五档有限概率及约等于 1 的总和、choice 最大值、逐题身份/GT/源输入 SHA、用量汇总均核验；旧三模型的封存文件、逐题 logits/softmax/NLL 和全部指标重新核验。历史权重未读取或加载。输入原文/历史边界独立核查，token 与文本一致性使用已封存导出的全量证明；不声称 API 内部 token 相同。', '',
+        '本结果针对五档均衡的长历史用户群体，不代表自然评分分布。供应商模型训练语料未知，不能据此证明 Jev 未见过这些数据；未做差异显著性检验。', '',
+        f"源缓存 manifest SHA：`{payload['audit']['cache']['manifest_sha256']}`。生成时间：{payload['created_at']}。", '']
+    return '\n'.join(lines)
+
+
+def write_reports(campaign, payload, stem):
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+    text = render_report(payload)
+    atomic(campaign / 'paired_audit.json', json.dumps(payload['audit'], ensure_ascii=False, indent=2, allow_nan=False) + '\n')
+    atomic(campaign / 'comparison.json', serialized); atomic(campaign / 'report.md', text)
+    atomic(stem.with_suffix('.json'), serialized); atomic(stem.with_suffix('.md'), text)
+    stream = io.StringIO(); fields = ['domain', 'model', 'rating', 'support', 'predicted_count', 'precision', 'recall', 'f1', *METRICS]
+    writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
+    for domain in DOMAINS:
+        for model in MODELS:
+            metrics = payload['models'][model]['domains'][domain]
+            for entry in metrics['per_class']:
+                writer.writerow({'domain': domain, 'model': model, **{k: entry[k] for k in fields if k in entry},
+                                 **{k: metrics[k] for k in METRICS}})
+    atomic(stem.with_suffix('.csv'), stream.getvalue())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--campaign', type=Path, default=ROOT / 'runs/jev_hist50_amazon_20260929')
+    args = parser.parse_args(); campaign = args.campaign.resolve()
+    payload = audit_campaign(campaign)
+    write_reports(campaign, payload, ROOT / 'results/jev_hist50_amazon')
+    print(json.dumps({'status': 'PASS', 'n_questions': payload['n_questions'], 'models': list(MODELS),
+                      'report': str(campaign / 'report.md')}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

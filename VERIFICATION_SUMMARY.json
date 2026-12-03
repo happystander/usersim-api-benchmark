@@ -1,0 +1,30 @@
+{
+  "schema": "usersim_handoff_verification_summary_v1",
+  "date": "2026-12-03",
+  "training_and_evaluation_status": "USER_PAUSED",
+  "training_processes_restarted": false,
+  "API_tests": {
+    "total": 50,
+    "passed": 50,
+    "external_paid_calls": 0,
+    "GPU_used": false
+  },
+  "real_HF_download_extract_verify": {
+    "bundles": 3,
+    "files": 484,
+    "all_archive_and_file_hashes_match": true
+  },
+  "downloaded_step2590_original_validator": {
+    "status": "PASS",
+    "update": 2590,
+    "questions_seen": 124316,
+    "CUDA_initialized": false,
+    "model_backbone_loaded": false
+  },
+  "original_training_source_files_pinned": 547,
+  "code_secret_and_forbidden_artifact_scan": "PASS",
+  "raw_execution_logs_in_repository": false,
+  "real_dataset_rows_in_repository": false,
+  "model_weights_in_repository": false,
+  "note": "Aggregated verification summary, not an execution log. Original raw receipts remain on the project server."
+}

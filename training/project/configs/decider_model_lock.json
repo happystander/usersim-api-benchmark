@@ -1,0 +1,334 @@
+{
+  "repo_id": "Mapika/decider-2b",
+  "tag": "v8",
+  "tag_object_sha": "2eb7d5891d53a4cef5b427b8113976e56e13775f",
+  "revision": "7789eb65d5cf519737608e218fa88819bddea0af",
+  "tag_verification": {
+    "method": "git ls-remote; annotated tag dereferenced via refs/tags/v8^{}",
+    "refs/tags/v8": "2eb7d5891d53a4cef5b427b8113976e56e13775f",
+    "refs/tags/v8^{}": "7789eb65d5cf519737608e218fa88819bddea0af"
+  },
+  "main_revision_not_used": "9839cc9d908be16c5988c0d041034b5fdf82c7a2",
+  "local_path": "/data2/lyq/laya_usersim/laya_usersim/data/models/decider_2b_v8",
+  "model_path": "/data2/lyq/laya_usersim/laya_usersim/data/models/decider_2b_v8",
+  "base_model": "Qwen/Qwen3.5-2B-Base",
+  "checkpoint_kind": "full_model",
+  "additional_base_weights_required": false,
+  "rl_stage_applied": false,
+  "rl_provenance": {
+    "v8_card_url": "https://huggingface.co/Mapika/decider-2b/blob/7789eb65d5cf519737608e218fa88819bddea0af/README.md",
+    "v8_card_statement": "Supervised cross-entropy and continued supervised stages; this card describes v8.",
+    "v10_evidence_url": "https://huggingface.co/Mapika/decider-2b/resolve/9839cc9d908be16c5988c0d041034b5fdf82c7a2/decider_config.json",
+    "v10_evidence_config": {
+      "temperature": 1.3,
+      "temperature_schema_first": 1.18,
+      "neutralize_none": false,
+      "version": "v10",
+      "base": "Qwen/Qwen3.5-2B-Base",
+      "max_options": 255,
+      "max_state_tokens": 32768,
+      "schema_first": false,
+      "schema_first_trained": true,
+      "isolated_levels": true,
+      "release_date": "2026-09-19",
+      "parent": "decider-2b v8 (Mapika/decider-2b, tag v8)",
+      "stage": "calibration-aware RL, 384 steps, outcome rewards from live MiniWoB++ click tasks and exact games, KL retention to v8 (docs/RL.md)"
+    },
+    "conclusion": "v8 is the parent before the v10 calibration-aware RL stage. Only v8 model weights are stored and selected.",
+    "v10_model_safetensors_sha256_not_used": "1bf79b6aa6966a0faf930940799b1f54a831368d9738123722d483597c0ac2e7"
+  },
+  "declared_license": "apache-2.0",
+  "files": {
+    "README.md": {
+      "path": "README.md",
+      "bytes": 20087,
+      "sha256": "db4348277054bd83afa534bcbf44d63237f11bb99c4947bfd8cad2d7347ff2ec",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/README.md",
+      "git_blob_oid": "c7b7fa94c3529ea9dc199eb699bdcecd1a8f5aac",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "chat_template.jinja": {
+      "path": "chat_template.jinja",
+      "bytes": 7755,
+      "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/chat_template.jinja",
+      "git_blob_oid": "0ef09f214eaa6d9bca297988afc1454b5827b2c7",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "config.json": {
+      "path": "config.json",
+      "bytes": 1790,
+      "sha256": "6cb8daca9fb653c61485ff7452fc068bacd5c27cbee659ecd24b47186b0d1b52",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/config.json",
+      "git_blob_oid": "27e38437e7c493534cab7a41521acba190da65ed",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/__init__.py": {
+      "path": "decider/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/__init__.py",
+      "git_blob_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/engine.py": {
+      "path": "decider/engine.py",
+      "bytes": 11272,
+      "sha256": "fd2a485d5f2168fb1a24406e610c574195e1ed3ab79e46d38a4e319f27afd45b",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/engine.py",
+      "git_blob_oid": "1d13aecc9f98654db95f5f573a7ba8eebe2a8be0",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/fp8.py": {
+      "path": "decider/fp8.py",
+      "bytes": 2593,
+      "sha256": "b0450e71249a85cf3a2c758214074a2deebd53e2b66e32589a1aece056311b4c",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/fp8.py",
+      "git_blob_oid": "1534608db2993bf6247510145d0a0110941efcd0",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/infer.py": {
+      "path": "decider/infer.py",
+      "bytes": 16126,
+      "sha256": "da075c07e07199d71cbb1b0693bc562914d7dc45509cd86127b3249ca5515ac5",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/infer.py",
+      "git_blob_oid": "379d479de19c22fb25deeeedeba5319308232d4c",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/metrics.py": {
+      "path": "decider/metrics.py",
+      "bytes": 1643,
+      "sha256": "da9fc1758e74f348145dbdd72509a8b644b238e728e7a9ea9342c78269eee0ed",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/metrics.py",
+      "git_blob_oid": "e62299d3b30035bb48955a7009acaeac0fd9d785",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/model.py": {
+      "path": "decider/model.py",
+      "bytes": 2610,
+      "sha256": "0c6c6bd3410df1c117cbede9881c1dcbe9e4b04d3617dc32b886ddc3405b9987",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/model.py",
+      "git_blob_oid": "c42c4994a930a94ed5c50dd0983ecdc60c40f722",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/prompt.py": {
+      "path": "decider/prompt.py",
+      "bytes": 7649,
+      "sha256": "5a42134cf470c566e34ac38fb10e63851c21a4bb739475eef797849bcfe460a3",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/prompt.py",
+      "git_blob_oid": "fb9f1306fa7c5b710a00daf4093ab4fb5501d62f",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/schema_engine.py": {
+      "path": "decider/schema_engine.py",
+      "bytes": 9755,
+      "sha256": "5db350679a15430dfa2800db9f53b628cd8de348497288e7565ac33ce29c72ad",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/schema_engine.py",
+      "git_blob_oid": "7a38afbbeaf5678f24b8c189d7654749388aa89e",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/serve.py": {
+      "path": "decider/serve.py",
+      "bytes": 14915,
+      "sha256": "3d7f916ce9ed76825db619250cc9eb785b69e5fd6adf003063a06ae184a62a94",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/serve.py",
+      "git_blob_oid": "ac289044384dc17f6142e7b68755cc957efa65ef",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider/systemone.py": {
+      "path": "decider/systemone.py",
+      "bytes": 7219,
+      "sha256": "627fc365583c92328b7b21d481b307eb4d2bfd27411d38cd6710ab3adf629a9a",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider/systemone.py",
+      "git_blob_oid": "02b1d1849f8dc91b5b74a6e496ffaaaf51ef280b",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "decider_config.json": {
+      "path": "decider_config.json",
+      "bytes": 285,
+      "sha256": "f2e21a1b25ff8c5c6bdf4c6d337e9c8e41385333ae66ca67aa1a7908d8f393d3",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/decider_config.json",
+      "git_blob_oid": "2ca38395fb7b89f8befb834585846b7d12dc8df8",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "eval_results.json": {
+      "path": "eval_results.json",
+      "bytes": 120518,
+      "sha256": "67fc32833da82f2f4227e285d676401c658e97436b3c2e7fab38cac383345eef",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/eval_results.json",
+      "git_blob_oid": "943a36edf33c07be1654c8c1d03da73af3523824",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "generation_config.json": {
+      "path": "generation_config.json",
+      "bytes": 116,
+      "sha256": "62153eb6c69f2e1f426beaa8002b7186437e949c7588167085df14e10e9c0a73",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/generation_config.json",
+      "git_blob_oid": "31ec2a53cc9cde720b0a8fbc68b9c4e73ac5a18f",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    },
+    "model.safetensors": {
+      "path": "model.safetensors",
+      "bytes": 3763692048,
+      "sha256": "49ca58057fd0cc34a70ffdbf5b8353659868a551fdcf1d3c395693041db1d588",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/model.safetensors",
+      "git_blob_oid": "4a55151e49655e5d93533f68f2d210b7baf58c61",
+      "official_lfs_sha256": "49ca58057fd0cc34a70ffdbf5b8353659868a551fdcf1d3c395693041db1d588",
+      "official_integrity_verified": true
+    },
+    "tokenizer.json": {
+      "path": "tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/tokenizer.json",
+      "git_blob_oid": "5520bfd2dd834ce386c1312c410fa71af56db5ad",
+      "official_lfs_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "official_integrity_verified": true
+    },
+    "tokenizer_config.json": {
+      "path": "tokenizer_config.json",
+      "bytes": 1127,
+      "sha256": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250",
+      "url": "https://huggingface.co/Mapika/decider-2b/resolve/7789eb65d5cf519737608e218fa88819bddea0af/tokenizer_config.json",
+      "git_blob_oid": "8a675cf6071546d7c13fea4c9d1acf1d1958569c",
+      "official_lfs_sha256": null,
+      "official_integrity_verified": true
+    }
+  },
+  "config": {
+    "architectures": [
+      "Qwen3_5ForCausalLM"
+    ],
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 16,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 8,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": null,
+    "partial_rotary_factor": 0.25,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "transformers_version": "5.17.0",
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "decider_config": {
+    "temperature": 1.3,
+    "temperature_schema_first": 1.18,
+    "neutralize_none": false,
+    "version": "v8",
+    "base": "Qwen/Qwen3.5-2B-Base",
+    "max_options": 255,
+    "max_state_tokens": 32768,
+    "schema_first": false,
+    "schema_first_trained": true,
+    "isolated_levels": true,
+    "release_date": "2026-09-17"
+  },
+  "safetensors": {
+    "num_tensors": 320,
+    "stored_parameters": 1881825088,
+    "parameters_by_dtype": {
+      "BF16": 1881825088
+    },
+    "tied_word_embeddings": true,
+    "embedding_key": "model.language_model.embed_tokens.weight",
+    "embedding_shape": [
+      248320,
+      2048
+    ],
+    "lm_head_tensor_stored": false,
+    "layer_key_prefix": "model.language_model.layers.",
+    "transformers_prefix_conversion": "qwen3_5_text PrefixChange(prefix_to_remove=language_model, model_prefix=model); present in installed transformers conversion_mapping.py",
+    "sample_tensor_keys": [
+      "model.language_model.embed_tokens.weight",
+      "model.language_model.layers.0.input_layernorm.weight",
+      "model.language_model.layers.0.linear_attn.A_log",
+      "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "model.language_model.layers.0.linear_attn.dt_bias",
+      "model.language_model.layers.0.linear_attn.in_proj_a.weight",
+      "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+      "model.language_model.layers.0.linear_attn.norm.weight",
+      "model.language_model.layers.0.linear_attn.out_proj.weight",
+      "model.language_model.layers.0.mlp.down_proj.weight"
+    ]
+  },
+  "completed_at": "2026-09-24T07:15:25.884336+00:00",
+  "integrity": "Every LFS file SHA256 checked against pinned official LFS oid; every non-LFS file checked against pinned Git blob SHA1; all file SHA256 stored."
+}
