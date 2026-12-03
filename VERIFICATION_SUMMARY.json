@@ -79,6 +79,35 @@
       "checkpoint_complete_sha256": "95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8",
       "seal_unchanged": true
     },
-    "validation_scope": "Downloaded HF bytes and this original host dependency graph. OOD/API and checkpoint checks were separate CPU invocations; receiver must run its own full preflight. Not a GPU resume or an evaluation endpoint."
+    "validation_scope": "Warm checks plus isolated cold-root restoration from downloaded training assets. Original host data paths were absent during the cold check. This proves asset closure and the recovery workflow, not a receiver filesystem or GPU resume.",
+    "cold_no_rhfc_epoch1_restore": {
+      "status": "PASS_COLD_RESTORE_AND_ORIGINAL_CHECKPOINT_VERIFIER",
+      "isolation": "bwrap empty root with separate user/mount/PID/network namespaces",
+      "host_original_data2_and_data3_mounted": false,
+      "host_runtime_only_mounts": [
+        ".venv-decider",
+        ".tools/python"
+      ],
+      "Git_and_HF_downloaded_assets_read_only": true,
+      "initial_matching_legacy_files": 0,
+      "initial_missing_legacy_files": 487,
+      "restored_and_SHA_verified_legacy_files": 487,
+      "OOD_and_API_assets_needed_for_this_checkpoint_precondition_check": false,
+      "restore_exit_code": 0,
+      "preflight_exit_code": 0,
+      "original_validator": {
+        "config": null,
+        "epoch": 1,
+        "require_production": true,
+        "status": "PASS",
+        "update": 2590
+      },
+      "checkpoint_COMPLETE_sha256_unchanged": "95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8",
+      "configuration_or_seal_rewritten": false,
+      "NVIDIA_devices_exposed": false,
+      "GPU_used": false,
+      "training_or_model_API_started": false,
+      "receiver_actual_filesystem_verified": false
+    }
   }
 }

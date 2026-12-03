@@ -35,8 +35,8 @@
     },
     {
       "path": "HANDOFF.md",
-      "bytes": 9745,
-      "sha256": "2b08c4d4310f7a2b034eae3418e66df7bc8518dd94e278672fb47f1872c44af3"
+      "bytes": 10204,
+      "sha256": "f71f716569611d8c4632c9b29baabf503f41cfd59a64aa3e3c139ddaa45b7afa"
     },
     {
       "path": "PREDICTION_SCHEMA.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3585,
-      "sha256": "7a4c5ec9c25a692bf9fb731d90c70b66f35738f0ba6265569f8633ce1bc11273"
+      "bytes": 4003,
+      "sha256": "8b4cd762b535f315a339cea21380b89e2e2070fc9b8c76ded698e0d00ae4f371"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "VERIFICATION_SUMMARY.json",
-      "bytes": 2877,
-      "sha256": "6cbec1b280570475efbf310c30930457653973fc054da2ce07519fec1eb1fd96"
+      "bytes": 4079,
+      "sha256": "cfe63895edd7bfc7e80c1c95e0750e4a2c5bdebc1fbd94b2d707454bbcb786e0"
     },
     {
       "path": "audit/DATA_COMPLETE.json",
@@ -170,8 +170,13 @@
     },
     {
       "path": "docs/HANDOFF_REPAIR_20261203.md",
-      "bytes": 12016,
-      "sha256": "1beca4dada9edcc92c0dfdd55b88a5133110a84371d94a345f79d1a31d8b15ef"
+      "bytes": 12877,
+      "sha256": "3b03d8d589d1c87f98794c662f581d87ea7e74d34fca5b5ecf436de2760eb1eb"
+    },
+    {
+      "path": "docs/NO_RHFC_EPOCH1_RECOVERY.md",
+      "bytes": 4813,
+      "sha256": "0e3f3c42f716f0e4aa62e5544212b69d520ffa3f67f8cb40106ace8be6565db4"
     },
     {
       "path": "docs/TRAINING_HANDOFF.md",

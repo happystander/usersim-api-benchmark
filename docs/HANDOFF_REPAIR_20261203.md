@@ -4,6 +4,8 @@
 
 旧交接存在三个实际阻断：训练包排除了两个七域OOD缓存；新机缺少checkpoint配置引用的原绝对路径；API代码存在，但没有完整固定题集。下面分别补齐数据、路径和只读验证。不能把下载成功、合成测试通过或路径恢复成功称为完整实验端点。
 
+**如果当前只卡在 noRHFC epoch1 的 `rhfc_prepare/data_no_rhfc/manifest.json`：** 先走[专用三步恢复](NO_RHFC_EPOCH1_RECOVERY.md)。该目录的 38 个文件在原训练包 `train_native.tar.gz`，不在新增测评包中；仅执行本页测评 manifest 的下载命令不能解决这个依赖。
+
 ## 先取得本次main交接版本
 
 本次修复发布在`main`；远端`origin/HEAD`仍指向旧API版`master`，不能假定默认clone已经取得完整交接。首次下载明确指定分支：
@@ -174,3 +176,5 @@ python -B tools/preflight_handoff.py \
 | 回归测试 | 87/87通过 |
 
 数据检查和checkpoint检查为两次独立CPU调用；聚合结果见[VERIFICATION_SUMMARY.json](../VERIFICATION_SUMMARY.json)。新机器仍须执行第3、5节验收，原服务器已有路径通过不能替代接收端路径权限、依赖和后续跨GPU恢复检查。完整实验端点仍为0/16，本次没有新增模型测评指标。
+
+随后补做真正隔离的冷恢复：空根 namespace 中未挂载原数据 `/data2`、`/data3`，仅提供 Python 运行时、Git 与 HF 下载副本；487 个目标文件起初均缺失。现有恢复工具重建全部依赖后，原 `validate_checkpoint(config=None, epoch=1, require_production=True)` 通过，COMPLETE SHA 仍为 `95d45d3b94855d7ce42c17ad44715b62446131bce8ec8e1b42f88326007ebfa8`。这证明资产与恢复流程可在没有原数据的环境中闭合，接收端仍须实际执行恢复并具备相应目标路径权限。

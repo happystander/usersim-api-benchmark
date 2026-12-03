@@ -2,6 +2,8 @@
 
 交接日期：2026-12-03。**全部训练、GPU测评、显卡观察及自动接续均已按用户要求暂停**；此仓库、下载脚本和测试不会自动恢复它们。
 
+**当前 noRHFC epoch1 原路径报错：** 请先执行[专用恢复指南](docs/NO_RHFC_EPOCH1_RECOVERY.md)。`rhfc_prepare/data_no_rhfc` 的 38 文件在原 `train_native.tar.gz` 中，新 OOD/API 包不包含它们。只下载测评包、只复制根 manifest 或修改 `run_config.json` 均不能恢复密封依赖；需要原训练包及完整原路径。已在看不到原数据目录的隔离环境中实际恢复并通过原 checkpoint 验证器。
+
 ## 任务与当前结果
 
 | 任务 | 当前状态 | 下一步 | 完整交接 |

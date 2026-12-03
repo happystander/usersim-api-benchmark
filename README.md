@@ -4,6 +4,8 @@
 
 先读 **[HANDOFF.md](HANDOFF.md)**，再按任务进入：
 
+**noRHFC epoch1 因 `rhfc_prepare/data_no_rhfc/manifest.json` 原路径缺失而失败：** 直接按[专用恢复步骤](docs/NO_RHFC_EPOCH1_RECOVERY.md)下载原训练包并恢复完整依赖。新增 OOD/API 包不含这 38 个 noRHFC 文件；它们已在 `usersim-training-handoff/train_native.tar.gz`。不要修改 checkpoint 配置或 seal。本次另已完成遮蔽原数据路径的隔离冷恢复验证。
+
 **交接缺件修复：** [修复与完整恢复步骤](docs/HANDOFF_REPAIR_20261203.md)补齐旧包遗漏的七域 OOD 缓存和六域 API 固定题集。测试数据仍不进 Git；用户确认具相应权限后，仅在本人私有 HF [happystander/usersim-evaluation-handoff](https://huggingface.co/datasets/happystander/usersim-evaluation-handoff)备份，不额外公开或向第三方再分发。
 
 | 任务 | 文档 | 代码 | 当前进度 |
