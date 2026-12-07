@@ -12,6 +12,7 @@
 |---|---|---|---|
 | 四组RL组件消融及七域／三域A-C测评 | [TRAINING_HANDOFF](docs/TRAINING_HANDOFF.md) | [training/project](training/project)、[恢复候选](training/recovery/PAUSED_READ_FIRST.md) | noRHFC step2590；七域完成；native部分；其余三组未训练 |
 | 大模型API behavior benchmark | [API_BENCHMARK_HANDOFF](docs/API_BENCHMARK_HANDOFF.md) | [benchmark.py](benchmark.py)、[src/usersim_eval](src/usersim_eval) | 固定六域27,695题／9任务；代码就绪，当前未运行API |
+| 三组 Qwen3-8B 引导训练 | [8B 接手入口](wmg_qwen3_8b/README.md) | [训练、续算与评测代码](wmg_qwen3_8b/code) | GRM 与 RL4 奖励齐备，SFT4375 已暂停于 122,988 / 192,076 条，三组学生待启动 |
 
 训练数据在私有HF [happystander/usersim-training-handoff](https://huggingface.co/datasets/happystander/usersim-training-handoff)，SFT4375 LoRA与step2590完整恢复包在 [happystander/decider-usersim-handoff](https://huggingface.co/happystander/decider-usersim-handoff)。账户用户名happystander，显示名luyuqi。
 

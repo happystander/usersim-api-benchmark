@@ -1,0 +1,25 @@
+{
+  "schema": "wmg_qwen3_8b_handoff_release_v1",
+  "hf_repo": "happystander/wmg-qwen3-8b-handoff-20261207",
+  "hf_type": "dataset",
+  "hf_revision": "8018ace423972b7adddc1e3f288c327c730c62be",
+  "hf_private": true,
+  "asset_manifest_sha256": "e523a886c030d5366b290ebefa0b05dc45697a9410f2c1706a2db2434a8883ef",
+  "verified_files": 41,
+  "verified_archive_bytes": 842282396,
+  "student_training_started": false,
+  "train_questions": 48019,
+  "validation_questions": 3358,
+  "test_questions": 16495,
+  "sft_partial_rows": [
+    61380,
+    61608
+  ],
+  "sft_total_candidate_rewards": 192076,
+  "planned_optimizer_step_endpoints": [
+    376,
+    440,
+    752
+  ],
+  "original_8b_gpu_smoke_verified": false
+}
