@@ -58,11 +58,12 @@ def restore_file(archives, out, spec):
     with NamedTemporaryFile(prefix=f".{target.name}.", dir=target.parent, delete=False) as handle:
         draft = Path(handle.name)
         try:
-            if compression == "zstd":
-                require(shutil.which("zstd"), "Install the zstd command to extract handoff files")
-                subprocess.run(["zstd", "-q", "-d", "-c", "--", str(source)], stdout=handle, check=True)
-            else:
-                with source.open("rb") as stream:
+            with source.open("rb") as stream:
+                if compression == "zstd":
+                    require(shutil.which("zstd"), "Install the zstd command to extract handoff files")
+                    # HF snapshot entries are symlinks. Pass the verified bytes on stdin.
+                    subprocess.run(["zstd", "-q", "-d", "-c"], stdin=stream, stdout=handle, check=True)
+                else:
                     shutil.copyfileobj(stream, handle)
             handle.flush()
             check_file(draft, spec["target_sha256"], spec["target_bytes"])
